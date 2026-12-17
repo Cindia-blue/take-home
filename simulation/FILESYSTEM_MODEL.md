@@ -47,7 +47,9 @@ give phase costs; file counts add assumed per-file CPU costs. These are serial
 budget proxies, not latency, p95, throughput or CPU measurements. No contention,
 queueing, read-ahead, writeback or actual scheduler is simulated.
 
-Eager materialization events=R. Shared-preunpacked events=1+(R-1)*(1-hit).
+Eager materialization events=R. Shared-preunpacked events=1+(K-1)*(1-hit):
+cache misses coalesce across the C overlapping consumers of one wave, giving
+the baseline the same within-wave sharing opportunity as EROFS mount acquisition.
 Application logical reads=R*working-set bytes. EROFS full-check launches hash both
 the encoded image and all inventory data; an inventory scan already contains the
 application subset. Hash-image and file-data cache-miss footprints may overlap:
@@ -64,7 +66,8 @@ uses tmpfs private uppers; logical writes there cannot be claimed as disk-write
 savings. Cache-touch sets are topology estimates, not RSS/resident page counts.
 Ordinary shared OverlayFS lower files can also share page cache.
 
-Read-only image storage, active private storage, publication updates and runtime
+Read-only image storage, active private logical/disk-backed/tmpfs storage,
+publication updates and runtime
 writes are separate fields. Updates retain all published versions and are a
 separate budget; this model does not schedule update arrivals or cache invalidation.
 EROFS publication rewrites the harness image; baseline cross-version payload

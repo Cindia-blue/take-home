@@ -71,7 +71,7 @@ def model(p, mode):
     # One shared artifact-cache lookup/fetch group per wave. No remote lazy fetching.
     fetch = waves*(1-p["artifact_cache_hit_rate"])*encoded
     materializations = (starts if eager else
-                        1+(starts-1)*(1-p["materialized_cache_hit_rate"]) if preunpacked else 0)
+                        1+(waves-1)*(1-p["materialized_cache_hit_rate"]) if preunpacked else 0)
     materialized_unit = h+t*p["task_materialization_fraction"]
     materialized_files = p["harness_files"]+p["task_files"]*p["task_materialization_fraction"]
     materialized = materializations*materialized_unit
@@ -116,6 +116,8 @@ def model(p, mode):
     # Shared pre-unpacked cache retains versions; no GC or update scheduling is modeled.
     readonly_storage = encoded+(h if preunpacked else 0)+update_published+update_installed
     active_private = c*upper_per_runtime+(c*materialized_unit if eager else 0)
+    active_private_disk = (c*upper_per_runtime*p["private_upper_disk_fraction"]
+                           + (c*materialized_unit*p["materialization_disk_fraction"] if eager else 0))
     mount_ops = waves*(1 if eager else 2)
     components = {
         "runtime": starts*p["runtime_ms"]/1000,
@@ -143,7 +145,9 @@ def model(p, mode):
         "disk_backed_private_upper_write_proxy_bytes": disk_private,
         "published_update_bytes": update_published,
         "retained_readonly_storage_proxy_bytes": readonly_storage,
-        "active_private_storage_proxy_bytes": active_private,
+        "active_private_logical_storage_proxy_bytes": active_private,
+        "active_private_disk_backed_storage_proxy_bytes": active_private_disk,
+        "active_private_tmpfs_storage_proxy_bytes": active_private-active_private_disk,
         "shared_filedata_touch_set_proxy_bytes": raw if validations else wt if eager else working,
         "private_filedata_touch_set_proxy_bytes": c*wh if eager else 0,
         "encoded_verification_touch_set_proxy_bytes": encoded if validations else 0,
@@ -185,6 +189,7 @@ def main():
                 "MB means 1000000 bytes. All parameters, phase times and I/O volumes are assumptions/projections.",
                 "Each case reuses one fixed pair in concurrency-sized waves; mount sharing is within a wave, not a persistent warm mount.",
                 "Artifact fetches are coalesced once per wave; a miss fetches the full encoded pair, including for the local-lazy baseline.",
+                "Shared pre-unpacked materialization misses coalesce within a wave, just as shared mount acquisition does.",
                 "Baseline task environment is ready by default; only harness is materialized unless task_materialization_fraction is changed.",
                 "Read bounds are cache-miss volume proxies; hash/file backing footprints can overlap. They are not block-device measurements.",
                 "Page-cache hit rates apply after the first cold shared-data touch. Even a rate of one includes that initial touch.",

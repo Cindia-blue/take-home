@@ -16,6 +16,15 @@ class FilesystemModelTests(unittest.TestCase):
         self.assertGreater(r["logical_materialized_bytes"], 0)
         self.assertEqual(r["disk_backed_materialization_write_proxy_bytes"], 0)
         self.assertEqual(r["disk_backed_private_upper_write_proxy_bytes"], 0)
+        self.assertEqual(r["active_private_disk_backed_storage_proxy_bytes"], 0)
+        self.assertEqual(r["active_private_tmpfs_storage_proxy_bytes"], r["active_private_logical_storage_proxy_bytes"])
+
+    def test_shared_materialization_misses_coalesce_within_concurrent_wave(self):
+        p = parameters({"materialized_cache_hit_rate": 0, "concurrency": 10, "reuses_per_slot": 10})
+        shared = model(p, "dynamic_shared_preunpacked")
+        eager = model(p, "dynamic_eager")
+        self.assertEqual(shared["materialization_events"], 10)
+        self.assertEqual(eager["materialization_events"], 100)
 
     def test_full_checks_touch_all_data_even_for_small_application_working_set(self):
         p = parameters({"harness_MB": 1000, "harness_access_fraction": 0.05})
