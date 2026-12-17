@@ -29,3 +29,9 @@ class PolicyExecution(unittest.TestCase):
   with self.assertRaises(ValueError):validate_inventory('harness',entries)
   entries[1]['type']='symlink'
   with self.assertRaises(ValueError):validate_inventory('harness',entries)
+
+ def test_harness_root_xattr_rejected(self):
+  with tempfile.TemporaryDirectory() as d:
+   root=pathlib.Path(d)/'h';root.mkdir()
+   with patch('composer.policy.os.listxattr',return_value=['user.overlay.opaque']):
+    with self.assertRaises(ValueError):inventory(root,'harness')

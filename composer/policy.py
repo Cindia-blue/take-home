@@ -25,6 +25,7 @@ def inventory(root,kind):
  root=Path(root);entries=[]
  if kind=='harness':
   r=root.lstat()
+  if hasattr(os,'listxattr') and os.listxattr(root,follow_symlinks=False):raise ValueError('harness root extended attributes unsupported')
   if not stat.S_ISDIR(r.st_mode) or stat.S_IMODE(r.st_mode)!=0o755 or r.st_uid!=0 or r.st_gid!=0:raise ValueError('harness root must be root-owned 0755 directory')
  for p in sorted(root.rglob('*')):
   relative=p.relative_to(root).as_posix()
