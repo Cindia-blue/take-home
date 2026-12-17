@@ -19,6 +19,7 @@ class CatalogTests(unittest.TestCase):
    for d in ['a'*64,'b'*64]:c.register({'digest':d})
    a,_=c.reserve('a','a'*64,'b'*64,['x']);b,_=c.reserve('b','a'*64,'b'*64,['x'])
    for state in ['LAUNCHING','RUNNING','EXITED','CLEANING']:c.update(a['id'],a['op'],state,0)
+   c.retire_consumers(a['id'],a['op'])
    c.update(a['id'],a['op'],'CLEANED',0,release=True)
    self.assertEqual(c.inspect(a['id'])[0]['refs'],[]);self.assertEqual(len(c.inspect(b['id'])[0]['refs']),2)
 

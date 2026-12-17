@@ -1,6 +1,6 @@
 # take-home
 
-Single-node EROFS runtime composition prototype. **D1 focused review candidate; independent acceptance pending before D2.** Existing repository history is preserved.
+Single-node EROFS runtime composition prototype. **D1 independently accepted; D2 shared-mount/lifecycle candidate under validation.** Existing repository history is preserved.
 
 ## Run the D1 demonstration
 
@@ -23,9 +23,20 @@ sudo python3 -m composer --state-dir .state run --task TASK_DIGEST --harness HAR
 sudo python3 -m composer --state-dir .state inspect
 ```
 
-Use the same operator/state ownership for build and run. `run` is synchronous in D1: it starts an isolated idle init through containerd, executes the declared workload, captures its exit, stops/deletes the owned task/container, normally unmounts its paths, then releases persistent refs. It retains an empty administrative containerd namespace and logs/catalog/CAS bytes. There is no automatic artifact GC.
+Use the same operator/state ownership for build and run. `run` executes synchronously with exact containerd exec-event confirmation and then cleans owned resources. Distinct runtimes share one read-only lower mount per artifact digest, with private64MiB tmpfs upper/work paths. SQLite separately protects artifact references and active mount consumers. Published CAS bytes, logs and empty administrative namespaces are retained; no automatic artifact GC.
 
-A timeout/failed cleanup is **UNKNOWN**: resources and refs remain, and retrying the request does not launch again. D1 has no automatic recovery or operator override for ambiguous execution. Inspect and stop; do not delete state to hide uncertainty. `--fault after-reserve` exists only for explicit acceptance-test injection. Full detached launch/wait/stop/reconcile and concurrent shared-mount operations are D2 work, not claimed here.
+Detached commands require the small non-destructive containerd observer (Go build dependency):
+
+```sh
+sh runtime_adapter/build.sh
+sudo python3 -m composer --state-dir .state launch --task TASK_DIGEST --harness HARNESS_DIGEST --request-id unique-launch
+sudo python3 -m composer --state-dir .state inspect RUNTIME_ID
+sudo python3 -m composer --state-dir .state wait RUNTIME_ID
+sudo python3 -m composer --state-dir .state stop RUNTIME_ID
+sudo python3 -m composer --state-dir .state cleanup RUNTIME_ID
+```
+
+`launch` returns while containerd continues running; `wait` preserves task metadata. Cleanup requires a confirmed exit and releases refs only after owned process/private mount cleanup and safe shared-lower release. Missing exec confirmation, timeout or failed cleanup means UNKNOWN: refs/resources stay protected. Explicit `reconcile` quarantines ambiguity; it never retries a new ID or automatically reclaims UNKNOWN. See [D2 contract](docs/D2_CONTRACT.md) for process/locking details and migration limits.
 
 Runtime profile: nonroot uid/gid65534, no capabilities, noNewPrivileges, maintained containerd default-deny seccomp, separate namespaces, memory256MiB/PID64/CPU1 limits, and a private64MiB tmpfs writable layer. This is a trusted development prototype; user namespaces/LSM/hostile tenant security and persistent-disk quotas are not established. The supplied Python task is offline; it does not include every optional Python SSL/native extension dependency.
 
@@ -44,10 +55,10 @@ Baseline smokes establish that full pre-build, offline dynamic installation and 
 
 ## Demo and review scope
 
-The final five-minute walkthrough is planned in `docs/DEMO_WALKTHROUGH.md`: 20+3 builds/60 pairs, selected launches, concurrent isolation, H1/H2 update coexistence, A cleanup while B runs, and precomputed four-method measurements. These later scenarios are not fabricated as complete. See `docs/IMPLEMENTATION_PLAN.md`, `docs/D0_CONTRACT.md` and `evidence/D1/MILESTONE.md` for current acceptance status.
+The final five-minute walkthrough is planned in `docs/DEMO_WALKTHROUGH.md`: 20+3 builds/60 pairs, selected launches, concurrent isolation, H1/H2 update coexistence, A cleanup while B runs, and precomputed four-method measurements. D3–D6 remain pending; earlier exploratory work is not accepted as completion. See `docs/IMPLEMENTATION_PLAN.md`, `docs/D0_CONTRACT.md` and `evidence/D1/MILESTONE.md` for current acceptance status.
 
 All source, tests, demo/baseline scripts, logs and documentation are self-contained here. No runtime dependency on the earlier investigation directory, no credentials/VM disks/generated filesystem artifacts in Git, and no services or cloud resources provisioned by the prototype. Optional `tools/remote.py` accepts caller-supplied SSH details; do not store keys in this repository.
 
 ## Focused review corrections
 
-Workload exit now requires a matching containerd exec-start/exit receipt; generic ctr errors become UNKNOWN. Harness inventory is restricted to additive `/opt/harness` content and checked before publication and after mounting. Historical evidence does not validate this changed revision; use the source-bound review evidence and independent review decision. See `evidence/D1/MILESTONE.md`.
+Workload exit now requires a matching containerd exec-start/exit receipt; generic ctr errors become UNKNOWN. Harness inventory is restricted to additive `/opt/harness` content and checked before publication and after mounting. D1 repairs passed independent review for source1c1c676; D2 changes require a new source-bound independent review. Historical logs do not validate later edits. See `evidence/D1/MILESTONE.md`.

@@ -8,6 +8,10 @@ class Catalog:
   with self.tx() as db:
    db.executescript('''CREATE TABLE IF NOT EXISTS artifacts(digest TEXT PRIMARY KEY, metadata TEXT NOT NULL);
    CREATE TABLE IF NOT EXISTS runtimes(id TEXT PRIMARY KEY,request TEXT UNIQUE NOT NULL,fingerprint TEXT NOT NULL,state TEXT NOT NULL,op TEXT NOT NULL,resources TEXT NOT NULL,exit_code INTEGER,detail TEXT);
+   CREATE TABLE IF NOT EXISTS lowers(digest TEXT PRIMARY KEY REFERENCES artifacts(digest),target TEXT NOT NULL,state TEXT NOT NULL,op TEXT NOT NULL,owner TEXT NOT NULL,detail TEXT);
+   CREATE TABLE IF NOT EXISTS consumers(runtime TEXT NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(runtime,digest));
+   CREATE TABLE IF NOT EXISTS controls(runtime TEXT PRIMARY KEY,pid INTEGER,start TEXT,boot TEXT,mode TEXT,desired TEXT NOT NULL);
+   CREATE TABLE IF NOT EXISTS operations(runtime TEXT NOT NULL,kind TEXT NOT NULL,token TEXT NOT NULL,PRIMARY KEY(runtime,kind));
    CREATE TABLE IF NOT EXISTS refs(runtime TEXT NOT NULL REFERENCES runtimes(id),digest TEXT NOT NULL REFERENCES artifacts(digest),PRIMARY KEY(runtime,digest));''')
  @contextlib.contextmanager
  def tx(self):
@@ -34,18 +38,22 @@ class Catalog:
  def match(self,m):
   with self.tx() as db:r=db.execute('SELECT metadata FROM artifacts WHERE digest=?',(m['digest'],)).fetchone()
   if not r or json.loads(r['metadata'])!=m:raise Conflict('unregistered or changed artifact metadata')
- def reserve(self,request,task,harness,argv):
+ def reserve(self,request,task,harness,argv,mode="foreground"):
   if not request or len(request)>128:raise Conflict('request ID must be 1..128 characters')
-  fingerprint=hashlib.sha256(json.dumps([task,harness,argv],sort_keys=True).encode()).hexdigest()
+  fingerprint=hashlib.sha256(json.dumps([task,harness,argv,mode],sort_keys=True).encode()).hexdigest()
   with self.tx() as db:
    old=db.execute('SELECT * FROM runtimes WHERE request=?',(request,)).fetchone()
    if old:
     if old['fingerprint']!=fingerprint:raise Conflict('request ID already used for different inputs')
     return dict(old),False
    id='r-'+uuid.uuid4().hex;op=uuid.uuid4().hex;base=self.root/'runtimes'/id
-   resources={'base':str(base),'namespace':'composer-'+hashlib.sha256(str(self.root).encode()).hexdigest()[:12],'container':id,'exec':'work-'+id,'task':task,'harness':harness,'mounts':[str(base/n) for n in ['lower-task','lower-harness','writable','root']]}
+   resources={'base':str(base),'namespace':'composer-'+hashlib.sha256(str(self.root).encode()).hexdigest()[:12],'container':id,'exec':'work-'+id,'task':task,'harness':harness,'lowers':{k:str(self.root/'lowers'/d) for k,d in [('task',task),('harness',harness)]},'mounts':[str(base/n) for n in ['writable','root']]}
    db.execute('INSERT INTO runtimes VALUES(?,?,?,?,?,?,NULL,NULL)',(id,request,fingerprint,'PREPARING',op,json.dumps(resources)))
-   for digest in [task,harness]:db.execute('INSERT INTO refs VALUES(?,?)',(id,digest))
+   db.execute('INSERT INTO controls VALUES(?,?,?,?,?,?)',(id,os.getpid(),self.process_start(os.getpid()),self.boot_id(),mode,'RUNNING'))
+   for digest in [task,harness]:
+    db.execute('INSERT INTO refs VALUES(?,?)',(id,digest))
+    db.execute('INSERT INTO consumers VALUES(?,?)',(id,digest))
+    db.execute('INSERT OR IGNORE INTO lowers VALUES(?,?,?,?,?,NULL)',(digest,str(self.root/'lowers'/digest),'UNMOUNTED',uuid.uuid4().hex,op))
    return dict(db.execute('SELECT * FROM runtimes WHERE id=?',(id,)).fetchone()),True
  def update(self,id,op,state,exit_code=None,detail=None,release=False):
   with self.tx() as db:
@@ -56,9 +64,74 @@ class Catalog:
    if release and (row['state']!='CLEANING' or state!='CLEANED' or exit_code is None):raise Conflict('cleanup not established; refs retained')
    db.execute('UPDATE runtimes SET state=?,exit_code=?,detail=? WHERE id=?',(state,exit_code,detail,id))
    if release:
+    if db.execute('SELECT 1 FROM consumers WHERE runtime=?',(id,)).fetchone():raise Conflict('private mounts still consume shared lowers')
     if state!='CLEANED':raise Conflict('cannot release before CLEANED')
     db.execute('DELETE FROM refs WHERE runtime=?',(id,))
  def inspect(self,id=None):
   with self.tx() as db:
    rows=db.execute('SELECT * FROM runtimes'+(' WHERE id=?' if id else ''),((id,) if id else ())).fetchall()
    return [dict(r,refs=[x[0] for x in db.execute('SELECT digest FROM refs WHERE runtime=?',(r['id'],))]) for r in rows]
+
+ @staticmethod
+ def boot_id():
+  try:return pathlib.Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+  except OSError:return 'unavailable'
+ @staticmethod
+ def process_start(pid):
+  try:return pathlib.Path('/proc/'+str(pid)+'/stat').read_text().rsplit(')',1)[1].split()[19]
+  except (OSError,IndexError):return None
+ def lower_claim(self,digest,runtime,evict=False):
+  with self.tx() as db:
+   if not db.execute('SELECT 1 FROM refs WHERE runtime=? AND digest=?',(runtime,digest)).fetchone():raise Conflict('lower operation requires persistent ref')
+   row=dict(db.execute('SELECT * FROM lowers WHERE digest=?',(digest,)).fetchone())
+   if row['state']=='UNKNOWN':raise Conflict('shared lower UNKNOWN; refs retained')
+   if evict and db.execute('SELECT COUNT(*) FROM consumers WHERE digest=? AND runtime!=?',(digest,runtime)).fetchone()[0]>0:return dict(row,action='RETAIN')
+   if row['state'] in ('MOUNTING','EVICTING'):return dict(row,action='WAIT')
+   if (not evict and row['state']=='READY') or (evict and row['state']=='UNMOUNTED'):return dict(row,action='REUSE' if not evict else 'ABSENT')
+   token=uuid.uuid4().hex;state='EVICTING' if evict else 'MOUNTING'
+   db.execute('UPDATE lowers SET state=?,op=?,owner=?,detail=NULL WHERE digest=?',(state,token,runtime,digest))
+   return dict(row,state=state,op=token,owner=runtime,action='UNMOUNT' if evict else 'MOUNT')
+ def lower_finish(self,digest,op,state,detail=None):
+  if state not in ('READY','UNMOUNTED','UNKNOWN'):raise Conflict('invalid shared lower result')
+  with self.tx() as db:
+   row=db.execute('SELECT * FROM lowers WHERE digest=?',(digest,)).fetchone()
+   if not row or row['op']!=op or row['state'] not in ('MOUNTING','EVICTING'):raise Conflict('stale shared lower observation')
+   if state=='READY' and row['state']!='MOUNTING':raise Conflict('unexpected READY')
+   if state=='UNMOUNTED' and row['state']!='EVICTING':raise Conflict('unexpected UNMOUNTED')
+   db.execute('UPDATE lowers SET state=?,detail=? WHERE digest=? AND op=?',(state,detail,digest,op))
+ def lower_rows(self):
+  with self.tx() as db:return [dict(r) for r in db.execute('SELECT * FROM lowers')]
+ def claim(self,id,kind):
+  token=uuid.uuid4().hex
+  with self.tx() as db:
+   row=db.execute('SELECT state FROM runtimes WHERE id=?',(id,)).fetchone()
+   if not row or row['state'] in ('UNKNOWN','CLEANED'):raise Conflict('runtime unavailable')
+   active=[r['kind'] for r in db.execute('SELECT kind FROM operations WHERE runtime=?',(id,))]
+   if kind in active or kind=='cleanup' and active or 'cleanup' in active:raise Conflict('runtime operation BUSY')
+   db.execute('INSERT INTO operations VALUES(?,?,?)',(id,kind,token))
+  return token
+ def finish(self,id,kind,token):
+  with self.tx() as db:db.execute('DELETE FROM operations WHERE runtime=? AND kind=? AND token=?',(id,kind,token))
+ def desire_stop(self,id):
+  with self.tx() as db:
+   if not db.execute('SELECT 1 FROM controls WHERE runtime=?',(id,)).fetchone():raise Conflict('unknown runtime')
+   db.execute("UPDATE controls SET desired='STOPPED' WHERE runtime=?",(id,))
+ def control(self,id):
+  with self.tx() as db:
+   row=db.execute('SELECT * FROM controls WHERE runtime=?',(id,)).fetchone()
+   return dict(row) if row else None
+ def reconcile(self,id):
+  with self.tx() as db:
+   row=db.execute('SELECT * FROM runtimes WHERE id=?',(id,)).fetchone();owner=db.execute('SELECT * FROM controls WHERE runtime=?',(id,)).fetchone()
+   if not row:raise Conflict('unknown runtime')
+   if row['state'] in ('CLEANED','UNKNOWN','EXITED'):return row['state']
+   if owner and owner['mode']=='detached' and row['state']=='RUNNING':return row['state']
+   if owner and owner['boot']==self.boot_id() and owner['start'] is not None and owner['start']==self.process_start(owner['pid']):raise Conflict('owner still alive; no reconciliation')
+   db.execute("UPDATE runtimes SET state='UNKNOWN',detail=? WHERE id=?",('owner absent; pending effects need operator inspection; refs retained',id))
+   return 'UNKNOWN'
+
+ def retire_consumers(self,id,op):
+  with self.tx() as db:
+   row=db.execute('SELECT state,op FROM runtimes WHERE id=?',(id,)).fetchone()
+   if not row or row['state']!='CLEANING' or row['op']!=op:raise Conflict('only confirmed private cleanup can retire mount consumers')
+   db.execute('DELETE FROM consumers WHERE runtime=?',(id,))
