@@ -1,0 +1,694 @@
+[
+  {
+    "argv": [
+      "ctr",
+      "namespaces",
+      "create",
+      "light-e2a18d3a4c9a"
+    ],
+    "seconds": 0.009779329000593862,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "tmpfs",
+      "-o",
+      "size=64m,mode=0700",
+      "tmpfs",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/warmup-/dynamic-0/writable"
+    ],
+    "seconds": 0.001750806000927696,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "overlay",
+      "overlay",
+      "-o",
+      "lowerdir=/home/investigator/take-home-benchmark-ace62ac/.work/dynamic-input/dynamic,upperdir=/home/investigator/take-home-benchmark-ace62ac/.work/measurements/warmup-/dynamic-0/writable/upper,workdir=/home/investigator/take-home-benchmark-ace62ac/.work/measurements/warmup-/dynamic-0/writable/work",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/warmup-/dynamic-0/root"
+    ],
+    "seconds": 0.0010306749991286779,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "runc",
+      "spec",
+      "--bundle",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/warmup-/dynamic-0"
+    ],
+    "seconds": 0.0028517320006358204,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-e2a18d3a4c9a",
+      "run",
+      "--config",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/warmup-/dynamic-0/config.json",
+      "--detach",
+      "--null-io",
+      "light-e2a18d3a4c9a"
+    ],
+    "seconds": 0.04049137000038172,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-e2a18d3a4c9a",
+      "tasks",
+      "list"
+    ],
+    "seconds": 0.005006957999285078,
+    "exit_code": 0,
+    "stdout": "TASK                  PID       STATUS    \nlight-e2a18d3a4c9a    101270    RUNNING\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/investigator/take-home-benchmark-ace62ac/.work/runtime-observer",
+      "--namespace",
+      "light-e2a18d3a4c9a",
+      "--id",
+      "light-e2a18d3a4c9a",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "seconds": 0.017127138999057934,
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"light-e2a18d3a4c9a\",\"exit_code\":0,\"exited_at\":\"2026-12-17T21:57:30.601291188Z\",\"namespace\":\"light-e2a18d3a4c9a\",\"status\":\"EXITED\",\"task_pid\":101270}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-e2a18d3a4c9a",
+      "tasks",
+      "delete",
+      "light-e2a18d3a4c9a"
+    ],
+    "seconds": 0.0127686879986868,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-e2a18d3a4c9a",
+      "containers",
+      "delete",
+      "light-e2a18d3a4c9a"
+    ],
+    "seconds": 0.0051049579997197725,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/warmup-/dynamic-0/root"
+    ],
+    "seconds": 0.0016900139999052044,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/warmup-/dynamic-0/writable"
+    ],
+    "seconds": 0.0009377570004289737,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "namespaces",
+      "remove",
+      "light-e2a18d3a4c9a"
+    ],
+    "seconds": 0.004434077000041725,
+    "exit_code": 0,
+    "stdout": "light-e2a18d3a4c9a\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "tasks",
+      "list"
+    ],
+    "seconds": 0.005318625999279902,
+    "exit_code": 0,
+    "stdout": "TASK                                  PID       STATUS    \nr-973f33c1f9d94026846afc6be6d867de    101404    RUNNING\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "tasks",
+      "list"
+    ],
+    "seconds": 0.004233117999319802,
+    "exit_code": 0,
+    "stdout": "TASK                                  PID       STATUS    \nr-c51ec3f89aba4954ae49bbba34e7eec4    101551    RUNNING\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "tasks",
+      "list"
+    ],
+    "seconds": 0.00409619999845745,
+    "exit_code": 0,
+    "stdout": "TASK                                  PID       STATUS    \nr-ce51d3e993314ceda4206bc9f3329108    101695    RUNNING\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "namespaces",
+      "create",
+      "light-8564872e9de7"
+    ],
+    "seconds": 0.005012206998799229,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "tmpfs",
+      "-o",
+      "size=64m,mode=0700",
+      "tmpfs",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-1/writable"
+    ],
+    "seconds": 0.0006026709997968283,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "overlay",
+      "overlay",
+      "-o",
+      "lowerdir=/home/investigator/take-home-benchmark-ace62ac/.work/dynamic-input/dynamic,upperdir=/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-1/writable/upper,workdir=/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-1/writable/work",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-1/root"
+    ],
+    "seconds": 0.00048821299969858956,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "runc",
+      "spec",
+      "--bundle",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-1"
+    ],
+    "seconds": 0.001482886998928734,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-8564872e9de7",
+      "run",
+      "--config",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-1/config.json",
+      "--detach",
+      "--null-io",
+      "light-8564872e9de7"
+    ],
+    "seconds": 0.03839018599865085,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-8564872e9de7",
+      "tasks",
+      "list"
+    ],
+    "seconds": 0.004005699000117602,
+    "exit_code": 0,
+    "stdout": "TASK                  PID       STATUS    \nlight-8564872e9de7    101837    RUNNING\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/investigator/take-home-benchmark-ace62ac/.work/runtime-observer",
+      "--namespace",
+      "light-8564872e9de7",
+      "--id",
+      "light-8564872e9de7",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "seconds": 0.015679752001233282,
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"light-8564872e9de7\",\"exit_code\":0,\"exited_at\":\"2026-12-17T21:57:32.790358951Z\",\"namespace\":\"light-8564872e9de7\",\"status\":\"EXITED\",\"task_pid\":101837}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-8564872e9de7",
+      "tasks",
+      "delete",
+      "light-8564872e9de7"
+    ],
+    "seconds": 0.010683628999686334,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-8564872e9de7",
+      "containers",
+      "delete",
+      "light-8564872e9de7"
+    ],
+    "seconds": 0.00495274800050538,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-1/root"
+    ],
+    "seconds": 0.0016770139991422184,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-1/writable"
+    ],
+    "seconds": 0.0007913400004326832,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "namespaces",
+      "remove",
+      "light-8564872e9de7"
+    ],
+    "seconds": 0.00392324100175756,
+    "exit_code": 0,
+    "stdout": "light-8564872e9de7\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "namespaces",
+      "create",
+      "light-85d16b6b2ca2"
+    ],
+    "seconds": 0.005085623999548261,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "tmpfs",
+      "-o",
+      "size=64m,mode=0700",
+      "tmpfs",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-2/writable"
+    ],
+    "seconds": 0.0005676709988620132,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "overlay",
+      "overlay",
+      "-o",
+      "lowerdir=/home/investigator/take-home-benchmark-ace62ac/.work/dynamic-input/dynamic,upperdir=/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-2/writable/upper,workdir=/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-2/writable/work",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-2/root"
+    ],
+    "seconds": 0.0005545039985008771,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "runc",
+      "spec",
+      "--bundle",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-2"
+    ],
+    "seconds": 0.0015002210002421634,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-85d16b6b2ca2",
+      "run",
+      "--config",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-2/config.json",
+      "--detach",
+      "--null-io",
+      "light-85d16b6b2ca2"
+    ],
+    "seconds": 0.040294618000189075,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-85d16b6b2ca2",
+      "tasks",
+      "list"
+    ],
+    "seconds": 0.004395869000290986,
+    "exit_code": 0,
+    "stdout": "TASK                  PID       STATUS    \nlight-85d16b6b2ca2    101959    RUNNING\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/investigator/take-home-benchmark-ace62ac/.work/runtime-observer",
+      "--namespace",
+      "light-85d16b6b2ca2",
+      "--id",
+      "light-85d16b6b2ca2",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "seconds": 0.01731901499988453,
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"light-85d16b6b2ca2\",\"exit_code\":0,\"exited_at\":\"2026-12-17T21:57:33.32040812Z\",\"namespace\":\"light-85d16b6b2ca2\",\"status\":\"EXITED\",\"task_pid\":101959}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-85d16b6b2ca2",
+      "tasks",
+      "delete",
+      "light-85d16b6b2ca2"
+    ],
+    "seconds": 0.009859996000159299,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-85d16b6b2ca2",
+      "containers",
+      "delete",
+      "light-85d16b6b2ca2"
+    ],
+    "seconds": 0.005181041999094305,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-2/root"
+    ],
+    "seconds": 0.001407052999638836,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-2/writable"
+    ],
+    "seconds": 0.0007642149994353531,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "namespaces",
+      "remove",
+      "light-85d16b6b2ca2"
+    ],
+    "seconds": 0.004272366999430233,
+    "exit_code": 0,
+    "stdout": "light-85d16b6b2ca2\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "tasks",
+      "list"
+    ],
+    "seconds": 0.004225991999192047,
+    "exit_code": 0,
+    "stdout": "TASK                                  PID       STATUS    \nr-e6bb456348f744588f38b654557ee4fd    102090    RUNNING\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "namespaces",
+      "create",
+      "light-8ce62beed525"
+    ],
+    "seconds": 0.004507827999987057,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "tmpfs",
+      "-o",
+      "size=64m,mode=0700",
+      "tmpfs",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-0/writable"
+    ],
+    "seconds": 0.0005139210006745998,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "overlay",
+      "overlay",
+      "-o",
+      "lowerdir=/home/investigator/take-home-benchmark-ace62ac/.work/dynamic-input/dynamic,upperdir=/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-0/writable/upper,workdir=/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-0/writable/work",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-0/root"
+    ],
+    "seconds": 0.000604337999902782,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "runc",
+      "spec",
+      "--bundle",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-0"
+    ],
+    "seconds": 0.0015402629996970063,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-8ce62beed525",
+      "run",
+      "--config",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-0/config.json",
+      "--detach",
+      "--null-io",
+      "light-8ce62beed525"
+    ],
+    "seconds": 0.028638315001444425,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-8ce62beed525",
+      "tasks",
+      "list"
+    ],
+    "seconds": 0.00462132900065626,
+    "exit_code": 0,
+    "stdout": "TASK                  PID       STATUS    \nlight-8ce62beed525    102227    RUNNING\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/home/investigator/take-home-benchmark-ace62ac/.work/runtime-observer",
+      "--namespace",
+      "light-8ce62beed525",
+      "--id",
+      "light-8ce62beed525",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "seconds": 0.018984694999744534,
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"light-8ce62beed525\",\"exit_code\":0,\"exited_at\":\"2026-12-17T21:57:34.372439178Z\",\"namespace\":\"light-8ce62beed525\",\"status\":\"EXITED\",\"task_pid\":102227}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-8ce62beed525",
+      "tasks",
+      "delete",
+      "light-8ce62beed525"
+    ],
+    "seconds": 0.011755386000004364,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "light-8ce62beed525",
+      "containers",
+      "delete",
+      "light-8ce62beed525"
+    ],
+    "seconds": 0.006376094001097954,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-0/root"
+    ],
+    "seconds": 0.0015242619992932305,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-benchmark-ace62ac/.work/measurements/sample-/dynamic-0/writable"
+    ],
+    "seconds": 0.0008485489997838158,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "namespaces",
+      "remove",
+      "light-8ce62beed525"
+    ],
+    "seconds": 0.005435918999864953,
+    "exit_code": 0,
+    "stdout": "light-8ce62beed525\n",
+    "stderr": ""
+  }
+]

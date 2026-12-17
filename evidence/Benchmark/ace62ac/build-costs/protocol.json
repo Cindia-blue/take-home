@@ -1,0 +1,6 @@
+{
+  "seed": 20261217,
+  "source_read_warmup": "one excluded read of local input files before all methods",
+  "method_order": "seeded shuffle per sample",
+  "cold_page_cache": "NOT RUN"
+}

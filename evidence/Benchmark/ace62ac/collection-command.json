@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T22:01:15.824966+00:00",
+  "end_utc": "2026-12-17T22:01:16.535200+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home-benchmark-ace62ac && sudo python3 collect-evidence.py",
+  "exit_code": 0,
+  "stdout": "{\"source\": \"ace62acaf53dc3ee3354c6b022b6ae2687c4ba8c\", \"all_source_matches\": true, \"all_runtimes_cleaned\": 8, \"refs\": 0, \"consumers\": 0, \"artifacts_verified\": 6}\n",
+  "stderr": ""
+}

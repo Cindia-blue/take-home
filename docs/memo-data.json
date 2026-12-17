@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-17",
+  "implementation_evidence": "Independently validated core: 3 tasks plus 2 harnesses, 5 actual EROFS builds and 6 logical combinations; selected pinned Python 3.12/pytest workloads ran. One same-name harness update adds one build. Concurrent copy-up/deletion, H1/H2 pinning and A-cleanup/B-liveness passed. The first actual terminal video is 19.7seconds; it honestly labels measurements as pending at that recording time.",
+  "methodology": "ARM64 Ubuntu 24.04 VM; containerd 2.2.1/runc 1.3.4. Three serial randomized samples per method after one excluded warmup. Same dependency oracle, UID 65534, no capabilities, seccomp, 256 MiB memory, 64 PIDs, 1 CPU and 64 MiB writable tmpfs. Actual OCI and cgroup limits match. Local inputs are ready, host page cache uncontrolled; true cold cache NOT RUN. Startup is full request-to-ready including each path management/validation/installation. Build timers have one common source-read warmup. Storage is published immutable regular-file bytes, excluding catalog/private-state overhead. Old versions are retained during both update branches. Dynamic loading here is modeled as offline installation from locked wheels, not a claim about Runta's undisclosed production loader.",
+  "measurements": {
+    "dynamic": {
+      "startup": "0.482s",
+      "build": "0.057s",
+      "storage": "44.9MiB",
+      "task_update": "0.035s / 37.3MiB",
+      "harness_update": "0.11ms /16B"
+    },
+    "proposed": {
+      "startup": "0.456s",
+      "build": "0.254s",
+      "storage": "39.4MiB",
+      "task_update": "0.231s / 37.9MiB",
+      "harness_update": "24.18ms /1.508MiB"
+    }
+  },
+  "result_interpretation": "These tiny samples do not show a compelling startup win: medians differ by about 25 ms. EROFS moves installation earlier but SHA/inventory checks and mounts consume much of that benefit. Initial conversion is slower. A plugin-only harness change adds about 1.5 MiB for a whole new EROFS artifact versus 16 bytes of dynamic recipe/plugin data; wheel versions do not change. A task change adds about 38 MiB on either path. This is feasibility evidence, not a production adoption/performance claim. The storage difference partly reflects the bundled pip installer and wheels in the dynamic fixture, not general EROFS deduplication. Both methods already store components independently.",
+  "correctness_evidence": "D2 independent acceptance: exact exit evidence, shared mount IDs, duplicate protection, queued stop races, stale wait, retryable read-only deadline and conservative ownership. Core demo independently observed unchanged physical H1, new H2 file hash and zero final refs/consumers with all tasks/mounts cleaned. Failed/uncertain executions retain references; aliases use expected revisions.",
+  "evidence_paths": "evidence/Benchmark/ace62ac/{summary.json,measurements,build-costs}; evidence/Demo/v1-63db7b2; independent acceptance reports and source manifests."
+}

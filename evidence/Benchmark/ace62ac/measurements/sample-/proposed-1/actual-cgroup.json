@@ -1,0 +1,16 @@
+{
+  "pid": 102090,
+  "membership": "0::/composer-64cd0823a742/r-e6bb456348f744588f38b654557ee4fd\n",
+  "limits": {
+    "memory.max": "268435456",
+    "memory.swap.max": "0",
+    "pids.max": "64",
+    "cpu.max": "100000 100000"
+  },
+  "usage": {
+    "memory.current": "21045248\n",
+    "memory.peak": "21258240\n",
+    "cpu.stat": "usage_usec 249637\nuser_usec 239652\nsystem_usec 9985\ncore_sched.force_idle_usec 0\nnr_periods 3\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "io.stat": ""
+  }
+}

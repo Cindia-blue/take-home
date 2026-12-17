@@ -1,14 +1,15 @@
-# Implementation sequence
+# Current reduced delivery scope
 
-| Stage | Demo increment | Required evidence | Current state |
-|---|---|---|---|
-| D0 | Freeze contracts/environment, demo story, inputs/baselines/profile | environment/manifest/security provenance and acceptance contract | PASS, see evidence/D0 |
-| D1 | Small Python/pytest vertical slice; focused F03/F04 correction | source-bound tests and independent Reviewer validation | INDEPENDENT PASS source1c1c676 |
-| Review boundary | Independent F01/F03/F04 + D1 review | source1c1c676 accepted; VM released | PASS |
-| D2 | Shared-lower authority and detached CLI lifecycle | source-bound duplicate/shared-mount/stop-race tests + independent review | CANDIDATE |
-| D3 | 20 tasks + 3 harnesses, independent updates | 23 builds, 60 metadata combinations, selected runs, H1/H2 coexistence | NOT RUN |
-| D4 | Concurrent filesystems/lifecycle fault handling | A cleanup while B alive, refs/UNKNOWN failures | NOT RUN |
-| D5 | Comparative measured results | four methods, five samples per cache condition, raw failures | NOT RUN |
-| D6 | Five-minute final demonstration and two-page memo | fresh reproducible run and final resource inventory | NOT RUN |
+Original detailed design remains a reference, not an obligation to implement production control planes. User explicitly prioritized a lightweight demonstration on2026-12-17.
 
-Only implement what supports demo, correctness or measurement. Generated artifacts, package wheels, VM images and credentials stay outside tracked files. No publishing/push is authorized. D1 review is mandatory even though the final demo requires later stages.
+| Gate | State | Exact evidence |
+|---|---|---|
+| D0 contracts/environment | PASS | evidence/D0; frozen reference preserved |
+| D1 F01/F03/F04 | Independent PASS | source1c1c676 |
+| D2 lifecycle/shared mounts | Independent PASS | source696c117, original race replays |
+| Minimal3task/2harness core | Independent PASS | source6faa21e,5initialbuilds+1update,6logicalpairs |
+| First actual video | Scoped independent PASS | source63db7b2,19.7s immutable v1 |
+| Minimal dynamic/proposed benchmark | Producer measured; independent audit pending | sourceace62ac,3samples/method +warmups, both update axes |
+| Two-page memo/final package | Final independent review pending | output/pdf, source manifests and raw evidence |
+
+20×3, four-method matrices, broaderfaultcoverage and productionfeatures are deferred in EXTENSIONS.md. The final deadline does not convert pending/NOTRUN gates into PASS. No automatic artifactGC, scheduler, daemon or custom snapshotter is introduced.

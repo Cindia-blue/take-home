@@ -57,3 +57,18 @@ sudo python3 benchmarks/light.py build-update --fixtures .work/fixtures --output
 ```
 
 Only dynamic loading and the proposal are measured. One warmup per method is excluded, then three serial samples use seeded randomized order and identical direct-init payload/security/resource limits. Startup is request-to-ready, including each path's management/validation/install work; process-start-to-ready and cleanup are separate. Inputs are already local; true page-cache cold is NOT RUN. Build/storage measure published immutable inputs, excluding runtime catalog/private-state overhead, with actual task/harness update branches. Both apparent and allocated bytes are recorded. The explicit discard flag preserves manifests/raw journals, then removes only unlaunched, unreferenced per-sample benchmark fixtures; it is not product artifact GC. Never compare a partial failed run as completed results.
+
+## Measured result (one small VM experiment)
+
+Three effective samples/method after an excluded warmup; local inputs ready, uncontrolled host page cache. No production latency/SLA claim. The dynamic model installs pinned local wheels; it is not evidence of Runta's actual current implementation.
+
+| Method | Request to ready, median (range) | Immutable build/prep | Initial immutable inputs | Task change | Harness change |
+|---|---|---|---|---|---|
+| Dynamic model |0.482s (0.476-0.484)|0.057s|44.9MiB|0.035s /+37.3MiB|0.11ms /+16B|
+| EROFS + OverlayFS |0.456s (0.456-0.472)|0.254s|39.4MiB|0.231s /+37.9MiB|24.18ms /+1.508MiB|
+
+The roughly25ms startup median difference is not compelling evidence of a general advantage. The proposal moves installation earlier but adds hashing, inventory checks and mounts. Conversion and updates cost more; a plugin-only update rewrites an entire EROFS harness artifact. The dynamic storage includes its installer and wheels, so this is not proof of general EROFS deduplication. Both paths already store inputs independently. Build/prep measures immutable-input construction, excluding CLI/catalog and runtime-private overhead.
+
+Raw measurements, warmups, failures, actual OCI/cgroup profiles, cache protocol and construction journals are under evidence/Benchmark/ace62ac. Recompute the descriptive summary with benchmarks/summarize.py. True page-cache cold, production workloads and larger matrices are NOT RUN.
+
+Submission artifacts: output/pdf/technical-memo.pdf (2pages), its editable inputs/render script under docs/, and the immutable first19.7s core video output/demo/v1-63db7b2/live.mp4. A later video may show the completed precomputed measurement table; v1 honestly says benchmark PENDING at its recording time. Independent reports and exact source identities are under evidence/independent.

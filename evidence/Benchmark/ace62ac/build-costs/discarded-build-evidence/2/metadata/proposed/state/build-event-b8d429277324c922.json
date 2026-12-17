@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "fsck.erofs",
+    "/home/investigator/take-home-benchmark-ace62ac/.work/build-costs/2/proposed/state/build-ggqdpwwa/image.erofs"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

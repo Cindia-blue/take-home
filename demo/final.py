@@ -66,6 +66,13 @@ Path('/work/done').write_text('ok')
  assert actual_builds()==6
  print('H1',h[:16],'-> H2',updated['digest'][:16],'; old runtime saw v1; new runtime saw v2-update',flush=True);mark('4 Independent harness update; old runtime pinned; tasks unchanged')
  results={'milestones':milestones,'physical_H1_sha_after_publish':hashlib.sha256(old_bytes).hexdigest(),'physical_H2_sha_observed_by_new_runtime':new_lines[1],'shared_mount_ids_before_and_after_A_cleanup':initial_mount_ids,'actual_refs_after_A_cleanup':{'A':len(actual_A['refs']),'B':len(actual_B['refs'])},'pinned_B':pinned_B,'updated_selection':updated_selection,'mkfs_erofs_invocations':actual_builds(),'initial_builds':5,'logical_combinations':6,'update_builds':1,'initial_selected':selected,'concurrent_runtimes':[ar,b],'shared_lowers':lowers,'published':published,'updated':new,'task_digests_unchanged':True,'seconds':time.monotonic()-start,'benchmark':'NOT PROVIDED'}
- if a.benchmark_results:results['benchmark']=json.loads(pathlib.Path(a.benchmark_results).read_text());print('6 Comparative benchmark: precomputed results loaded from',a.benchmark_results,flush=True);print(json.dumps(results['benchmark'].get('summary',results['benchmark'].get('medians',{'detail':'See source-bound raw result file'})),indent=2))
+ if a.benchmark_results:
+  results['benchmark']=json.loads(pathlib.Path(a.benchmark_results).read_text())
+  print('6 Measured comparison: 3 samples/method, local inputs ready, true cold NOT RUN',flush=True)
+  for method,metrics in results['benchmark']['summary'].items():
+   print(f"{method}: ready {metrics['ready_median_seconds']:.3f}s | build {metrics['initial_build_median_seconds']:.3f}s | inputs {metrics['initial_immutable_input_MiB']:.1f}MiB | task update {metrics['task_update_seconds']:.3f}s | harness update {metrics['harness_update_seconds']:.5f}s",flush=True)
+  print('Tiny samples: no compelling startup win; EROFS build/update costs are higher. Raw:',a.benchmark_results,flush=True)
+  time.sleep(max(3,a.pause_seconds))
+ results['seconds']=time.monotonic()-start
  (w/'result.json').write_text(json.dumps(results,indent=2));print('CORE DEMO PASS',results['seconds'],'seconds; comparative benchmark',('LOADED' if a.benchmark_results else 'PENDING'),flush=True);assert results['seconds']<300
 if __name__=='__main__':main()

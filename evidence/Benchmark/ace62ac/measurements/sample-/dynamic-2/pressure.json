@@ -1,0 +1,5 @@
+{
+  "cpu": "some avg10=0.36 avg60=0.06 avg300=0.05 total=19302860\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+  "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=185751\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=183453\n",
+  "io": "some avg10=0.54 avg60=0.09 avg300=0.05 total=11258795\nfull avg10=0.54 avg60=0.09 avg300=0.04 total=10703179\n"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "argv": [
+      "uname",
+      "-a"
+    ],
+    "exit_code": 0,
+    "stdout": "Linux composition-arm64 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:46:24 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "version"
+    ],
+    "exit_code": 0,
+    "stdout": "Client:\n  Version:  2.2.1\n  Revision: \n  Go version: go1.24.13\n\nServer:\n  Version:  2.2.1\n  Revision: \n  UUID: 156dd93c-5e80-49cd-920d-f17488b29049\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "runc",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "runc version 1.3.4-0ubuntu1~24.04.1\nspec: 1.2.1\ngo: go1.24.4\nlibseccomp: 2.5.5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "findmnt",
+      "--json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/\",\n         \"source\": \"/dev/vda1\",\n         \"fstype\": \"ext4\",\n         \"options\": \"rw,relatime,discard,errors=remount-ro,commit=30\",\n         \"children\": [\n            {\n               \"target\": \"/sys\",\n               \"source\": \"sysfs\",\n               \"fstype\": \"sysfs\",\n               \"options\": \"rw,nosuid,nodev,noexec,relatime\",\n               \"children\": [\n                  {\n                     \"target\": \"/sys/firmware/efi/efivars\",\n                     \"source\": \"efivarfs\",\n                     \"fstype\": \"efivarfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/kernel/security\",\n                     \"source\": \"securityfs\",\n                     \"fstype\": \"securityfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/fs/cgroup\",\n                     \"source\": \"cgroup2\",\n                     \"fstype\": \"cgroup2\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot\"\n                  },{\n                     \"target\": \"/sys/fs/pstore\",\n                     \"source\": \"pstore\",\n                     \"fstype\": \"pstore\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/fs/bpf\",\n                     \"source\": \"bpf\",\n                     \"fstype\": \"bpf\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime,mode=700\"\n                  },{\n                     \"target\": \"/sys/kernel/debug\",\n                     \"source\": \"debugfs\",\n                     \"fstype\": \"debugfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/kernel/tracing\",\n                     \"source\": \"tracefs\",\n                     \"fstype\": \"tracefs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/fs/fuse/connections\",\n                     \"source\": \"fusectl\",\n                     \"fstype\": \"fusectl\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/kernel/config\",\n                     \"source\": \"configfs\",\n                     \"fstype\": \"configfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  }\n               ]\n            },{\n               \"target\": \"/proc\",\n               \"source\": \"proc\",\n               \"fstype\": \"proc\",\n               \"options\": \"rw,nosuid,nodev,noexec,relatime\",\n               \"children\": [\n                  {\n                     \"target\": \"/proc/sys/fs/binfmt_misc\",\n                     \"source\": \"systemd-1\",\n                     \"fstype\": \"autofs\",\n                     \"options\": \"rw,relatime,fd=32,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=2230\",\n                     \"children\": [\n                        {\n                           \"target\": \"/proc/sys/fs/binfmt_misc\",\n                           \"source\": \"binfmt_misc\",\n                           \"fstype\": \"binfmt_misc\",\n                           \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                        }\n                     ]\n                  }\n               ]\n            },{\n               \"target\": \"/dev\",\n               \"source\": \"udev\",\n               \"fstype\": \"devtmpfs\",\n               \"options\": \"rw,nosuid,relatime,size=1960740k,nr_inodes=490185,mode=755,inode64\",\n               \"children\": [\n                  {\n                     \"target\": \"/dev/pts\",\n                     \"source\": \"devpts\",\n                     \"fstype\": \"devpts\",\n                     \"options\": \"rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000\"\n                  },{\n                     \"target\": \"/dev/shm\",\n                     \"source\": \"tmpfs\",\n                     \"fstype\": \"tmpfs\",\n                     \"options\": \"rw,nosuid,nodev,inode64\"\n                  },{\n                     \"target\": \"/dev/hugepages\",\n                     \"source\": \"hugetlbfs\",\n                     \"fstype\": \"hugetlbfs\",\n                     \"options\": \"rw,nosuid,nodev,relatime,pagesize=2M\"\n                  },{\n                     \"target\": \"/dev/mqueue\",\n                     \"source\": \"mqueue\",\n                     \"fstype\": \"mqueue\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  }\n               ]\n            },{\n               \"target\": \"/run\",\n               \"source\": \"tmpfs\",\n               \"fstype\": \"tmpfs\",\n               \"options\": \"rw,nosuid,nodev,noexec,relatime,size=399520k,mode=755,inode64\",\n               \"children\": [\n                  {\n                     \"target\": \"/run/lock\",\n                     \"source\": \"tmpfs\",\n                     \"fstype\": \"tmpfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime,size=5120k,inode64\"\n                  },{\n                     \"target\": \"/run/user/1001\",\n                     \"source\": \"tmpfs\",\n                     \"fstype\": \"tmpfs\",\n                     \"options\": \"rw,nosuid,nodev,relatime,size=399516k,nr_inodes=99879,mode=700,uid=1001,gid=1001,inode64\"\n                  }\n               ]\n            },{\n               \"target\": \"/boot\",\n               \"source\": \"/dev/vda16\",\n               \"fstype\": \"ext4\",\n               \"options\": \"rw,relatime\",\n               \"children\": [\n                  {\n                     \"target\": \"/boot/efi\",\n                     \"source\": \"/dev/vda15\",\n                     \"fstype\": \"vfat\",\n                     \"options\": \"rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro\"\n                  }\n               ]\n            }\n         ]\n      }\n   ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "losetup",
+      "--list",
+      "--json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"loopdevices\": [\n\n   ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "namespaces",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "NAME                  LABELS \ncomposer-03edffca376c        \ncomposer-0a87123de863        \ncomposer-10b2b8f315ab        \ncomposer-11c2f3c749ba        \ncomposer-142ff6946e9c        \ncomposer-1c8aeb177bd8        \ncomposer-1d1313182da6        \ncomposer-2018f30c9c2b        \ncomposer-22f2351826dc        \ncomposer-25bc840e18c2        \ncomposer-2972a2300412        \ncomposer-29f697308983        \ncomposer-33469c8e0cc0        \ncomposer-339014a7560c        \ncomposer-35c0e924dcbc        \ncomposer-372fd5998f08        \ncomposer-3d6504e9461e        \ncomposer-3f68531745a2        \ncomposer-42bcffa13a9d        \ncomposer-449c24083c30        \ncomposer-4bdc58e0de1a        \ncomposer-4ccc38e846c9        \ncomposer-50d236fedde5        \ncomposer-529ec2c4e612        \ncomposer-561e1c7d1ddf        \ncomposer-59a1d89fb58c        \ncomposer-5da6d680b2ba        \ncomposer-5dd3732a8914        \ncomposer-618b67da9ea4        \ncomposer-64cd0823a742        \ncomposer-65feb2f255de        \ncomposer-66435f62e74a        \ncomposer-6d6ed0cf1fc5        \ncomposer-6f47433584df        \ncomposer-70774b830e18        \ncomposer-7de56c36fda2        \ncomposer-810f5965b6dd        \ncomposer-89b404da953f        \ncomposer-8e36a8c64626        \ncomposer-8f0322b1c25a        \ncomposer-924902585f3a        \ncomposer-94849a4273b9        \ncomposer-9a4ac59ea8b1        \ncomposer-9b2e00e1fe77        \ncomposer-9ccb74afb53b        \ncomposer-9de61d9e1dff        \ncomposer-a2c0518fe0d4        \ncomposer-a39bd9ff502b        \ncomposer-a9cfdcce501b        \ncomposer-af59c5dedfc4        \ncomposer-b02651481505        \ncomposer-b537afbcc46d        \ncomposer-c4518c25504b        \ncomposer-c8406607e30f        \ncomposer-d222866c37e2        \ncomposer-d85124980294        \ncomposer-d94edc0f2144        \ncomposer-db625c96d3ce        \ncomposer-e1ff291338e4        \ncomposer-e3feae35100f        \ncomposer-e4714167508a        \ncomposer-eb879cd46bdf        \ncomposer-ed63131c6255        \ncomposer-f08897c582ee        \ncomposer-f807304d09ac        \n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "df",
+      "-B1",
+      "/"
+    ],
+    "exit_code": 0,
+    "stdout": "Filesystem       1B-blocks        Used  Available Use% Mounted on\n/dev/vda1      15523123200 13862998016 1643347968  90% /\n",
+    "stderr": ""
+  }
+]

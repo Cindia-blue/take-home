@@ -1,0 +1,171 @@
+{
+  "seed": 20261217,
+  "condition": "local inputs ready; host page cache uncontrolled; true cold NOT RUN",
+  "samples": [
+    {
+      "started_utc": "2026-12-17T21:57:30.074406+00:00",
+      "completed_utc": "2026-12-17T21:57:30.627798+00:00",
+      "method": "dynamic",
+      "sample": 0,
+      "warmup": true,
+      "ready_seconds": 0.504425764998814,
+      "management_seconds": 0.057731468999918434,
+      "process_start_to_ready_seconds": 0.44669429599889554,
+      "completion_seconds": 0.5279004969997914,
+      "release_to_exit_seconds": 0.01755501800107595,
+      "cleanup_seconds": 0.025494207000519964,
+      "actual_exit": 0,
+      "oracle": {
+        "result": 42,
+        "harness": "v1",
+        "pytest": "8.3.5"
+      },
+      "profile_sha256": "192b6014e12426f6948a79e097ed0964a66f4e0aedb4e374cc9b8ef5a41e8b68"
+    },
+    {
+      "started_utc": "2026-12-17T21:57:30.628308+00:00",
+      "completed_utc": "2026-12-17T21:57:31.215321+00:00",
+      "method": "proposed",
+      "sample": 0,
+      "warmup": true,
+      "ready_seconds": 0.5124057869998069,
+      "management_seconds": 0.25989177900009963,
+      "process_start_to_ready_seconds": 0.25251400799970725,
+      "completion_seconds": 0.5388355849991058,
+      "release_to_exit_seconds": 0.020305414998802007,
+      "cleanup_seconds": 0.048178558001382044,
+      "actual_exit": 0,
+      "oracle": {
+        "result": 42,
+        "harness": "v1",
+        "pytest": "8.3.5"
+      },
+      "profile_sha256": "192b6014e12426f6948a79e097ed0964a66f4e0aedb4e374cc9b8ef5a41e8b68"
+    },
+    {
+      "started_utc": "2026-12-17T21:57:31.215695+00:00",
+      "completed_utc": "2026-12-17T21:57:31.757335+00:00",
+      "method": "proposed",
+      "sample": 0,
+      "warmup": false,
+      "ready_seconds": 0.47240904299906106,
+      "management_seconds": 0.22771422299956612,
+      "process_start_to_ready_seconds": 0.24469481999949494,
+      "completion_seconds": 0.4979852079995908,
+      "release_to_exit_seconds": 0.02051858300001186,
+      "cleanup_seconds": 0.043656230000124197,
+      "actual_exit": 0,
+      "oracle": {
+        "result": 42,
+        "harness": "v1",
+        "pytest": "8.3.5"
+      },
+      "profile_sha256": "192b6014e12426f6948a79e097ed0964a66f4e0aedb4e374cc9b8ef5a41e8b68"
+    },
+    {
+      "started_utc": "2026-12-17T21:57:31.757645+00:00",
+      "completed_utc": "2026-12-17T21:57:32.288631+00:00",
+      "method": "proposed",
+      "sample": 2,
+      "warmup": false,
+      "ready_seconds": 0.4559294900009263,
+      "management_seconds": 0.21538312300071993,
+      "process_start_to_ready_seconds": 0.24054636700020637,
+      "completion_seconds": 0.48372829900108627,
+      "release_to_exit_seconds": 0.022881352000695188,
+      "cleanup_seconds": 0.047259424998628674,
+      "actual_exit": 0,
+      "oracle": {
+        "result": 42,
+        "harness": "v1",
+        "pytest": "8.3.5"
+      },
+      "profile_sha256": "192b6014e12426f6948a79e097ed0964a66f4e0aedb4e374cc9b8ef5a41e8b68"
+    },
+    {
+      "started_utc": "2026-12-17T21:57:32.289017+00:00",
+      "completed_utc": "2026-12-17T21:57:32.814187+00:00",
+      "method": "dynamic",
+      "sample": 1,
+      "warmup": false,
+      "ready_seconds": 0.4816302380004345,
+      "management_seconds": 0.047136674000284984,
+      "process_start_to_ready_seconds": 0.4344935640001495,
+      "completion_seconds": 0.5023929479993967,
+      "release_to_exit_seconds": 0.015907461998722283,
+      "cleanup_seconds": 0.02278072599983716,
+      "actual_exit": 0,
+      "oracle": {
+        "result": 42,
+        "harness": "v1",
+        "pytest": "8.3.5"
+      },
+      "profile_sha256": "192b6014e12426f6948a79e097ed0964a66f4e0aedb4e374cc9b8ef5a41e8b68"
+    },
+    {
+      "started_utc": "2026-12-17T21:57:32.814564+00:00",
+      "completed_utc": "2026-12-17T21:57:33.343754+00:00",
+      "method": "dynamic",
+      "sample": 2,
+      "warmup": false,
+      "ready_seconds": 0.4840111710000201,
+      "management_seconds": 0.04933639999944717,
+      "process_start_to_ready_seconds": 0.43467477100057295,
+      "completion_seconds": 0.5067898969991802,
+      "release_to_exit_seconds": 0.01754893399993307,
+      "cleanup_seconds": 0.02240184800029965,
+      "actual_exit": 0,
+      "oracle": {
+        "result": 42,
+        "harness": "v1",
+        "pytest": "8.3.5"
+      },
+      "profile_sha256": "192b6014e12426f6948a79e097ed0964a66f4e0aedb4e374cc9b8ef5a41e8b68"
+    },
+    {
+      "started_utc": "2026-12-17T21:57:33.344321+00:00",
+      "completed_utc": "2026-12-17T21:57:33.872676+00:00",
+      "method": "proposed",
+      "sample": 1,
+      "warmup": false,
+      "ready_seconds": 0.45646073799980513,
+      "management_seconds": 0.21489257299981546,
+      "process_start_to_ready_seconds": 0.24156816499998968,
+      "completion_seconds": 0.48458971599939105,
+      "release_to_exit_seconds": 0.02293810300034238,
+      "cleanup_seconds": 0.04376735400001053,
+      "actual_exit": 0,
+      "oracle": {
+        "result": 42,
+        "harness": "v1",
+        "pytest": "8.3.5"
+      },
+      "profile_sha256": "192b6014e12426f6948a79e097ed0964a66f4e0aedb4e374cc9b8ef5a41e8b68"
+    },
+    {
+      "started_utc": "2026-12-17T21:57:33.873087+00:00",
+      "completed_utc": "2026-12-17T21:57:34.401090+00:00",
+      "method": "dynamic",
+      "sample": 0,
+      "warmup": false,
+      "ready_seconds": 0.4759901430006721,
+      "management_seconds": 0.03739130300164106,
+      "process_start_to_ready_seconds": 0.43859883999903104,
+      "completion_seconds": 0.5007529270005762,
+      "release_to_exit_seconds": 0.019287240000267047,
+      "cleanup_seconds": 0.027255344999502995,
+      "actual_exit": 0,
+      "oracle": {
+        "result": 42,
+        "harness": "v1",
+        "pytest": "8.3.5"
+      },
+      "profile_sha256": "192b6014e12426f6948a79e097ed0964a66f4e0aedb4e374cc9b8ef5a41e8b68"
+    }
+  ],
+  "limitations": [
+    "dynamic includes offline dependency installation before identical oracle; proposed verifies and mounts prebuilt artifacts",
+    "ready excludes cleanup; completion includes host validation handshake overhead; process_start_to_ready begins after ctr detach returns",
+    "no retained EROFS mount warm or global cold cache claim"
+  ]
+}

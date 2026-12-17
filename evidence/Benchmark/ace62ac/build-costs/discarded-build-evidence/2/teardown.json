@@ -1,0 +1,17 @@
+{
+  "explicit_flag": true,
+  "sample": 2,
+  "removed_relative_tree": "2",
+  "reason": "unlaunched benchmark fixture outputs only; no catalog or mounts",
+  "command": [
+    "benchmarks/light.py",
+    "build-update",
+    "--fixtures",
+    "/home/investigator/take-home-demo-v1-63db7b2/.work/fixtures",
+    "--output",
+    ".work/build-costs",
+    "--samples",
+    "3",
+    "--discard-built-fixtures"
+  ]
+}

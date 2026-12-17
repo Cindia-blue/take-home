@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T21:57:29.925144+00:00",
+  "end_utc": "2026-12-17T21:57:34.417697+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home-benchmark-ace62ac && sudo python3 tools/run_evidence.py --identity SOURCE.json --output .work/run-proof -- python3 benchmarks/light.py run --prepared .work/dynamic-input --demo-result /home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/result.json --output .work/measurements --samples 3",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

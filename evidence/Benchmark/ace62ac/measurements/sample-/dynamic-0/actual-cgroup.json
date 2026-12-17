@@ -1,0 +1,16 @@
+{
+  "pid": 102227,
+  "membership": "0::/system.slice/light-8ce62beed525\n",
+  "limits": {
+    "memory.max": "268435456",
+    "memory.swap.max": "0",
+    "pids.max": "64",
+    "cpu.max": "100000 100000"
+  },
+  "usage": {
+    "memory.current": "21487616\n",
+    "memory.peak": "40091648\n",
+    "cpu.stat": "usage_usec 439165\nuser_usec 407153\nsystem_usec 32012\ncore_sched.force_idle_usec 0\nnr_periods 4\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "io.stat": ""
+  }
+}

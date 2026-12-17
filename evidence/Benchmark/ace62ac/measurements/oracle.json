@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-c",
+    "import pytest,pluggy,packaging,iniconfig,harness_plugin,task,json,time\nfrom pathlib import Path\nassert task.compute(21)==42\nassert pytest.__version__==\"8.3.5\"\nfor m in [pytest,pluggy,packaging,iniconfig]: assert m.__file__.startswith('/opt/harness/site-packages/')\nPath('/work/oracle.json').write_text(json.dumps({'result':42,'harness':harness_plugin.VERSION,'pytest':pytest.__version__},sort_keys=True))\nPath('/work/ready').touch()\ndeadline=time.monotonic()+20\nwhile not Path('/work/release').exists():\n if time.monotonic()>deadline: raise RuntimeError('host release timeout')\n time.sleep(.01)\n"
+  ],
+  "expected": {
+    "result": 42,
+    "harness": "v1",
+    "pytest": "8.3.5"
+  },
+  "condition": "local inputs ready; host page cache uncontrolled",
+  "seed": 20261217
+}

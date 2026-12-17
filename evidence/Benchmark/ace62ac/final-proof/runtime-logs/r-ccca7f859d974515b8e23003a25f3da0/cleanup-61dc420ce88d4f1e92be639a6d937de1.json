@@ -1,0 +1,107 @@
+[
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-ccca7f859d974515b8e23003a25f3da0    99365    STOPPED\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.220100+00:00",
+    "elapsed_seconds": 0.00419014199906087
+  },
+  {
+    "argv": [
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/runtime-observer",
+      "--namespace",
+      "composer-64cd0823a742",
+      "--id",
+      "r-ccca7f859d974515b8e23003a25f3da0",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"r-ccca7f859d974515b8e23003a25f3da0\",\"exit_code\":0,\"exited_at\":\"2026-12-17T21:50:32.193482478Z\",\"namespace\":\"composer-64cd0823a742\",\"status\":\"EXITED\",\"task_pid\":99365}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.224387+00:00",
+    "elapsed_seconds": 0.0031622110000171233
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "tasks",
+      "delete",
+      "r-ccca7f859d974515b8e23003a25f3da0"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.229126+00:00",
+    "elapsed_seconds": 0.010533480000958662
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "containers",
+      "delete",
+      "r-ccca7f859d974515b8e23003a25f3da0"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.239740+00:00",
+    "elapsed_seconds": 0.004800774999239366
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-ccca7f859d974515b8e23003a25f3da0/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.244610+00:00",
+    "elapsed_seconds": 0.0008209280003939057
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-ccca7f859d974515b8e23003a25f3da0/writable"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.245550+00:00",
+    "elapsed_seconds": 0.0005221739993430674
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.248937+00:00",
+    "elapsed_seconds": 0.0036430920008569956
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.255688+00:00",
+    "elapsed_seconds": 0.0008780119987932267
+  }
+]
