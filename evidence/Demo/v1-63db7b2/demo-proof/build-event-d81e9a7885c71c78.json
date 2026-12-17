@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "fsck.erofs",
+    "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/build-qn7vpe_d/image.erofs"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

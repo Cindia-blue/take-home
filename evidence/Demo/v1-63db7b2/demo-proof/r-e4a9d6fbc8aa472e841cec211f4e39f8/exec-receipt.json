@@ -1,0 +1,37 @@
+{
+  "namespace": "composer-64cd0823a742",
+  "container_id": "r-e4a9d6fbc8aa472e841cec211f4e39f8",
+  "exec_id": "work-r-e4a9d6fbc8aa472e841cec211f4e39f8",
+  "argv": [
+    "/usr/bin/python3.12",
+    "-c",
+    "import harness_plugin;from pathlib import Path;assert Path(\"/work/shared.txt\").read_text()==\"from-task\";print(harness_plugin.VERSION)"
+  ],
+  "event_command": [
+    "ctr",
+    "events"
+  ],
+  "status": "CONFIRMED",
+  "client_exit_code": 0,
+  "observation": {
+    "namespace": "composer-64cd0823a742",
+    "container_id": "r-e4a9d6fbc8aa472e841cec211f4e39f8",
+    "exec_id": "work-r-e4a9d6fbc8aa472e841cec211f4e39f8",
+    "pid": 99630,
+    "exit_code": 0,
+    "started": {
+      "container_id": "r-e4a9d6fbc8aa472e841cec211f4e39f8",
+      "exec_id": "work-r-e4a9d6fbc8aa472e841cec211f4e39f8",
+      "pid": 99630
+    },
+    "exit": {
+      "container_id": "r-e4a9d6fbc8aa472e841cec211f4e39f8",
+      "id": "work-r-e4a9d6fbc8aa472e841cec211f4e39f8",
+      "pid": 99630,
+      "exited_at": {
+        "seconds": 1797544232,
+        "nanos": 66328374
+      }
+    }
+  }
+}

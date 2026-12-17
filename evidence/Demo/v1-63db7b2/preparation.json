@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T21:49:53.985337+00:00",
+  "end_utc": "2026-12-17T21:49:55.979665+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home-demo-v1-63db7b2 && tar -xf .work/source.tar && sudo python3 tools/run_evidence.py --identity SOURCE.json --output .work/preparation-evidence -- python3 tools/prepare_fixtures.py --output .work/fixtures --tasks 3 --harnesses 2 --shared-input-files",
+  "exit_code": 0,
+  "stdout": "{\n  \"source_storage\": \"hardlinked common fixture inputs (not artifact storage savings)\",\n  \"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\",\n  \"tasks\": [\n    {\n      \"source\": \"task-01\",\n      \"manifest\": \"task-01.json\"\n    },\n    {\n      \"source\": \"task-02\",\n      \"manifest\": \"task-02.json\"\n    },\n    {\n      \"source\": \"task-03\",\n      \"manifest\": \"task-03.json\"\n    }\n  ],\n  \"harnesses\": [\n    {\n      \"source\": \"harness-01\",\n      \"manifest\": \"harness-01.json\"\n    },\n    {\n      \"source\": \"harness-02\",\n      \"manifest\": \"harness-02.json\"\n    }\n  ],\n  \"wheelhouse\": \"wheels\"\n}\n",
+  "stderr": ""
+}

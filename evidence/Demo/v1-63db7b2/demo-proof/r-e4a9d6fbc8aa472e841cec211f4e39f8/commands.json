@@ -1,0 +1,296 @@
+[
+  {
+    "argv": [
+      "findmnt",
+      "--json",
+      "--mountpoint",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320",
+      "--output",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320\",\n         \"source\": \"/dev/loop0\",\n         \"fstype\": \"erofs\",\n         \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.778449+00:00",
+    "elapsed_seconds": 0.0009016799995151814
+  },
+  {
+    "argv": [
+      "losetup",
+      "--json",
+      "--list",
+      "--output",
+      "NAME,BACK-FILE"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"loopdevices\": [\n      {\n         \"name\": \"/dev/loop1\",\n         \"back-file\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop0\",\n         \"back-file\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/blobs/sha256/400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320.erofs\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.779406+00:00",
+    "elapsed_seconds": 0.0005225910008448409
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de"
+    ],
+    "exit_code": 32,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.837124+00:00",
+    "elapsed_seconds": 0.0006488420003734063
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "erofs",
+      "-o",
+      "loop,ro,nosuid,nodev",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/blobs/sha256/f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de.erofs",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.837835+00:00",
+    "elapsed_seconds": 0.0014344370010803686
+  },
+  {
+    "argv": [
+      "findmnt",
+      "--json",
+      "--mountpoint",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de",
+      "--output",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de\",\n         \"source\": \"/dev/loop2\",\n         \"fstype\": \"erofs\",\n         \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.839334+00:00",
+    "elapsed_seconds": 0.0006572590009454871
+  },
+  {
+    "argv": [
+      "losetup",
+      "--json",
+      "--list",
+      "--output",
+      "NAME,BACK-FILE"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"loopdevices\": [\n      {\n         \"name\": \"/dev/loop1\",\n         \"back-file\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop2\",\n         \"back-file\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/blobs/sha256/f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de.erofs\"\n      },{\n         \"name\": \"/dev/loop0\",\n         \"back-file\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/blobs/sha256/400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320.erofs\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.840066+00:00",
+    "elapsed_seconds": 0.0005104230003780685
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "tmpfs",
+      "-o",
+      "size=64m,mode=0700",
+      "tmpfs",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-e4a9d6fbc8aa472e841cec211f4e39f8/writable"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.855687+00:00",
+    "elapsed_seconds": 0.0017095660004997626
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "overlay",
+      "overlay",
+      "-o",
+      "lowerdir=/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de:/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320,upperdir=/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-e4a9d6fbc8aa472e841cec211f4e39f8/writable/upper,workdir=/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-e4a9d6fbc8aa472e841cec211f4e39f8/writable/work",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-e4a9d6fbc8aa472e841cec211f4e39f8/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.857538+00:00",
+    "elapsed_seconds": 0.0015067290005390532
+  },
+  {
+    "argv": [
+      "runc",
+      "spec",
+      "--bundle",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-e4a9d6fbc8aa472e841cec211f4e39f8"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.859111+00:00",
+    "elapsed_seconds": 0.0015357720003521536
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "namespaces",
+      "create",
+      "composer-64cd0823a742"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "ctr: namespace \"composer-64cd0823a742\": already exists\n",
+    "start_utc": "2026-12-17T21:50:31.861090+00:00",
+    "elapsed_seconds": 0.004053265000038664
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "run",
+      "--config",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-e4a9d6fbc8aa472e841cec211f4e39f8/config.json",
+      "--detach",
+      "--null-io",
+      "r-e4a9d6fbc8aa472e841cec211f4e39f8"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.866964+00:00",
+    "elapsed_seconds": 0.028619691000130842
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "containers",
+      "info",
+      "r-e4a9d6fbc8aa472e841cec211f4e39f8"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n    \"ID\": \"r-e4a9d6fbc8aa472e841cec211f4e39f8\",\n    \"Labels\": null,\n    \"Image\": \"\",\n    \"Runtime\": {\n        \"Name\": \"io.containerd.runc.v2\",\n        \"Options\": {\n            \"type_url\": \"containerd.runc.v1.Options\"\n        }\n    },\n    \"SnapshotKey\": \"\",\n    \"Snapshotter\": \"\",\n    \"CreatedAt\": \"2026-12-17T21:50:31.872759926Z\",\n    \"UpdatedAt\": \"2026-12-17T21:50:31.872759926Z\",\n    \"Extensions\": {},\n    \"SandboxID\": \"\",\n    \"Spec\": {\n        \"ociVersion\": \"1.2.1\",\n        \"process\": {\n            \"user\": {\n                \"uid\": 65534,\n                \"gid\": 65534\n            },\n            \"args\": [\n                \"/usr/bin/python3.12\",\n                \"-c\",\n                \"import signal,time,sys; signal.signal(signal.SIGTERM,lambda *_:sys.exit(0)); time.sleep(3600)\"\n            ],\n            \"env\": [\n                \"PATH=/usr/bin:/bin\",\n                \"PYTHONPATH=/opt/harness/site-packages:/opt/task\",\n                \"PYTHONDONTWRITEBYTECODE=1\",\n                \"HOME=/work\",\n                \"TMPDIR=/tmp\"\n            ],\n            \"cwd\": \"/work\",\n            \"capabilities\": {},\n            \"rlimits\": [\n                {\n                    \"type\": \"RLIMIT_NOFILE\",\n                    \"hard\": 1024,\n                    \"soft\": 1024\n                }\n            ],\n            \"noNewPrivileges\": true\n        },\n        \"root\": {\n            \"path\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-e4a9d6fbc8aa472e841cec211f4e39f8/root\"\n        },\n        \"hostname\": \"runc\",\n        \"mounts\": [\n            {\n                \"destination\": \"/proc\",\n                \"type\": \"proc\",\n                \"source\": \"proc\"\n            },\n            {\n                \"destination\": \"/dev\",\n                \"type\": \"tmpfs\",\n                \"source\": \"tmpfs\",\n                \"options\": [\n                    \"nosuid\",\n                    \"strictatime\",\n                    \"mode=755\",\n                    \"size=65536k\"\n                ]\n            },\n            {\n                \"destination\": \"/dev/pts\",\n                \"type\": \"devpts\",\n                \"source\": \"devpts\",\n                \"options\": [\n                    \"nosuid\",\n                    \"noexec\",\n                    \"newinstance\",\n                    \"ptmxmode=0666\",\n                    \"mode=0620\",\n                    \"gid=5\"\n                ]\n            },\n            {\n                \"destination\": \"/dev/shm\",\n                \"type\": \"tmpfs\",\n                \"source\": \"shm\",\n                \"options\": [\n                    \"nosuid\",\n                    \"noexec\",\n                    \"nodev\",\n                    \"mode=1777\",\n                    \"size=65536k\"\n                ]\n            },\n            {\n                \"destination\": \"/dev/mqueue\",\n                \"type\": \"mqueue\",\n                \"source\": \"mqueue\",\n                \"options\": [\n                    \"nosuid\",\n                    \"noexec\",\n                    \"nodev\"\n                ]\n            },\n            {\n                \"destination\": \"/sys\",\n                \"type\": \"sysfs\",\n                \"source\": \"sysfs\",\n                \"options\": [\n                    \"nosuid\",\n                    \"noexec\",\n                    \"nodev\",\n                    \"ro\"\n                ]\n            },\n            {\n                \"destination\": \"/sys/fs/cgroup\",\n                \"type\": \"cgroup\",\n                \"source\": \"cgroup\",\n                \"options\": [\n                    \"nosuid\",\n                    \"noexec\",\n                    \"nodev\",\n                    \"relatime\",\n                    \"ro\"\n                ]\n            }\n        ],\n        \"linux\": {\n            \"resources\": {\n                \"memory\": {\n                    \"limit\": 268435456,\n                    \"swap\": 268435456\n                },\n                \"cpu\": {\n                    \"quota\": 100000,\n                    \"period\": 100000\n                },\n                \"pids\": {\n                    \"limit\": 64\n                }\n            },\n            \"cgroupsPath\": \"/composer-64cd0823a742/r-e4a9d6fbc8aa472e841cec211f4e39f8\",\n            \"namespaces\": [\n                {\n                    \"type\": \"pid\"\n                },\n                {\n                    \"type\": \"network\"\n                },\n                {\n                    \"type\": \"ipc\"\n                },\n                {\n                    \"type\": \"uts\"\n                },\n                {\n                    \"type\": \"mount\"\n                },\n                {\n                    \"type\": \"cgroup\"\n                }\n            ],\n            \"seccomp\": {\n                \"defaultAction\": \"SCMP_ACT_ERRNO\",\n                \"architectures\": [\n                    \"SCMP_ARCH_ARM\",\n                    \"SCMP_ARCH_AARCH64\"\n                ],\n                \"syscalls\": [\n                    {\n                        \"names\": [\n                            \"accept\",\n                            \"accept4\",\n                            \"access\",\n                            \"adjtimex\",\n                            \"alarm\",\n                            \"bind\",\n                            \"brk\",\n                            \"cachestat\",\n                            \"capget\",\n                            \"capset\",\n                            \"chdir\",\n                            \"chmod\",\n                            \"chown\",\n                            \"chown32\",\n                            \"clock_adjtime\",\n                            \"clock_adjtime64\",\n                            \"clock_getres\",\n                            \"clock_getres_time64\",\n                            \"clock_gettime\",\n                            \"clock_gettime64\",\n                            \"clock_nanosleep\",\n                            \"clock_nanosleep_time64\",\n                            \"close\",\n                            \"close_range\",\n                            \"connect\",\n                            \"copy_file_range\",\n                            \"creat\",\n                            \"dup\",\n                            \"dup2\",\n                            \"dup3\",\n                            \"epoll_create\",\n                            \"epoll_create1\",\n                            \"epoll_ctl\",\n                            \"epoll_ctl_old\",\n                            \"epoll_pwait\",\n                            \"epoll_pwait2\",\n                            \"epoll_wait\",\n                            \"epoll_wait_old\",\n                            \"eventfd\",\n                            \"eventfd2\",\n                            \"execve\",\n                            \"execveat\",\n                            \"exit\",\n                            \"exit_group\",\n                            \"faccessat\",\n                            \"faccessat2\",\n                            \"fadvise64\",\n                            \"fadvise64_64\",\n                            \"fallocate\",\n                            \"fanotify_mark\",\n                            \"fchdir\",\n                            \"fchmod\",\n                            \"fchmodat\",\n                            \"fchmodat2\",\n                            \"fchown\",\n                            \"fchown32\",\n                            \"fchownat\",\n                            \"fcntl\",\n                            \"fcntl64\",\n                            \"fdatasync\",\n                            \"fgetxattr\",\n                            \"flistxattr\",\n                            \"flock\",\n                            \"fork\",\n                            \"fremovexattr\",\n                            \"fsetxattr\",\n                            \"fstat\",\n                            \"fstat64\",\n                            \"fstatat64\",\n                            \"fstatfs\",\n                            \"fstatfs64\",\n                            \"fsync\",\n                            \"ftruncate\",\n                            \"ftruncate64\",\n                            \"futex\",\n                            \"futex_requeue\",\n                            \"futex_time64\",\n                            \"futex_wait\",\n                            \"futex_waitv\",\n                            \"futex_wake\",\n                            \"futimesat\",\n                            \"getcpu\",\n                            \"getcwd\",\n                            \"getdents\",\n                            \"getdents64\",\n                            \"getegid\",\n                            \"getegid32\",\n                            \"geteuid\",\n                            \"geteuid32\",\n                            \"getgid\",\n                            \"getgid32\",\n                            \"getgroups\",\n                            \"getgroups32\",\n                            \"getitimer\",\n                            \"getpeername\",\n                            \"getpgid\",\n                            \"getpgrp\",\n                            \"getpid\",\n                            \"getppid\",\n                            \"getpriority\",\n                            \"getrandom\",\n                            \"getresgid\",\n                            \"getresgid32\",\n                            \"getresuid\",\n                            \"getresuid32\",\n                            \"getrlimit\",\n                            \"get_robust_list\",\n                            \"getrusage\",\n                            \"getsid\",\n                            \"getsockname\",\n                            \"getsockopt\",\n                            \"get_thread_area\",\n                            \"gettid\",\n                            \"gettimeofday\",\n                            \"getuid\",\n                            \"getuid32\",\n                            \"getxattr\",\n                            \"getxattrat\",\n                            \"inotify_add_watch\",\n                            \"inotify_init\",\n                            \"inotify_init1\",\n                            \"inotify_rm_watch\",\n                            \"io_cancel\",\n                            \"ioctl\",\n                            \"io_destroy\",\n                            \"io_getevents\",\n                            \"io_pgetevents\",\n                            \"io_pgetevents_time64\",\n                            \"ioprio_get\",\n                            \"ioprio_set\",\n                            \"io_setup\",\n                            \"io_submit\",\n                            \"ipc\",\n                            \"kill\",\n                            \"landlock_add_rule\",\n                            \"landlock_create_ruleset\",\n                            \"landlock_restrict_self\",\n                            \"lchown\",\n                            \"lchown32\",\n                            \"lgetxattr\",\n                            \"link\",\n                            \"linkat\",\n                            \"listen\",\n                            \"listmount\",\n                            \"listxattr\",\n                            \"listxattrat\",\n                            \"llistxattr\",\n                            \"_llseek\",\n                            \"lremovexattr\",\n                            \"lseek\",\n                            \"lsetxattr\",\n                            \"lsm_get_self_attr\",\n                            \"lsm_list_modules\",\n                            \"lsm_set_self_attr\",\n                            \"lstat\",\n                            \"lstat64\",\n                            \"madvise\",\n                            \"membarrier\",\n                            \"memfd_create\",\n                            \"memfd_secret\",\n                            \"mincore\",\n                            \"mkdir\",\n                            \"mkdirat\",\n                            \"mknod\",\n                            \"mknodat\",\n                            \"mlock\",\n                            \"mlock2\",\n                            \"mlockall\",\n                            \"map_shadow_stack\",\n                            \"mmap\",\n                            \"mmap2\",\n                            \"mprotect\",\n                            \"mq_getsetattr\",\n                            \"mq_notify\",\n                            \"mq_open\",\n                            \"mq_timedreceive\",\n                            \"mq_timedreceive_time64\",\n                            \"mq_timedsend\",\n                            \"mq_timedsend_time64\",\n                            \"mq_unlink\",\n                            \"mremap\",\n                            \"mseal\",\n                            \"msgctl\",\n                            \"msgget\",\n                            \"msgrcv\",\n                            \"msgsnd\",\n                            \"msync\",\n                            \"munlock\",\n                            \"munlockall\",\n                            \"munmap\",\n                            \"name_to_handle_at\",\n                            \"nanosleep\",\n                            \"newfstatat\",\n                            \"_newselect\",\n                            \"open\",\n                            \"openat\",\n                            \"openat2\",\n                            \"pause\",\n                            \"pidfd_open\",\n                            \"pidfd_send_signal\",\n                            \"pipe\",\n                            \"pipe2\",\n                            \"pkey_alloc\",\n                            \"pkey_free\",\n                            \"pkey_mprotect\",\n                            \"poll\",\n                            \"ppoll\",\n                            \"ppoll_time64\",\n                            \"prctl\",\n                            \"pread64\",\n                            \"preadv\",\n                            \"preadv2\",\n                            \"prlimit64\",\n                            \"process_mrelease\",\n                            \"pselect6\",\n                            \"pselect6_time64\",\n                            \"pwrite64\",\n                            \"pwritev\",\n                            \"pwritev2\",\n                            \"read\",\n                            \"readahead\",\n                            \"readlink\",\n                            \"readlinkat\",\n                            \"readv\",\n                            \"recv\",\n                            \"recvfrom\",\n                            \"recvmmsg\",\n                            \"recvmmsg_time64\",\n                            \"recvmsg\",\n                            \"remap_file_pages\",\n                            \"removexattr\",\n                            \"removexattrat\",\n                            \"rename\",\n                            \"renameat\",\n                            \"renameat2\",\n                            \"restart_syscall\",\n                            \"rmdir\",\n                            \"rseq\",\n                            \"rt_sigaction\",\n                            \"rt_sigpending\",\n                            \"rt_sigprocmask\",\n                            \"rt_sigqueueinfo\",\n                            \"rt_sigreturn\",\n                            \"rt_sigsuspend\",\n                            \"rt_sigtimedwait\",\n                            \"rt_sigtimedwait_time64\",\n                            \"rt_tgsigqueueinfo\",\n                            \"sched_getaffinity\",\n                            \"sched_getattr\",\n                            \"sched_getparam\",\n                            \"sched_get_priority_max\",\n                            \"sched_get_priority_min\",\n                            \"sched_getscheduler\",\n                            \"sched_rr_get_interval\",\n                            \"sched_rr_get_interval_time64\",\n                            \"sched_setaffinity\",\n                            \"sched_setattr\",\n                            \"sched_setparam\",\n                            \"sched_setscheduler\",\n                            \"sched_yield\",\n                            \"seccomp\",\n                            \"select\",\n                            \"semctl\",\n                            \"semget\",\n                            \"semop\",\n                            \"semtimedop\",\n                            \"semtimedop_time64\",\n                            \"send\",\n                            \"sendfile\",\n                            \"sendfile64\",\n                            \"sendmmsg\",\n                            \"sendmsg\",\n                            \"sendto\",\n                            \"setfsgid\",\n                            \"setfsgid32\",\n                            \"setfsuid\",\n                            \"setfsuid32\",\n                            \"setgid\",\n                            \"setgid32\",\n                            \"setgroups\",\n                            \"setgroups32\",\n                            \"setitimer\",\n                            \"setpgid\",\n                            \"setpriority\",\n                            \"setregid\",\n                            \"setregid32\",\n                            \"setresgid\",\n                            \"setresgid32\",\n                            \"setresuid\",\n                            \"setresuid32\",\n                            \"setreuid\",\n                            \"setreuid32\",\n                            \"setrlimit\",\n                            \"set_robust_list\",\n                            \"setsid\",\n                            \"setsockopt\",\n                            \"set_thread_area\",\n                            \"set_tid_address\",\n                            \"setuid\",\n                            \"setuid32\",\n                            \"setxattr\",\n                            \"setxattrat\",\n                            \"shmat\",\n                            \"shmctl\",\n                            \"shmdt\",\n                            \"shmget\",\n                            \"shutdown\",\n                            \"sigaltstack\",\n                            \"signalfd\",\n                            \"signalfd4\",\n                            \"sigprocmask\",\n                            \"sigreturn\",\n                            \"socketcall\",\n                            \"socketpair\",\n                            \"splice\",\n                            \"stat\",\n                            \"stat64\",\n                            \"statfs\",\n                            \"statfs64\",\n                            \"statmount\",\n                            \"statx\",\n                            \"symlink\",\n                            \"symlinkat\",\n                            \"sync\",\n                            \"sync_file_range\",\n                            \"syncfs\",\n                            \"sysinfo\",\n                            \"tee\",\n                            \"tgkill\",\n                            \"time\",\n                            \"timer_create\",\n                            \"timer_delete\",\n                            \"timer_getoverrun\",\n                            \"timer_gettime\",\n                            \"timer_gettime64\",\n                            \"timer_settime\",\n                            \"timer_settime64\",\n                            \"timerfd_create\",\n                            \"timerfd_gettime\",\n                            \"timerfd_gettime64\",\n                            \"timerfd_settime\",\n                            \"timerfd_settime64\",\n                            \"times\",\n                            \"tkill\",\n                            \"truncate\",\n                            \"truncate64\",\n                            \"ugetrlimit\",\n                            \"umask\",\n                            \"uname\",\n                            \"unlink\",\n                            \"unlinkat\",\n                            \"uretprobe\",\n                            \"utime\",\n                            \"utimensat\",\n                            \"utimensat_time64\",\n                            \"utimes\",\n                            \"vfork\",\n                            \"vmsplice\",\n                            \"wait4\",\n                            \"waitid\",\n                            \"waitpid\",\n                            \"write\",\n                            \"writev\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\"\n                    },\n                    {\n                        \"names\": [\n                            \"socket\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 40,\n                                \"op\": \"SCMP_CMP_NE\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"personality\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 0,\n                                \"op\": \"SCMP_CMP_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"personality\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 8,\n                                \"op\": \"SCMP_CMP_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"personality\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 131072,\n                                \"op\": \"SCMP_CMP_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"personality\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 131080,\n                                \"op\": \"SCMP_CMP_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"personality\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 4294967295,\n                                \"op\": \"SCMP_CMP_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"process_vm_readv\",\n                            \"process_vm_writev\",\n                            \"ptrace\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\"\n                    },\n                    {\n                        \"names\": [\n                            \"arm_fadvise64_64\",\n                            \"arm_sync_file_range\",\n                            \"sync_file_range2\",\n                            \"breakpoint\",\n                            \"cacheflush\",\n                            \"set_tls\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\"\n                    },\n                    {\n                        \"names\": [\n                            \"clone\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 2114060288,\n                                \"op\": \"SCMP_CMP_MASKED_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"clone3\"\n                        ],\n                        \"action\": \"SCMP_ACT_ERRNO\",\n                        \"errnoRet\": 38\n                    }\n                ]\n            },\n            \"maskedPaths\": [\n                \"/proc/acpi\",\n                \"/proc/asound\",\n                \"/proc/kcore\",\n                \"/proc/keys\",\n                \"/proc/latency_stats\",\n                \"/proc/timer_list\",\n                \"/proc/timer_stats\",\n                \"/proc/sched_debug\",\n                \"/sys/firmware\",\n                \"/proc/scsi\"\n            ],\n            \"readonlyPaths\": [\n                \"/proc/bus\",\n                \"/proc/fs\",\n                \"/proc/irq\",\n                \"/proc/sys\",\n                \"/proc/sysrq-trigger\"\n            ]\n        }\n    }\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:31.897352+00:00",
+    "elapsed_seconds": 0.004102890001377091
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "tasks",
+      "exec",
+      "--exec-id",
+      "work-r-e4a9d6fbc8aa472e841cec211f4e39f8",
+      "r-e4a9d6fbc8aa472e841cec211f4e39f8",
+      "/usr/bin/python3.12",
+      "-c",
+      "import harness_plugin;from pathlib import Path;assert Path(\"/work/shared.txt\").read_text()==\"from-task\";print(harness_plugin.VERSION)"
+    ],
+    "exit_code": 0,
+    "stdout": "v2-update\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.003255+00:00",
+    "elapsed_seconds": 0.06766798399985419
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "tasks",
+      "kill",
+      "--signal",
+      "SIGTERM",
+      "--all",
+      "r-e4a9d6fbc8aa472e841cec211f4e39f8"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.076599+00:00",
+    "elapsed_seconds": 0.006580757999472553
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-ccca7f859d974515b8e23003a25f3da0    99365    RUNNING\nr-e4a9d6fbc8aa472e841cec211f4e39f8    99584    STOPPED\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.083355+00:00",
+    "elapsed_seconds": 0.004015305999928387
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "tasks",
+      "delete",
+      "r-e4a9d6fbc8aa472e841cec211f4e39f8"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.087524+00:00",
+    "elapsed_seconds": 0.00971951100109436
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-64cd0823a742",
+      "containers",
+      "delete",
+      "r-e4a9d6fbc8aa472e841cec211f4e39f8"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.097389+00:00",
+    "elapsed_seconds": 0.0049206929998035775
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-e4a9d6fbc8aa472e841cec211f4e39f8/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.102464+00:00",
+    "elapsed_seconds": 0.0008468449996144045
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-e4a9d6fbc8aa472e841cec211f4e39f8/writable"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.103457+00:00",
+    "elapsed_seconds": 0.0005221739993430674
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:50:32.107261+00:00",
+    "elapsed_seconds": 0.0010955990001093596
+  }
+]

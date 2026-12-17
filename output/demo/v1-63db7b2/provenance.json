@@ -1,0 +1,10 @@
+{
+  "source_commit": "63db7b274b6841f4c41287daf2d1c10c48bd2967",
+  "video_sha256": "8d440b3c54087842a1893b732e75ac22aafa3b831d88348f556654a8b8523229",
+  "video_duration_seconds": 19.7,
+  "demo_elapsed_seconds_including_presentation_pauses": 18.099313975999394,
+  "presentation_pause_seconds_per_checkpoint": 3,
+  "recording": "actual live terminal output rendered during execution; no synthetic transcript",
+  "benchmark_status": "PENDING in first video",
+  "post_run_source_and_resource_proof": "evidence/Demo/v1-63db7b2/post-run-proof.json"
+}

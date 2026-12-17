@@ -1,0 +1,112 @@
+{
+  "milestones": [
+    {
+      "scenario": "1 Independent build: 5 builds / 6 logical pairs, not 6 executed",
+      "elapsed_seconds": 0.9857650269987062
+    },
+    {
+      "scenario": "2 On-demand dependency-bearing containerd run",
+      "elapsed_seconds": 4.776853536999624
+    },
+    {
+      "scenario": "3 Concurrent same-path filesystem isolation",
+      "elapsed_seconds": 8.27766374499879
+    },
+    {
+      "scenario": "5 A cleaned while B continues running",
+      "elapsed_seconds": 11.420365480998953
+    },
+    {
+      "scenario": "4 Independent harness update; old runtime pinned; tasks unchanged",
+      "elapsed_seconds": 15.095194763998734
+    }
+  ],
+  "pinned_B": {
+    "id": "r-ccca7f859d974515b8e23003a25f3da0",
+    "request": "B",
+    "fingerprint": "d17d521df00b8c4f734f6e6de57b2bb63dbe843006ab0e1ffec7aa07cdc5d9cb",
+    "state": "RUNNING",
+    "op": "3411a1a8c7c142408e425d2df846fa85",
+    "resources": "{\"selection\": {\"task\": {\"digest\": \"400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320\"}, \"harness\": {\"digest\": \"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"alias\": \"harness/demo\", \"revision\": 1}}, \"base\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-ccca7f859d974515b8e23003a25f3da0\", \"namespace\": \"composer-64cd0823a742\", \"container\": \"r-ccca7f859d974515b8e23003a25f3da0\", \"exec\": \"work-r-ccca7f859d974515b8e23003a25f3da0\", \"task\": \"400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320\", \"harness\": \"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"lowers\": {\"task\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320\", \"harness\": \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\"}, \"mounts\": [\"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-ccca7f859d974515b8e23003a25f3da0/writable\", \"/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-ccca7f859d974515b8e23003a25f3da0/root\"]}",
+    "exit_code": null,
+    "detail": null,
+    "refs": [
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320"
+    ]
+  },
+  "updated_selection": {
+    "task": {
+      "digest": "400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320"
+    },
+    "harness": {
+      "digest": "f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de",
+      "alias": "harness/demo",
+      "revision": 2
+    }
+  },
+  "mkfs_erofs_invocations": 6,
+  "initial_builds": 5,
+  "logical_combinations": 6,
+  "update_builds": 1,
+  "initial_selected": {
+    "duplicate": false,
+    "exit_code": 0,
+    "id": "r-82c0c7b6aad240ac985744f4cdf641b3",
+    "log": "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-82c0c7b6aad240ac985744f4cdf641b3/commands.json",
+    "state": "CLEANED",
+    "stderr": "",
+    "stdout": "PYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\nHARNESS_VERSION v1\nDEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py\nDEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py\nDEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py\nDEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py\nDEPENDENCY_OK 1\n.\n1 passed in 0.00s\n"
+  },
+  "concurrent_runtimes": [
+    {
+      "duplicate": false,
+      "exit_code": null,
+      "id": "r-6969668ebb314fe5a0dcd012fb86815b",
+      "log": "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-6969668ebb314fe5a0dcd012fb86815b/commands.json",
+      "state": "RUNNING"
+    },
+    {
+      "duplicate": false,
+      "exit_code": null,
+      "id": "r-ccca7f859d974515b8e23003a25f3da0",
+      "log": "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-ccca7f859d974515b8e23003a25f3da0/commands.json",
+      "state": "RUNNING"
+    }
+  ],
+  "shared_lowers": [
+    {
+      "digest": "400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320",
+      "target": "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320",
+      "state": "READY",
+      "op": "dde5c487032246e391cafc1b09465b1e",
+      "owner": "r-ccca7f859d974515b8e23003a25f3da0",
+      "detail": null
+    },
+    {
+      "digest": "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "target": "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "state": "READY",
+      "op": "a113d66b42c04920a641e9b4ecf3d455",
+      "owner": "r-ccca7f859d974515b8e23003a25f3da0",
+      "detail": null
+    }
+  ],
+  "published": {
+    "alias": "harness/demo",
+    "digest": "f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de",
+    "revision": 2
+  },
+  "updated": {
+    "duplicate": false,
+    "exit_code": 0,
+    "id": "r-e4a9d6fbc8aa472e841cec211f4e39f8",
+    "log": "/home/investigator/take-home-demo-v1-63db7b2/.work/first-demo/state/runtimes/r-e4a9d6fbc8aa472e841cec211f4e39f8/commands.json",
+    "state": "CLEANED",
+    "stderr": "",
+    "stdout": "v2-update\n"
+  },
+  "task_digests_unchanged": true,
+  "seconds": 18.099313975999394,
+  "benchmark": "NOT PROVIDED"
+}

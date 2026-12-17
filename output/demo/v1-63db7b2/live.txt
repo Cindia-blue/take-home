@@ -1,0 +1,24 @@
+LIVE TERMINAL RENDERING
+Runta core demo | source 63db7b2 | 3 tasks x 2 harnesses
+BUILD 1/5 task-01 400f6a224355 0.312s
+BUILD 2/5 task-02 b0b12344d612 0.287s
+BUILD 3/5 task-03 59a4eb21f4a9 0.281s
+BUILD 4/5 harness-01 399a17b3180e 0.048s
+BUILD 5/5 harness-02 c198e9c019c3 0.047s
+1 Independent build: 5 builds / 6 logical pairs, not 6 executed: PASS (0.99s cumulative)
+PYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+HARNESS_VERSION v1
+DEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py
+DEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py
+DEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py
+DEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py
+DEPENDENCY_OK 1
+.
+1 passed in 0.00s
+2 On-demand dependency-bearing containerd run: PASS (4.78s cumulative)
+3 Concurrent same-path filesystem isolation: PASS (8.28s cumulative)
+REFS A=0 B=2; identical lower mounts remain protected
+5 A cleaned while B continues running: PASS (11.42s cumulative)
+H1 399a17b3180e4e4c -> H2 f85b51dda123cd82 ; old runtime saw v1; new runtime saw v2-update
+4 Independent harness update; old runtime pinned; tasks unchanged: PASS (15.10s cumulative)
+CORE DEMO PASS 18.099313975999394 seconds; comparative benchmark PENDING
