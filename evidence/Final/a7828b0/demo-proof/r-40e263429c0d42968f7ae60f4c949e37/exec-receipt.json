@@ -1,0 +1,37 @@
+{
+  "namespace": "composer-90eae850a4b8",
+  "container_id": "r-40e263429c0d42968f7ae60f4c949e37",
+  "exec_id": "work-r-40e263429c0d42968f7ae60f4c949e37",
+  "argv": [
+    "/usr/bin/python3.12",
+    "-c",
+    "import harness_plugin;from pathlib import Path;assert Path(\"/work/shared.txt\").read_text()==\"from-task\";print(harness_plugin.VERSION);import hashlib;print(hashlib.sha256(Path(harness_plugin.__file__).read_bytes()).hexdigest())"
+  ],
+  "event_command": [
+    "ctr",
+    "events"
+  ],
+  "status": "CONFIRMED",
+  "client_exit_code": 0,
+  "observation": {
+    "namespace": "composer-90eae850a4b8",
+    "container_id": "r-40e263429c0d42968f7ae60f4c949e37",
+    "exec_id": "work-r-40e263429c0d42968f7ae60f4c949e37",
+    "pid": 103613,
+    "exit_code": 0,
+    "started": {
+      "container_id": "r-40e263429c0d42968f7ae60f4c949e37",
+      "exec_id": "work-r-40e263429c0d42968f7ae60f4c949e37",
+      "pid": 103613
+    },
+    "exit": {
+      "container_id": "r-40e263429c0d42968f7ae60f4c949e37",
+      "id": "work-r-40e263429c0d42968f7ae60f4c949e37",
+      "pid": 103613,
+      "exited_at": {
+        "seconds": 1797545275,
+        "nanos": 388050748
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T22:07:40.062726+00:00",
+  "end_utc": "2026-12-17T22:07:40.239690+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home-final-a7828b0 && tar -xf .work/source.tar && sudo python3 tools/run_evidence.py --identity SOURCE.json --output .work/preparation-proof -- python3 -c \"import json,pathlib; print(json.load(open(\\\"SOURCE.json\\\"))[\\\"commit\\\"]); print(pathlib.Path(\\\".work/benchmark-summary.json\\\").stat().st_size)\"",
+  "exit_code": 0,
+  "stdout": "a7828b017f7c8ec71df31e1a7b5dad8efb11dd4e\n7651\n",
+  "stderr": ""
+}

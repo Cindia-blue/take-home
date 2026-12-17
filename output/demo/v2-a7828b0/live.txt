@@ -1,0 +1,28 @@
+LIVE TERMINAL RENDERING
+Runta measured demo | source a7828b0 | 3 tasks x 2 harnesses
+BUILD 1/5 task-01 400f6a224355 0.346s
+BUILD 2/5 task-02 b0b12344d612 0.268s
+BUILD 3/5 task-03 59a4eb21f4a9 0.267s
+BUILD 4/5 harness-01 399a17b3180e 0.058s
+BUILD 5/5 harness-02 c198e9c019c3 0.050s
+1 Independent build: 5 builds / 6 logical pairs, not 6 executed: PASS (1.00s cumulative)
+PYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+HARNESS_VERSION v1
+DEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py
+DEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py
+DEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py
+DEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py
+DEPENDENCY_OK 1
+.
+1 passed in 0.00s
+2 On-demand dependency-bearing containerd run: PASS (4.83s cumulative)
+3 Concurrent same-path filesystem isolation: PASS (8.33s cumulative)
+REFS A=0 B=2; identical lower mounts remain protected
+5 A cleaned while B continues running: PASS (11.47s cumulative)
+H1 399a17b3180e4e4c -> H2 f85b51dda123cd82 ; old runtime saw v1; new runtime saw v2-update
+4 Independent harness update; old runtime pinned; tasks unchanged: PASS (15.27s cumulative)
+6 Measured comparison: 3 samples/method, local inputs ready, true cold NOT RUN
+dynamic: ready 0.482s | build 0.057s | inputs 44.9MiB | task update 0.035s | harness update 0.00011s
+proposed: ready 0.456s | build 0.254s | inputs 39.4MiB | task update 0.231s | harness update 0.02418s
+Tiny samples: no compelling startup win; EROFS build/update costs are higher. Raw: .work/benchmark-summary.json
+CORE DEMO PASS 21.272115815001598 seconds; comparative benchmark LOADED

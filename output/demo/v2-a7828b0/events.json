@@ -1,0 +1,137 @@
+[
+  {
+    "seconds": 0.5143773749987304,
+    "stream": "stdout",
+    "text": "BUILD 1/5 task-01 400f6a224355 0.346s\n"
+  },
+  {
+    "seconds": 0.784362833997875,
+    "stream": "stdout",
+    "text": "BUILD 2/5 task-02 b0b12344d612 0.268s\n"
+  },
+  {
+    "seconds": 1.0540272500002175,
+    "stream": "stdout",
+    "text": "BUILD 3/5 task-03 59a4eb21f4a9 0.267s\n"
+  },
+  {
+    "seconds": 1.1133292499980598,
+    "stream": "stdout",
+    "text": "BUILD 4/5 harness-01 399a17b3180e 0.058s\n"
+  },
+  {
+    "seconds": 1.1649383749972912,
+    "stream": "stdout",
+    "text": "BUILD 5/5 harness-02 c198e9c019c3 0.050s\n"
+  },
+  {
+    "seconds": 1.1657967920000374,
+    "stream": "stdout",
+    "text": "1 Independent build: 5 builds / 6 logical pairs, not 6 executed: PASS (1.00s cumulative)\n"
+  },
+  {
+    "seconds": 4.9986994589999085,
+    "stream": "stdout",
+    "text": "PYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\n"
+  },
+  {
+    "seconds": 4.999096625000675,
+    "stream": "stdout",
+    "text": "HARNESS_VERSION v1\n"
+  },
+  {
+    "seconds": 4.999267584000336,
+    "stream": "stdout",
+    "text": "DEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py\n"
+  },
+  {
+    "seconds": 4.999635916999978,
+    "stream": "stdout",
+    "text": "DEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py\n"
+  },
+  {
+    "seconds": 5.00002541700087,
+    "stream": "stdout",
+    "text": "DEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py\n"
+  },
+  {
+    "seconds": 5.000308958999085,
+    "stream": "stdout",
+    "text": "DEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py\n"
+  },
+  {
+    "seconds": 5.000539417000255,
+    "stream": "stdout",
+    "text": "DEPENDENCY_OK 1\n"
+  },
+  {
+    "seconds": 5.000834166999994,
+    "stream": "stdout",
+    "text": ".\n"
+  },
+  {
+    "seconds": 5.001234791998286,
+    "stream": "stdout",
+    "text": "1 passed in 0.00s\n"
+  },
+  {
+    "seconds": 5.001450666997698,
+    "stream": "stdout",
+    "text": "\n"
+  },
+  {
+    "seconds": 5.001710874999844,
+    "stream": "stdout",
+    "text": "2 On-demand dependency-bearing containerd run: PASS (4.83s cumulative)\n"
+  },
+  {
+    "seconds": 8.49368854199929,
+    "stream": "stdout",
+    "text": "3 Concurrent same-path filesystem isolation: PASS (8.33s cumulative)\n"
+  },
+  {
+    "seconds": 11.63553733399749,
+    "stream": "stdout",
+    "text": "REFS A=0 B=2; identical lower mounts remain protected\n"
+  },
+  {
+    "seconds": 11.63597787499748,
+    "stream": "stdout",
+    "text": "5 A cleaned while B continues running: PASS (11.47s cumulative)\n"
+  },
+  {
+    "seconds": 15.433926874997269,
+    "stream": "stdout",
+    "text": "H1 399a17b3180e4e4c -> H2 f85b51dda123cd82 ; old runtime saw v1; new runtime saw v2-update\n"
+  },
+  {
+    "seconds": 15.434264208997774,
+    "stream": "stdout",
+    "text": "4 Independent harness update; old runtime pinned; tasks unchanged: PASS (15.27s cumulative)\n"
+  },
+  {
+    "seconds": 18.438243208998756,
+    "stream": "stdout",
+    "text": "6 Measured comparison: 3 samples/method, local inputs ready, true cold NOT RUN\n"
+  },
+  {
+    "seconds": 18.43923966699731,
+    "stream": "stdout",
+    "text": "dynamic: ready 0.482s | build 0.057s | inputs 44.9MiB | task update 0.035s | harness update 0.00011s\n"
+  },
+  {
+    "seconds": 18.439782958997966,
+    "stream": "stdout",
+    "text": "proposed: ready 0.456s | build 0.254s | inputs 39.4MiB | task update 0.231s | harness update 0.02418s\n"
+  },
+  {
+    "seconds": 18.440182250000362,
+    "stream": "stdout",
+    "text": "Tiny samples: no compelling startup win; EROFS build/update costs are higher. Raw: .work/benchmark-summary.json\n"
+  },
+  {
+    "seconds": 21.440951959000813,
+    "stream": "stdout",
+    "text": "CORE DEMO PASS 21.272115815001598 seconds; comparative benchmark LOADED\n"
+  }
+]

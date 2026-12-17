@@ -1,0 +1,85 @@
+[
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-90eae850a4b8",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID       STATUS    \nr-7499857fb75b4a548f8cb8e1473b1eeb    103352    RUNNING\nr-5afaf085120c4b5d84d5da24b67e29ad    103425    STOPPED\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T22:07:51.855485+00:00",
+    "elapsed_seconds": 0.005681819000528776
+  },
+  {
+    "argv": [
+      "/home/investigator/take-home-final-a7828b0/.work/runtime-observer",
+      "--namespace",
+      "composer-90eae850a4b8",
+      "--id",
+      "r-5afaf085120c4b5d84d5da24b67e29ad",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"r-5afaf085120c4b5d84d5da24b67e29ad\",\"exit_code\":0,\"exited_at\":\"2026-12-17T22:07:50.830766253Z\",\"namespace\":\"composer-90eae850a4b8\",\"status\":\"EXITED\",\"task_pid\":103425}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T22:07:51.861332+00:00",
+    "elapsed_seconds": 0.005419064000307117
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-90eae850a4b8",
+      "tasks",
+      "delete",
+      "r-5afaf085120c4b5d84d5da24b67e29ad"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T22:07:51.868648+00:00",
+    "elapsed_seconds": 0.014851122999971267
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-90eae850a4b8",
+      "containers",
+      "delete",
+      "r-5afaf085120c4b5d84d5da24b67e29ad"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T22:07:51.883612+00:00",
+    "elapsed_seconds": 0.00543864700011909
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-final-a7828b0/.work/measured-demo/state/runtimes/r-5afaf085120c4b5d84d5da24b67e29ad/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T22:07:51.889142+00:00",
+    "elapsed_seconds": 0.0013516510007320903
+  },
+  {
+    "argv": [
+      "umount",
+      "/home/investigator/take-home-final-a7828b0/.work/measured-demo/state/runtimes/r-5afaf085120c4b5d84d5da24b67e29ad/writable"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T22:07:51.890623+00:00",
+    "elapsed_seconds": 0.0009711029997561127
+  }
+]
