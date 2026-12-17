@@ -35,4 +35,13 @@ MN 次组合构建 -> 独立 Artifact Build
 共享资源难以安全清理 -> Persistent References
 自行实现 Runtime 成本高 -> 复用 containerd
 
+核心：
+1 M × N Logical Combinations -》 M + N Independent Artifacts -》 EROFS Direct Mount-》 On-demand OverlayFS Composition -》 containerd Runtime
+
+OCI Layer Deduplication 可以减少重复内容存储，但不一定能消除重复解包和组合 Snapshot 的物化成本。通过 EROFS 和 OverlayFS 进一步减少构建及启动阶段的重复工作，最终通过 Benchmark 验证实际收益和适用条件。
+
+2 Immutable Shared Artifacts -》 Independent Writable Runtime State -》 ersion-pinned References -》 Verified Cleanup
+解决资源共享引入的系统级问题：保证不同 Runtime 的状态互不影响，组件更新不影响现有实例，且一个 Runtime 退出不会错误释放其他实例仍在使用的资源。通过并发隔离、版本更新和生命周期测试验证正确性，同时明确容器隔离的安全边界。
+
+
 
