@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "simulation/filesystem_model.py",
+    "--output",
+    ".work/simulator-cli-check/legacy-fs.json"
+  ],
+  "cwd": "/Users/xinhuili/take-home",
+  "start_utc": "2026-12-17T22:43:14.250880+00:00",
+  "exit_code": 0,
+  "stdout": "Wrote 23 filesystem sensitivity cases, no live resources\n",
+  "stderr": ""
+}

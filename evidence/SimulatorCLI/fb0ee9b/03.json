@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "composer",
+    "simulate",
+    "scale",
+    "--help"
+  ],
+  "cwd": "/Users/xinhuili/take-home",
+  "start_utc": "2026-12-17T22:43:14.027844+00:00",
+  "exit_code": 0,
+  "stdout": "usage: __main__.py simulate scale [-h] [--config CONFIG] [--output OUTPUT]\n                                  [--force] [--set KEY=JSON]\n                                  [--list-parameters] [--json]\n                                  [--measurements MEASUREMENTS]\n                                  [--tasks TASKS] [--harnesses HARNESSES]\n                                  [--repeats REPEATS [REPEATS ...]]\n                                  [--profile PROFILE] [--cost METHOD.KEY=JSON]\n\noptions:\n  -h, --help            show this help message and exit\n  --config CONFIG       Scenario JSON\n  --output OUTPUT       Output JSON (relative to current directory)\n  --force               Explicitly replace an existing output\n  --set KEY=JSON        Override a numeric assumption in EVERY selected\n                        scenario; repeatable\n  --list-parameters     List valid keys/defaults and exit\n  --json                Also print the complete report as JSON\n  --measurements MEASUREMENTS\n                        Measured summary JSON; default from config\n  --tasks TASKS         Custom task count; requires --harnesses\n  --harnesses HARNESSES\n                        Custom harness count; requires --tasks\n  --repeats REPEATS [REPEATS ...]\n                        Starts per logical pair, e.g. 1 10 100\n  --profile PROFILE     Select named config profile; repeatable\n  --cost METHOD.KEY=JSON\n                        Override dynamic/proposed cost proxies; repeatable;\n                        marks input as assumed\n",
+  "stderr": ""
+}

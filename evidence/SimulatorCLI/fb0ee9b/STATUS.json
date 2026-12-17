@@ -1,0 +1,167 @@
+{
+  "source_commit": "fb0ee9bb17eb871613114c469c11142718eea113",
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "simulation",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "composer",
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "composer",
+        "simulate",
+        "scale",
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "composer",
+        "simulate",
+        "filesystem",
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "composer",
+        "simulate",
+        "scale",
+        "--output",
+        ".work/simulator-cli-check/scale.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "composer",
+        "simulate",
+        "filesystem",
+        "--output",
+        ".work/simulator-cli-check/filesystem.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "composer",
+        "simulate",
+        "scale",
+        "--tasks",
+        "1000",
+        "--harnesses",
+        "10",
+        "--repeats",
+        "1",
+        "10",
+        "--profile",
+        "reference-cost-proxies",
+        "--output",
+        ".work/simulator-cli-check/custom.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "composer",
+        "simulate",
+        "filesystem",
+        "--base-only",
+        "--set",
+        "harness_MB=1000",
+        "--set",
+        "concurrency=100",
+        "--output",
+        ".work/simulator-cli-check/fs-custom.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "simulation/filesystem_model.py",
+        "--output",
+        ".work/simulator-cli-check/legacy-fs.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "outputs": {
+    "scale.json": {
+      "sha256": "0943c1771f5658adc4b058b0da7f86dd926805612b165f4fb6c7997431f91f78",
+      "scenarios": 45,
+      "kind": "ANALYTICAL_SCALE_SIMULATION_NOT_A_BENCHMARK"
+    },
+    "legacy-fs.json": {
+      "sha256": "47c13289437feabe22f57a331564973110db87bcf7c855658aab93ad6d77065e",
+      "scenarios": 23,
+      "kind": "UNCALIBRATED_FILESYSTEM_SENSITIVITY_MODEL"
+    },
+    "fs-custom.json": {
+      "sha256": "605f63a535674ae84f0816e832c60a7e832123de1635050565715af2c4abe0aa",
+      "scenarios": 1,
+      "kind": "UNCALIBRATED_FILESYSTEM_SENSITIVITY_MODEL"
+    },
+    "custom.json": {
+      "sha256": "2c204ac68d4e59ef380ee8f728c09c6df8d39050776fe10841865cd8fcdbf5ec",
+      "scenarios": 2,
+      "kind": "ANALYTICAL_SCALE_SIMULATION_NOT_A_BENCHMARK"
+    },
+    "filesystem.json": {
+      "sha256": "bac9685e5de1948c327876bf3bba15c850633b1b4de1ad3140173fb9ff35e140",
+      "scenarios": 23,
+      "kind": "UNCALIBRATED_FILESYSTEM_SENSITIVITY_MODEL"
+    }
+  },
+  "simulator_tests": "28 PASS",
+  "host_tests": "31 PASS / 17 NOT RUN (Linux privileged + opt-in Go)",
+  "runtime_implementation_unchanged": true,
+  "historical_model_outputs_unchanged": true,
+  "old_readme_complete_prefix": true,
+  "live_vm_or_benchmark_tests": "NOT RUN; offline CLI only",
+  "independent_review_of_new_cli": "NOT RUN; prior model reviews retain their original version scope"
+}

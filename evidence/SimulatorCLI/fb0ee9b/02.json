@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "composer",
+    "--help"
+  ],
+  "cwd": "/Users/xinhuili/take-home",
+  "start_utc": "2026-12-17T22:43:13.993675+00:00",
+  "exit_code": 0,
+  "stdout": "usage: __main__.py [-h] [--state-dir STATE_DIR]\n                   {build,verify,publish,aliases,run,launch,wait,stop,cleanup,reconcile,inspect,simulate}\n                   ...\n\nSingle-node immutable image composition prototype (D1 slice)\n\npositional arguments:\n  {build,verify,publish,aliases,run,launch,wait,stop,cleanup,reconcile,inspect,simulate}\n    simulate            Offline scale/filesystem models; no root, VM or state\n                        required\n\noptions:\n  -h, --help            show this help message and exit\n  --state-dir STATE_DIR\n",
+  "stderr": ""
+}

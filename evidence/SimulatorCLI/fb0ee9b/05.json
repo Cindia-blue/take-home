@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "composer",
+    "simulate",
+    "scale",
+    "--output",
+    ".work/simulator-cli-check/scale.json"
+  ],
+  "cwd": "/Users/xinhuili/take-home",
+  "start_utc": "2026-12-17T22:43:14.098251+00:00",
+  "exit_code": 0,
+  "stdout": "ANALYTICAL_SCALE_SIMULATION_NOT_A_BENCHMARK\nWrote 45 scenarios to .work/simulator-cli-check/scale.json; no live resources used.\nPreview (modeled aggregate seconds, NOT latency/throughput):\n  3x2 repeats=1 reference-cost-proxies: dynamic=3.017s, proposed=3.481s, full_prebuild=2.302s\n    proposed non-worse than dynamic at integer starts: {'from': 25, 'through': None} (assumption-dependent)\n  3x2 repeats=10 reference-cost-proxies: dynamic=29.025s, proposed=28.129s, full_prebuild=15.802s\n    proposed non-worse than dynamic at integer starts: {'from': 25, 'through': None} (assumption-dependent)\n  3x2 repeats=100 reference-cost-proxies: dynamic=289.105s, proposed=274.618s, full_prebuild=150.802s\n    proposed non-worse than dynamic at integer starts: {'from': 25, 'through': None} (assumption-dependent)\n  20x3 repeats=1 reference-cost-proxies: dynamic=29.619s, proposed=32.083s, full_prebuild=20.295s\n    proposed non-worse than dynamic at integer starts: {'from': 158, 'through': None} (assumption-dependent)\n  20x3 repeats=10 reference-cost-proxies: dynamic=289.699s, proposed=278.572s, full_prebuild=155.295s\n    proposed non-worse than dynamic at integer starts: {'from': 158, 'through': None} (assumption-dependent)\nFull assumptions, limitations, input hashes and every scenario are in the JSON output.\n",
+  "stderr": ""
+}

@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "composer",
+    "simulate",
+    "filesystem",
+    "--output",
+    ".work/simulator-cli-check/filesystem.json"
+  ],
+  "cwd": "/Users/xinhuili/take-home",
+  "start_utc": "2026-12-17T22:43:14.136651+00:00",
+  "exit_code": 0,
+  "stdout": "UNCALIBRATED_FILESYSTEM_SENSITIVITY_MODEL\nWrote 23 scenarios to .work/simulator-cli-check/filesystem.json; no live resources used.\nALL phase inputs are assumptions; partial serial budgets are NOT real wall times.\n  dynamic_eager: 144.655s assumed partial budget\n  dynamic_shared_preunpacked: 11.735s assumed partial budget\n  dynamic_lazy_shared: 10.211s assumed partial budget\n  erofs_current_checks: 108.605s assumed partial budget\n  erofs_reused_validation_hypothesis: 11.943s assumed partial budget\nFull assumptions, limitations, input hashes and every scenario are in the JSON output.\n",
+  "stderr": ""
+}

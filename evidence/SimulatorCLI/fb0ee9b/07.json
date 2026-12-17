@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "composer",
+    "simulate",
+    "scale",
+    "--tasks",
+    "1000",
+    "--harnesses",
+    "10",
+    "--repeats",
+    "1",
+    "10",
+    "--profile",
+    "reference-cost-proxies",
+    "--output",
+    ".work/simulator-cli-check/custom.json"
+  ],
+  "cwd": "/Users/xinhuili/take-home",
+  "start_utc": "2026-12-17T22:43:14.177735+00:00",
+  "exit_code": 0,
+  "stdout": "ANALYTICAL_SCALE_SIMULATION_NOT_A_BENCHMARK\nWrote 2 scenarios to .work/simulator-cli-check/custom.json; no live resources used.\nPreview (modeled aggregate seconds, NOT latency/throughput):\n  1000x10 repeats=1 reference-cost-proxies: dynamic=4851.254s, proposed=4795.984s, full_prebuild=2831.377s\n    proposed non-worse than dynamic at integer starts: {'from': 7805, 'through': None} (assumption-dependent)\n  1000x10 repeats=10 reference-cost-proxies: dynamic=48197.975s, proposed=45877.450s, full_prebuild=25331.377s\n    proposed non-worse than dynamic at integer starts: {'from': 7805, 'through': None} (assumption-dependent)\nFull assumptions, limitations, input hashes and every scenario are in the JSON output.\n",
+  "stderr": ""
+}

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "composer",
+    "simulate",
+    "filesystem",
+    "--help"
+  ],
+  "cwd": "/Users/xinhuili/take-home",
+  "start_utc": "2026-12-17T22:43:14.063874+00:00",
+  "exit_code": 0,
+  "stdout": "usage: __main__.py simulate filesystem [-h] [--config CONFIG]\n                                       [--output OUTPUT] [--force]\n                                       [--set KEY=JSON] [--list-parameters]\n                                       [--json] [--base-only] [--case CASE]\n\noptions:\n  -h, --help         show this help message and exit\n  --config CONFIG    Scenario JSON\n  --output OUTPUT    Output JSON (relative to current directory)\n  --force            Explicitly replace an existing output\n  --set KEY=JSON     Override a numeric assumption in EVERY selected scenario;\n                     repeatable\n  --list-parameters  List valid keys/defaults and exit\n  --json             Also print the complete report as JSON\n  --base-only        Run one base case, without configured sweeps\n  --case CASE        Select generated case name; repeatable\n",
+  "stderr": ""
+}
