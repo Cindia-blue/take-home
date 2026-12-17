@@ -110,9 +110,16 @@ def build_update(fixtures,output,samples=3,discard_built_fixtures=False):
   before=size(root);allocated_before=allocated(root);started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat();t=time.perf_counter();operation();elapsed=time.perf_counter()-t;after=size(root)
   rows.append(dict(started_utc=started_utc,completed_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),method=method,phase=phase,sample=sample,seconds=elapsed,allocated_bytes_before=allocated_before,allocated_bytes_after=allocated(root),retained_bytes_before=before,retained_bytes_after=after,additional_bytes=after-before,task_build_jobs=task_jobs,harness_build_jobs=harness_jobs,pair_build_jobs=pair_jobs,reused_task=reuse_task,reused_harness=reuse_harness))
   (output/'results.json').write_text(json.dumps({'samples':rows,'scope':'published immutable inputs only; excludes catalog/runtime/private writable overhead; one initial pair and two independent update branches; local locked input; retained old versions','limitations':['apparent and allocated regular-file bytes; directories/catalog/runtime overhead excluded; page cache uncontrolled','dynamic measures base/wheel/recipe staging; install execution measured separately','proposed actual mkfs+fsck included; build command journals retained separately']},indent=2))
+ # Equal source-read warmup outside all build timers; true cold cache is not tested.
+ for path in f.rglob('*'):
+  if path.is_file() and not path.is_symlink():
+   with path.open('rb') as stream:
+    while stream.read(1024*1024):pass
+ write(output/'protocol.json',{'seed':20261217,'source_read_warmup':'one excluded read of local input files before all methods','method_order':'seeded shuffle per sample','cold_page_cache':'NOT RUN'})
+ rng=random.Random(20261217)
  for sample in range(samples):
-  base=output/str(sample);base.mkdir()
-  for method in ['dynamic','proposed']:
+  base=output/str(sample);base.mkdir();methods=['dynamic','proposed'];rng.shuffle(methods)
+  for method in methods:
    root=base/method;root.mkdir();descriptors={}
    for phase,tn,hn in [('initial','task-01','harness-01'),('harness-change','task-01','harness-02'),('task-change','task-02','harness-01')]:
     tj=int(phase!='harness-change');hj=int(phase!='task-change')
