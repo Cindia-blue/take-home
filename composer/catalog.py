@@ -114,8 +114,10 @@ class Catalog:
   with self.tx() as db:db.execute('DELETE FROM operations WHERE runtime=? AND kind=? AND token=?',(id,kind,token))
  def desire_stop(self,id):
   with self.tx() as db:
-   if not db.execute('SELECT 1 FROM controls WHERE runtime=?',(id,)).fetchone():raise Conflict('unknown runtime')
+   row=db.execute('SELECT * FROM runtimes WHERE id=?',(id,)).fetchone()
+   if not row or not db.execute('SELECT 1 FROM controls WHERE runtime=?',(id,)).fetchone():raise Conflict('unknown runtime')
    db.execute("UPDATE controls SET desired='STOPPED' WHERE runtime=?",(id,))
+   return dict(row)
  def control(self,id):
   with self.tx() as db:
    row=db.execute('SELECT * FROM controls WHERE runtime=?',(id,)).fetchone()

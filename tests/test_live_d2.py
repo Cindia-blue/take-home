@@ -121,4 +121,44 @@ except Exception as e:
   self.assertEqual(p.returncode,0,stdout+stderr);outcome=json.loads(stdout);self.assertTrue(outcome['stop_completed']);self.assertEqual(outcome['state'],'EXITED');self.assertEqual(outcome['exit_code'],137)
   self.assertEqual(self.cli('inspect',row['id'])[0]['observed_task'],'STOPPED');self.cli('cleanup',row['id']);self.assertEqual(self.cat.inspect(row['id'])[0]['refs'],[])
 
+ def test_stale_stop_snapshot_after_launch_owner_exits(self):
+  launch_barrier=self.state/'stale-launch-paused';launch_release=self.state/'stale-launch-release';stop_barrier=self.state/'stale-stop-paused';stop_release=self.state/'stale-stop-release'
+  launch_script="""import sys,time,pathlib,json
+from composer.runtime import Runner
+class Paused(Runner):
+ def command(self,argv,**kw):
+  r=super().command(argv,**kw)
+  if argv[0]=='ctr' and 'run' in argv and '--detach' in argv:
+   pathlib.Path(sys.argv[4]).touch();end=time.monotonic()+10
+   while not pathlib.Path(sys.argv[5]).exists() and time.monotonic()<end:time.sleep(.01)
+  return r
+code="import signal,time,pathlib;signal.signal(signal.SIGTERM,signal.SIG_IGN);pathlib.Path('/work/ready-stale').touch();time.sleep(20)"
+print(json.dumps(Paused(sys.argv[1]).run(sys.argv[2],sys.argv[3],'stale-stop',['/usr/bin/python3.12','-c',code],detach=True)))
+"""
+  launch=subprocess.Popen([sys.executable,'-c',launch_script,str(self.state),self.task,self.harness,str(launch_barrier),str(launch_release)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+  deadline=time.monotonic()+10;row=None
+  while time.monotonic()<deadline:
+   row=next((r for r in self.cat.inspect() if r['request']=='stale-stop'),None)
+   if row and launch_barrier.exists() and (pathlib.Path(json.loads(row['resources'])['base'])/'root/work/ready-stale').exists():break
+   time.sleep(.01)
+  self.assertIsNotNone(row);self.assertTrue(launch_barrier.exists());self.assertEqual(row['state'],'LAUNCHING')
+  stop_script="""import sys,time,pathlib,json
+from composer.catalog import Catalog
+from composer.runtime import Runner
+original=Catalog.desire_stop
+def paused(self,id):
+ pathlib.Path(sys.argv[3]).touch();end=time.monotonic()+10
+ while not pathlib.Path(sys.argv[4]).exists() and time.monotonic()<end:time.sleep(.01)
+ return original(self,id)
+Catalog.desire_stop=paused
+print(json.dumps(Runner(sys.argv[1]).lifecycle(sys.argv[2],'stop')))
+"""
+  stop=subprocess.Popen([sys.executable,'-c',stop_script,str(self.state),row['id'],str(stop_barrier),str(stop_release)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+  deadline=time.monotonic()+5
+  while not stop_barrier.exists() and time.monotonic()<deadline:time.sleep(.01)
+  self.assertTrue(stop_barrier.exists());launch_release.touch();lo,le=launch.communicate(timeout=10);self.assertEqual(launch.returncode,0,lo+le);self.assertEqual(json.loads(lo)['state'],'RUNNING')
+  stop_release.touch();so,se=stop.communicate(timeout=15);self.assertEqual(stop.returncode,0,so+se);self.assertEqual(json.loads(so)['observed_task'],'STOPPED');self.assertNotIn('stop_queued',json.loads(so))
+  self.events.extend([dict(case='stale-stop-launch',argv=launch.args,exit_code=launch.returncode,stdout=lo,stderr=le),dict(case='stale-stop-caller',argv=stop.args,exit_code=stop.returncode,stdout=so,stderr=se)]);(self.state/'test-cli-events.json').write_text(json.dumps(self.events,indent=2))
+  self.cli('wait',row['id'],expected=137);self.cli('cleanup',row['id']);self.assertEqual(self.cat.inspect(row['id'])[0]['refs'],[])
+
 if __name__=='__main__':unittest.main()

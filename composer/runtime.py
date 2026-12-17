@@ -130,7 +130,7 @@ class Runner:
  def lifecycle(self,id,action,timeout=30):
   rows=self.catalog.inspect(id)
   if not rows:raise Conflict('unknown runtime ID')
-  row=rows[0]
+  row=self.catalog.desire_stop(id) if action=='stop' else rows[0]
   if action=='reconcile':
    if row['state']=='RUNNING' and self.catalog.control(id) and self.catalog.control(id)['mode']=='detached':
     observed=self.inspect(id)[0]['observed_task']
@@ -142,7 +142,6 @@ class Runner:
   if row['state']=='UNKNOWN':raise Conflict('UNKNOWN refs retained; inspect exact owned resources')
   if row['state']=='CLEANED':return {'id':id,'state':'CLEANED','exit_code':row['exit_code']}
   if action=='stop':
-   self.catalog.desire_stop(id)
    if row['state'] in ('PREPARING','LAUNCHING'):return {'id':id,'state':row['state'],'stop_queued':True}
   if action=='wait' and row['state']=='EXITED':return {'id':id,'state':'EXITED','exit_code':row['exit_code']}
   control=self.catalog.control(id)
