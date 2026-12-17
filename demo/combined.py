@@ -66,11 +66,13 @@ def main():
     say("PART 2 | OFFLINE SCALE PROJECTION - NOT A LIVE SCALE TEST",
         "CLI: python3 -m composer simulate scale --tasks 1000 --harnesses 10",
         "     --repeats 1 --profile reference-cost-proxies --output <run>/scale.json",
+        "     --measurements <historical-summary.json>",
         "Measured input: old small-VM medians, dynamic 0.482s / EROFS 0.456s.",
         "ASSUMED: constant costs at scale; no updates or extra cache hits.",
         "Full-prebuild costs are hypothetical. Totals are not concurrent wall time.")
     execute([sys.executable, "-m", "composer", "simulate", "scale", "--tasks", "1000",
              "--harnesses", "10", "--repeats", "1", "--profile", "reference-cost-proxies",
+             "--measurements", a.benchmark_results.resolve(),
              "--output", work / "scale.json"])
     say("SCALE INTERPRETATION | 1,010 component preparations / 10,000 logical pairs",
         "The ~7,805-start break-even depends on an unproven stable 25-ms saving.",
