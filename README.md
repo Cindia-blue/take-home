@@ -45,3 +45,15 @@ sudo env COMPOSER_LIVE=1 COMPOSER_FIXTURES="$PWD/.work/fixtures" python3 -m unit
 Skipped privileged checks are NOT RUN. Source-bound evidence and independent acceptance are recorded under evidence/. The minimal comparison is dynamic loading versus the proposal, with identical payload/limits, local-cache disclosure and startup/build/storage/both-update measurements. The first demo does not imply this benchmark is complete.
 
 See docs/DEMO_WALKTHROUGH.md for recording and docs/EXTENSIONS.md for deferred20×3/four-method/production features. Final submission requires the actual video≤5minutes and memo≤2pages from the original assignment (evidence/requirements/). No push or external publication is performed. Credentials, VM disks and generated filesystem images are excluded.
+
+## Minimal comparative benchmark
+
+After the core demo, keep its store and run:
+
+```sh
+sudo python3 benchmarks/light.py prepare --fixtures .work/fixtures --output .work/dynamic-input
+sudo python3 benchmarks/light.py run --prepared .work/dynamic-input --demo-result .work/fresh-demo/result.json --output .work/bench-run --samples 3
+sudo python3 benchmarks/light.py build-update --fixtures .work/fixtures --output .work/bench-build --samples 3 --discard-built-fixtures
+```
+
+Only dynamic loading and the proposal are measured. One warmup per method is excluded, then three serial samples use seeded randomized order and identical direct-init payload/security/resource limits. Startup is request-to-ready, including each path's management/validation/install work; process-start-to-ready and cleanup are separate. Inputs are already local; true page-cache cold is NOT RUN. Build/storage measure published immutable inputs, excluding runtime catalog/private-state overhead, with actual task/harness update branches. Both apparent and allocated bytes are recorded. The explicit discard flag preserves manifests/raw journals, then removes only unlaunched, unreferenced per-sample benchmark fixtures; it is not product artifact GC. Never compare a partial failed run as completed results.
