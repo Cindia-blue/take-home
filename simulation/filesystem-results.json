@@ -19,7 +19,7 @@
     "Materialized payload storage/write bytes exclude directory/inode/journal overhead; file counts affect explicit encoded metadata and CPU proxies."
   ],
   "measured_phase_inputs": "NONE: bandwidths, cache and phase rates were NOT separately measured",
-  "model_sha256": "7419cacf842a3b9096d9f1e2659ce9cd25028a100196206f1c05f9b8d7059f12",
+  "model_sha256": "783feb8eb3e7868fb11252d43fe9ec8ea4a0cd576820b8811b6e9dc75c488491",
   "scenarios": [
     {
       "methods": {
@@ -320,7 +320,7 @@
             "install": 0.0,
             "mount": 0.04,
             "overlay": 0.1,
-            "read_io_upper_proxy": 0.17850000000000013,
+            "read_io_upper_proxy": 0.17850000000000016,
             "runtime": 10.0,
             "unpack": 0.0,
             "verification": 0.0,
@@ -328,8 +328,8 @@
           },
           "private_filedata_touch_set_proxy_bytes": 0,
           "published_update_bytes": 0.0,
-          "read_io_proxy_lower_bytes": 89250000.00000006,
-          "read_io_proxy_upper_bytes": 89250000.00000006,
+          "read_io_proxy_lower_bytes": 89250000.00000007,
+          "read_io_proxy_upper_bytes": 89250000.00000007,
           "readonly_mount_operations": 20,
           "retained_readonly_storage_proxy_bytes": 1103328000.0,
           "serialized_cost_upper_proxy_seconds": 10.3185,
@@ -4299,7 +4299,7 @@
             "verification": 0.0,
             "write_io_proxy": 50.0
           },
-          "private_filedata_touch_set_proxy_bytes": 1000000000,
+          "private_filedata_touch_set_proxy_bytes": 1000000000.0,
           "published_update_bytes": 0.0,
           "read_io_proxy_lower_bytes": 600950000.0000005,
           "read_io_proxy_upper_bytes": 600950000.0000005,

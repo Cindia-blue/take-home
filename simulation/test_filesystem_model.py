@@ -64,6 +64,29 @@ class FilesystemModelTests(unittest.TestCase):
                          2*(p["harness_MB"]*MB*p["erofs_image_ratio"]
                             + p["harness_files"]*p["encoded_metadata_bytes_per_file"]))
 
+    def test_shared_prepared_storage_includes_materialized_task_fraction(self):
+        p = parameters({"task_MB": 2, "harness_MB": 3, "task_files": 0, "harness_files": 0,
+                        "encoded_metadata_bytes_per_file": 0, "task_materialization_fraction": 1,
+                        "task_access_fraction": 1, "harness_access_fraction": 1,
+                        "concurrency": 1, "reuses_per_slot": 1, "page_cache_hit_rate": 0})
+        shared = model(p, "dynamic_shared_preunpacked")
+        eager = model(p, "dynamic_eager")
+        self.assertEqual(shared["retained_readonly_storage_proxy_bytes"], 10*MB)
+        self.assertEqual(shared["read_io_proxy_upper_bytes"], 5*MB)
+        self.assertEqual(eager["shared_filedata_touch_set_proxy_bytes"], 0)
+        self.assertEqual(eager["private_filedata_touch_set_proxy_bytes"], 5*MB)
+
+    def test_each_shared_rematerialization_reprimes_first_reader(self):
+        p = parameters({"task_access_fraction": 0, "harness_access_fraction": 1,
+                        "concurrency": 1, "reuses_per_slot": 2,
+                        "materialized_cache_hit_rate": 0, "page_cache_hit_rate": 0,
+                        "write_priming_hit_rate": 1})
+        shared = model(p, "dynamic_shared_preunpacked")
+        eager = model(p, "dynamic_eager")
+        self.assertEqual(shared["materialization_events"], 2)
+        self.assertEqual(shared["read_io_proxy_upper_bytes"], 200*MB)
+        self.assertEqual(shared["read_io_proxy_upper_bytes"], eager["read_io_proxy_upper_bytes"])
+
 
 if __name__ == "__main__":
     unittest.main()

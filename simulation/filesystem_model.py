@@ -93,11 +93,19 @@ def model(p, mode):
         read_high = file_reads*ratio+hash_reads
     else:
         archive_reads = materialized_unit*ratio*(1+max(0, materializations-1)*miss) if materializations else 0
-        task_reads = wt*(1+(starts-1)*miss)
-        harness_reads = (starts*wh*(1-p["write_priming_hit_rate"]) if eager else
-                         wh*((1-p["write_priming_hit_rate"])+(starts-1)*miss) if preunpacked else
-                         wh*(1+(starts-1)*miss))
-        file_reads = task_reads+harness_reads
+        if lazy:
+            file_reads = working*(1+(starts-1)*miss)
+        else:
+            # Task access is uniformly split between the prepared and base portions.
+            base_working = wt*(1-p["task_materialization_fraction"])
+            prepared_working = wh+wt*p["task_materialization_fraction"]
+            base_reads = base_working*(1+(starts-1)*miss)
+            # Each fresh materialization primes its first consumer; only consumers
+            # without a fresh preparation use the ordinary page-cache hit assumption.
+            prepared_reads = prepared_working*(
+                materializations*(1-p["write_priming_hit_rate"])
+                + (starts-materializations)*miss)
+            file_reads = base_reads+prepared_reads
         read_low = read_high = archive_reads+file_reads
     upper_per_runtime = raw*p["private_copyup_fraction"]
     private_writes = starts*upper_per_runtime
@@ -114,7 +122,7 @@ def model(p, mode):
     update_write = update_published+update_installed*p["materialization_disk_fraction"]
     update_cpu = u*h/(p["image_build_MBps"]*MB) if erofs else 0
     # Shared pre-unpacked cache retains versions; no GC or update scheduling is modeled.
-    readonly_storage = encoded+(h if preunpacked else 0)+update_published+update_installed
+    readonly_storage = encoded+(materialized_unit if preunpacked else 0)+update_published+update_installed
     active_private = c*upper_per_runtime+(c*materialized_unit if eager else 0)
     active_private_disk = (c*upper_per_runtime*p["private_upper_disk_fraction"]
                            + (c*materialized_unit*p["materialization_disk_fraction"] if eager else 0))
@@ -148,8 +156,8 @@ def model(p, mode):
         "active_private_logical_storage_proxy_bytes": active_private,
         "active_private_disk_backed_storage_proxy_bytes": active_private_disk,
         "active_private_tmpfs_storage_proxy_bytes": active_private-active_private_disk,
-        "shared_filedata_touch_set_proxy_bytes": raw if validations else wt if eager else working,
-        "private_filedata_touch_set_proxy_bytes": c*wh if eager else 0,
+        "shared_filedata_touch_set_proxy_bytes": raw if validations else wt*(1-p["task_materialization_fraction"]) if eager else working,
+        "private_filedata_touch_set_proxy_bytes": c*(wh+wt*p["task_materialization_fraction"]) if eager else 0,
         "encoded_verification_touch_set_proxy_bytes": encoded if validations else 0,
         "phase_seconds_all_assumed": components,
         "serialized_cost_upper_proxy_seconds": sum(components.values()),

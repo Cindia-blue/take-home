@@ -61,7 +61,11 @@ at a rate of 100%; they do not mean the entire window starts with warm pages.
 
 Private unpack output is assumed write-primed according to its explicit
 write_priming_hit_rate, rather than forcing another disk read of freshly written
-pages. Logical writes and disk-backed fractions are separate. The actual Demo
+pages. Every fresh materialization primes its first consumer; remaining consumers
+use the page-cache assumption. If task data is also materialized, task accesses
+are split uniformly between that prepared fraction and the shared base, and the
+prepared task bytes count toward the extra readonly/private storage.
+Logical writes and disk-backed fractions are separate. The actual Demo
 uses tmpfs private uppers; logical writes there cannot be claimed as disk-write
 savings. Cache-touch sets are topology estimates, not RSS/resident page counts.
 Ordinary shared OverlayFS lower files can also share page cache.
