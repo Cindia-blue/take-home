@@ -133,7 +133,7 @@ def render_frame(timeline, at, fonts):
     if active:
         count = max(0, min(len(active['display_command']), int((at-active['start']) / (active['typing_end']-active['start']) * len(active['display_command']))))
         command = active['display_command'][:count]
-        terminal.append(('investigator@arm64:~/take-home-demo-v3-fbde61e$ ', '#66dfb3'))
+        terminal.append(('root@arm64:/home/investigator/take-home-demo-v3-fbde61e# ', '#66dfb3'))
         terminal.extend((line, '#f3d894') for raw in command.split('\n') for line in textwrap.wrap(raw, 103, replace_whitespace=False, drop_whitespace=False) or [''])
         if at < active['typing_end']:
             terminal[-1] = (terminal[-1][0] + ('_' if int(at*2)%2 == 0 else ''), terminal[-1][1])
@@ -146,7 +146,7 @@ def render_frame(timeline, at, fonts):
             if at >= active['lines'][-1]['at'] + 2:
                 terminal.append(('', '#d8e4f2'))
                 terminal.append(('[recorded exit status: 0]', '#6ce0b4'))
-                terminal.append(('investigator@arm64:~/take-home-demo-v3-fbde61e$ _', '#66dfb3'))
+                terminal.append(('root@arm64:/home/investigator/take-home-demo-v3-fbde61e# _', '#66dfb3'))
     else:
         terminal = [('Recorded session: real commands, original outputs.', '#d8e4f2'),
                     ('Typing and reading pauses are presentation edits.', '#d8e4f2'),
