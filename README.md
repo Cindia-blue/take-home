@@ -195,3 +195,23 @@ See [simulation/README.md](simulation/README.md) for complete examples, formulas
 parameter discovery and improvement workflow. The original runtime/video/memo
 acceptance remains bound to its recorded version; it does not certify this later
 CLI integration or turn projections into measured performance.
+
+## Latest combined Demo (V3)
+
+[Watch V3: real execution followed by both Simulator CLIs](output/demo/v3-fbde61e/live.mp4)
+is69.1seconds, a real live-terminal rendering with English labels and no audio.
+It first repeats the real3x2 core, then runs the1000-task/10-harness scale model
+and the1000-MB/100-slot filesystem model. Historical3-sample benchmark values
+are labeled previously measured; scale extrapolations and every filesystem
+phase rate are labeled assumptions. The model stages launch no large workload.
+Reused verification remains hypothetical and is not enabled in the runtime.
+
+The script is [demo/combined.py](demo/combined.py); reproduction and recording
+instructions are in [docs/DEMO_WALKTHROUGH.md](docs/DEMO_WALKTHROUGH.md).
+Source-bound command/resource/model records are under
+evidence/CombinedDemo/fbde61e; timestamped video events, hash and frame inspection
+are alongside the video. V1/V2 remain unchanged. The earlier V3 attempt88a8417
+failed due to a missing default measurement path; its failure and cleaned core
+resources are retained, and the successful run explicitly passes --measurements.
+V3 was executed and visually checked by the implementation task; no new
+independent Reviewer acceptance is claimed for this recording.

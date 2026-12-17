@@ -1,0 +1,29 @@
+{
+  "executed_source": "fbde61e953788b68c640972d9ea59f35315d09ce",
+  "current_run_result": "PASS",
+  "commands": 3,
+  "command_exits": [
+    0,
+    0,
+    0
+  ],
+  "actual_core_runtimes": 4,
+  "core_all_CLEANED": true,
+  "refs": 0,
+  "consumers": 0,
+  "operations": 0,
+  "shared_lowers": "UNMOUNTED",
+  "artifacts_verified": 6,
+  "source_files_verified": 67,
+  "video_duration_seconds": 69.1,
+  "models": "OFFLINE PROJECTIONS, NOT live scale tests",
+  "benchmark": "historical ace62ac samples displayed, not rerun",
+  "runtime_implementation": "unchanged",
+  "old_video_hashes": {
+    "output/demo/v1-63db7b2/live.mp4": "8d440b3c54087842a1893b732e75ac22aafa3b831d88348f556654a8b8523229",
+    "output/demo/v2-a7828b0/live.mp4": "44c79382024760c977beec7d8ae83a9cbc7aea4f8de01e3d34b29112dfea636c"
+  },
+  "earlier_attempt": "88a8417 FAILED at scale input path; fixed by explicit --measurements, all4 core runtimes confirmed CLEANED; raw record retained",
+  "independent_reviewer_acceptance_of_v3": "NOT RUN; historical acceptance scopes unchanged",
+  "video_sha256": "3045eb86283ed0371963da5614aee6bf8b83547b1730be07d0eceef850b01206"
+}

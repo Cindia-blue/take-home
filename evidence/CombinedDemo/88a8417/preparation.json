@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"source\": \"88a8417d1184f41988ff28c44a53ec80e4ee67ee\", \"files_verified\": 67, \"observer_sha256\": \"699a5c439b3268a4fa163cdb4b02809599234fbbb5cc302ef369f652c4cab733\"}\n",
+  "stderr": "",
+  "guest": "take-home-demo-v3-88a8417",
+  "summary_sha256": "703fc6496f18952001f92f6f3cca6674f2f5603844b707c3d0bb32032cfee111"
+}

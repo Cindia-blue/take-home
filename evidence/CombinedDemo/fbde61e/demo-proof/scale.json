@@ -1,0 +1,182 @@
+{
+  "component_cost_proxies": {
+    "dynamic": {
+      "harness_build_seconds": 0.00010691799980122596,
+      "harness_bytes": 16,
+      "harness_update_seconds": 0.00010691799980122596,
+      "reference_ready_seconds": 0.4816302380004345,
+      "shared_build_seconds": 0.022051300999009982,
+      "shared_bytes": 7905847,
+      "task_build_seconds": 0.034928528000818915,
+      "task_bytes": 39148306,
+      "task_update_seconds": 0.034928528000818915
+    },
+    "proposed": {
+      "harness_build_seconds": 0.02418152599966561,
+      "harness_bytes": 1581194,
+      "harness_update_seconds": 0.02418152599966561,
+      "reference_ready_seconds": 0.45646073799980513,
+      "shared_build_seconds": 0,
+      "shared_bytes": 0,
+      "task_build_seconds": 0.23113476100115804,
+      "task_bytes": 39728831,
+      "task_update_seconds": 0.23113476100115804
+    }
+  },
+  "effective_config": {
+    "assumptions": {
+      "concurrency": 16
+    },
+    "cost_overrides": {},
+    "profiles": [
+      {
+        "assumptions": {},
+        "name": "reference-cost-proxies"
+      }
+    ],
+    "repeats_per_pair": [
+      1
+    ],
+    "scales": [
+      {
+        "harnesses": 10,
+        "name": "cli",
+        "tasks": 1000
+      }
+    ],
+    "source_summary": "../evidence/Benchmark/ace62ac/summary.json"
+  },
+  "input_classification": {
+    "assumed": "All scale extrapolation, cache/prebuild parameters and cost overrides",
+    "effective_cost_overrides": {},
+    "measured_reference": "Small-VM medians in the hashed summary, not scale measurements"
+  },
+  "input_provenance": {
+    "assumption_overrides": {},
+    "cli_sha256": "09982c962e297acf6c114db8d263dc4f5427484435bf9f378195154efef725e7",
+    "config_sha256": "1046fc155f4dec6084126499a88fd1fd59a1702c988d43df7712818226d034e8",
+    "cost_overrides": {},
+    "effective_config_sha256": "a3db7d0a8a1576d47c5c23f2b2f265cdfde28b2a98144ffd2552e6ec6da30030",
+    "model_sha256": "75b7190684582180443244da7b62c06991bf7dcbddd9305052a851fa0eb24ea8",
+    "summary_sha256": "703fc6496f18952001f92f6f3cca6674f2f5603844b707c3d0bb32032cfee111"
+  },
+  "kind": "ANALYTICAL_SCALE_SIMULATION_NOT_A_BENCHMARK",
+  "limitations": [
+    "Only the reference small-VM inputs were measured; every scenario output is an analytical projection.",
+    "Update medians seed constant component preparation proxies; separate medians need not reconstruct measured initial pair time exactly.",
+    "Cache hit rates/hit times and ALL full-prebuild costs are assumptions. A zero modeled hit rate does not mean measured inputs were cold.",
+    "Full pre-build reuses component payload preparation, models pair metadata assembly and configurable physical deduplication; pair count is not physical bytes.",
+    "Changing size multipliers changes estimated bytes only; time/size relationships are not calibrated.",
+    "Update counts are cycles per component over the entire modeled window; ordering, cache invalidation and garbage-collection timing are not simulated.",
+    "Parallel bound assumes perfect scheduling with no I/O, lock, CPU, memory or mount contention; it is not a runtime latency prediction.",
+    "Configured writable capacity is a limit budget, not measured allocated RAM/storage.",
+    "No container/mount/image/VM is allocated and no standard OCI performance claim is made."
+  ],
+  "observed_measurement_condition": "local inputs ready; host page cache uncontrolled; true cold NOT RUN",
+  "observed_reference_startup": {
+    "dynamic": {
+      "max": 0.4840111710000201,
+      "median": 0.4816302380004345,
+      "min": 0.4759901430006721,
+      "n": 3
+    },
+    "proposed": {
+      "max": 0.47240904299906106,
+      "median": 0.45646073799980513,
+      "min": 0.4559294900009263,
+      "n": 3
+    }
+  },
+  "scenarios": [
+    {
+      "assumptions": {
+        "concurrency": 16,
+        "dynamic_assumed_cache_hit_ready_seconds": 0.2,
+        "dynamic_cache_hit_rate": 0.0,
+        "full_prebuild_assumed_cache_hit_ready_seconds": 0.2,
+        "full_prebuild_cache_hit_rate": 0.0,
+        "full_prebuild_deduplication": 0.95,
+        "full_prebuild_pair_assembly_seconds": 0.01,
+        "full_prebuild_pair_metadata_bytes": 4096,
+        "full_prebuild_reference_ready_seconds": 0.25,
+        "harness_size_multiplier": 1.0,
+        "harness_updates_per_harness": 0,
+        "proposed_assumed_cache_hit_ready_seconds": 0.2,
+        "proposed_cache_hit_rate": 0.0,
+        "retained_update_fraction": 1.0,
+        "task_size_multiplier": 1.0,
+        "task_updates_per_task": 0,
+        "writable_limit_bytes_per_runtime": 67108864
+      },
+      "configured_writable_capacity_upper_bound_bytes": 1073741824,
+      "harnesses": 10,
+      "hypothetical_starts": 10000,
+      "logical_pairs": 10000,
+      "lowest_modeled_work_method": "full_prebuild",
+      "maximum_active_distinct_component_mounts": 26,
+      "methods": {
+        "dynamic": {
+          "added_retained_version_bytes": 0.0,
+          "aggregate_preparation_work_seconds": 4851.254028486161,
+          "component_update_jobs": 0,
+          "effective_ready_seconds_per_start": 0.4816302380004345,
+          "final_estimated_physical_bytes": 39156212007.0,
+          "ideal_perfect_parallelism_lower_bound_seconds": 303.20337678038504,
+          "initial_build_work_seconds": 34.95164848181594,
+          "initial_component_preparation_jobs": 1010,
+          "initial_estimated_physical_bytes": 39156212007.0,
+          "initial_pair_assembly_jobs": 0,
+          "kind": "ANALYTICAL_PROJECTION_NOT_MEASURED",
+          "pair_logical_payload_bytes_before_dedup": 391483220000.0,
+          "pair_update_assembly_jobs": 0,
+          "update_work_seconds": 0.0
+        },
+        "full_prebuild": {
+          "added_retained_version_bytes": 0.0,
+          "aggregate_preparation_work_seconds": 2831.3765762611547,
+          "component_update_jobs": 0,
+          "effective_ready_seconds_per_start": 0.25,
+          "final_estimated_physical_bytes": 58453383293.000015,
+          "ideal_perfect_parallelism_lower_bound_seconds": 176.96103601632217,
+          "initial_build_work_seconds": 331.3765762611547,
+          "initial_component_preparation_jobs": 1010,
+          "initial_estimated_physical_bytes": 58453383293.000015,
+          "initial_pair_assembly_jobs": 10000,
+          "kind": "ANALYTICAL_PROJECTION_NOT_MEASURED",
+          "pair_logical_payload_bytes_before_dedup": 413100250000.0,
+          "pair_update_assembly_jobs": 0,
+          "update_work_seconds": 0.0
+        },
+        "proposed": {
+          "added_retained_version_bytes": 0.0,
+          "aggregate_preparation_work_seconds": 4795.983956259206,
+          "component_update_jobs": 0,
+          "effective_ready_seconds_per_start": 0.45646073799980513,
+          "final_estimated_physical_bytes": 39744642940.0,
+          "ideal_perfect_parallelism_lower_bound_seconds": 299.7489972662004,
+          "initial_build_work_seconds": 231.3765762611547,
+          "initial_component_preparation_jobs": 1010,
+          "initial_estimated_physical_bytes": 39744642940.0,
+          "initial_pair_assembly_jobs": 0,
+          "kind": "ANALYTICAL_PROJECTION_NOT_MEASURED",
+          "pair_logical_payload_bytes_before_dedup": 413100250000.0,
+          "pair_update_assembly_jobs": 0,
+          "update_work_seconds": 0.0
+        }
+      },
+      "profile": "reference-cost-proxies",
+      "proposed_vs_dynamic_break_even": {
+        "extra_fixed_seconds": 196.42492777933876,
+        "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
+        "per_start_saving_seconds": 0.02516950000062937,
+        "proposed_nonworse_integer_starts": {
+          "from": 7805,
+          "through": null
+        }
+      },
+      "repeats_per_pair": 1,
+      "scale": "cli",
+      "tasks": 1000
+    }
+  ]
+}

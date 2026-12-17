@@ -1,0 +1,46 @@
+{
+  "duration_seconds": 69.1,
+  "width": 1600,
+  "height": 1000,
+  "fps": 10,
+  "has_audio": false,
+  "tool": "Video Understanding metadata and actual frame inspection",
+  "frames_seconds": [
+    0,
+    8.4,
+    16.7,
+    25,
+    33.4,
+    41.7,
+    50,
+    58.4,
+    66.7
+  ],
+  "observations": [
+    "Real build/dependency/isolation/update/cleanup output is visible",
+    "Historical benchmark explicitly labeled previously measured, not rerun",
+    "Scale inputs measured small-VM medians; extrapolation and prebuild labeled assumed",
+    "Filesystem all phase inputs labeled assumptions, not wall time",
+    "Reused validation labeled hypothesis, not implemented",
+    "Final COMBINED DEMO PASS visible"
+  ],
+  "review_scope": "Implementation self-check, not a new independent Reviewer acceptance",
+  "chapters": [
+    {
+      "seconds": 8.149674333002622,
+      "text": "PART 1 | REAL EXECUTION NOW: 3 tasks + 2 harnesses"
+    },
+    {
+      "seconds": 32.72240850000162,
+      "text": "PART 2 | OFFLINE SCALE PROJECTION - NOT A LIVE SCALE TEST"
+    },
+    {
+      "seconds": 48.766114292000566,
+      "text": "PART 3 | FILESYSTEM MODEL - ALL PHASE INPUTS ARE ASSUMPTIONS"
+    },
+    {
+      "seconds": 64.82839516700187,
+      "text": "COMBINED DEMO PASS | real core + labeled offline models | 64.7 seconds including reading pauses"
+    }
+  ]
+}

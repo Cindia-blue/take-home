@@ -1,0 +1,6 @@
+{
+  "guest": "take-home-demo-v3-fbde61e",
+  "exit_code": 0,
+  "stdout": "{\"source\": \"fbde61e953788b68c640972d9ea59f35315d09ce\", \"files_verified\": 67, \"observer_sha256\": \"74ed34f32432f2e2edeffc1cd03cbdaba0abd582e41ae507587d21255258b58b\"}\n",
+  "stderr": ""
+}

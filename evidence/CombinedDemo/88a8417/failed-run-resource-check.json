@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ssh",
+    "-i",
+    "/Users/xinhuili/Documents/interview/runtime-composition-investigation/vm-arm64/test_key",
+    "-o",
+    "UserKnownHostsFile=/Users/xinhuili/Documents/interview/runtime-composition-investigation/vm-arm64/known_hosts-initialized",
+    "investigator@192.168.64.2",
+    "cd ~/take-home-demo-v3-88a8417 && sudo python3 - <<'CHECK'\nimport sqlite3,json\nd=sqlite3.connect('.work/combined/core/state/catalog.db');print(json.dumps({'runtimes':d.execute('select state,count(*) from runtimes group by state').fetchall(),'refs':d.execute('select count(*) from refs').fetchone()[0],'consumers':d.execute('select count(*) from consumers').fetchone()[0],'lowers':d.execute('select state,count(*) from lowers group by state').fetchall()}))\nCHECK"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"runtimes\": [[\"CLEANED\", 4]], \"refs\": 0, \"consumers\": 0, \"lowers\": [[\"UNMOUNTED\", 3]]}\n",
+  "stderr": ""
+}

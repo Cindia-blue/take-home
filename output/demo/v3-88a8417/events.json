@@ -1,0 +1,252 @@
+[
+  {
+    "seconds": 0.18491687500136322,
+    "stream": "stdout",
+    "text": "RUNTIME COMPOSITION + OFFLINE MODELS | source 88a8417d1184\n"
+  },
+  {
+    "seconds": 0.18547083399971598,
+    "stream": "stdout",
+    "text": "First: execute the small real system. Then: run two analytical models.\n"
+  },
+  {
+    "seconds": 0.1857986670001992,
+    "stream": "stdout",
+    "text": "Models never launch 1,000 tasks or a 1-GB harness. No model result is a measurement.\n"
+  },
+  {
+    "seconds": 0.1859561669989489,
+    "stream": "stdout",
+    "text": "Reading pauses are presentation time, not benchmark samples. No audio track.\n"
+  },
+  {
+    "seconds": 8.187295791998622,
+    "stream": "stdout",
+    "text": "PART 1 | REAL EXECUTION NOW: 3 tasks + 2 harnesses\n"
+  },
+  {
+    "seconds": 8.187580666999565,
+    "stream": "stdout",
+    "text": "Build 5 EROFS artifacts; represent 6 logical pairs, selected real runs only.\n"
+  },
+  {
+    "seconds": 8.187805749999825,
+    "stream": "stdout",
+    "text": "Show private writes, A cleanup / B alive, H1 pinning / H2 update.\n"
+  },
+  {
+    "seconds": 8.187932000000728,
+    "stream": "stdout",
+    "text": "The final comparison table is PREVIOUSLY MEASURED: 3 samples per method, not rerun here.\n"
+  },
+  {
+    "seconds": 16.728617834000033,
+    "stream": "stdout",
+    "text": "BUILD 1/5 task-01 400f6a224355 0.447s\n"
+  },
+  {
+    "seconds": 17.040387375000137,
+    "stream": "stdout",
+    "text": "BUILD 2/5 task-02 b0b12344d612 0.310s\n"
+  },
+  {
+    "seconds": 17.319119416999456,
+    "stream": "stdout",
+    "text": "BUILD 3/5 task-03 59a4eb21f4a9 0.275s\n"
+  },
+  {
+    "seconds": 17.375528125001438,
+    "stream": "stdout",
+    "text": "BUILD 4/5 harness-01 399a17b3180e 0.055s\n"
+  },
+  {
+    "seconds": 17.431433083998854,
+    "stream": "stdout",
+    "text": "BUILD 5/5 harness-02 c198e9c019c3 0.055s\n"
+  },
+  {
+    "seconds": 17.432558625001548,
+    "stream": "stdout",
+    "text": "1 Independent build: 5 builds / 6 logical pairs, not 6 executed: PASS (1.15s cumulative)\n"
+  },
+  {
+    "seconds": 20.329380958999536,
+    "stream": "stdout",
+    "text": "PYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\n"
+  },
+  {
+    "seconds": 20.32981799999834,
+    "stream": "stdout",
+    "text": "HARNESS_VERSION v1\n"
+  },
+  {
+    "seconds": 20.32996650000132,
+    "stream": "stdout",
+    "text": "DEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py\n"
+  },
+  {
+    "seconds": 20.330084459001228,
+    "stream": "stdout",
+    "text": "DEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py\n"
+  },
+  {
+    "seconds": 20.330196541999612,
+    "stream": "stdout",
+    "text": "DEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py\n"
+  },
+  {
+    "seconds": 20.330304374998377,
+    "stream": "stdout",
+    "text": "DEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py\n"
+  },
+  {
+    "seconds": 20.330408500001795,
+    "stream": "stdout",
+    "text": "DEPENDENCY_OK 1\n"
+  },
+  {
+    "seconds": 20.330537334000837,
+    "stream": "stdout",
+    "text": ".\n"
+  },
+  {
+    "seconds": 20.330645292000554,
+    "stream": "stdout",
+    "text": "1 passed in 0.00s\n"
+  },
+  {
+    "seconds": 20.330754167000123,
+    "stream": "stdout",
+    "text": "\n"
+  },
+  {
+    "seconds": 20.330867959000898,
+    "stream": "stdout",
+    "text": "2 On-demand dependency-bearing containerd run: PASS (4.05s cumulative)\n"
+  },
+  {
+    "seconds": 22.917275042000256,
+    "stream": "stdout",
+    "text": "3 Concurrent same-path filesystem isolation: PASS (6.64s cumulative)\n"
+  },
+  {
+    "seconds": 25.080575125000905,
+    "stream": "stdout",
+    "text": "REFS A=0 B=2; identical lower mounts remain protected\n"
+  },
+  {
+    "seconds": 25.080953374999808,
+    "stream": "stdout",
+    "text": "5 A cleaned while B continues running: PASS (8.80s cumulative)\n"
+  },
+  {
+    "seconds": 27.769229749999795,
+    "stream": "stdout",
+    "text": "H1 399a17b3180e4e4c -> H2 f85b51dda123cd82 ; old runtime saw v1; new runtime saw v2-update\n"
+  },
+  {
+    "seconds": 27.769763542000874,
+    "stream": "stdout",
+    "text": "4 Independent harness update; old runtime pinned; tasks unchanged: PASS (11.49s cumulative)\n"
+  },
+  {
+    "seconds": 29.773732708999887,
+    "stream": "stdout",
+    "text": "6 Measured comparison: 3 samples/method, local inputs ready, true cold NOT RUN\n"
+  },
+  {
+    "seconds": 29.774004999999306,
+    "stream": "stdout",
+    "text": "dynamic: ready 0.482s | build 0.057s | inputs 44.9MiB | task update 0.035s | harness update 0.00011s\n"
+  },
+  {
+    "seconds": 29.774218416998337,
+    "stream": "stdout",
+    "text": "proposed: ready 0.456s | build 0.254s | inputs 39.4MiB | task update 0.231s | harness update 0.02418s\n"
+  },
+  {
+    "seconds": 29.774356500001886,
+    "stream": "stdout",
+    "text": "Tiny samples: no compelling startup win; EROFS build/update costs are higher. Raw: /home/investigator/take-home-demo-v3-88a8417/.work/benchmark-summary.json\n"
+  },
+  {
+    "seconds": 32.777671167001245,
+    "stream": "stdout",
+    "text": "CORE DEMO PASS 16.498426203001145 seconds; comparative benchmark LOADED\n"
+  },
+  {
+    "seconds": 32.79394250000041,
+    "stream": "stdout",
+    "text": "PART 2 | OFFLINE SCALE PROJECTION - NOT A LIVE SCALE TEST\n"
+  },
+  {
+    "seconds": 32.79421704199922,
+    "stream": "stdout",
+    "text": "CLI: python3 -m composer simulate scale --tasks 1000 --harnesses 10\n"
+  },
+  {
+    "seconds": 32.79441087500163,
+    "stream": "stdout",
+    "text": "     --repeats 1 --profile reference-cost-proxies --output <run>/scale.json\n"
+  },
+  {
+    "seconds": 32.7945523749986,
+    "stream": "stdout",
+    "text": "Measured input: old small-VM medians, dynamic 0.482s / EROFS 0.456s.\n"
+  },
+  {
+    "seconds": 32.794676500001515,
+    "stream": "stdout",
+    "text": "ASSUMED: constant costs at scale; no updates or extra cache hits.\n"
+  },
+  {
+    "seconds": 32.79483370899834,
+    "stream": "stdout",
+    "text": "Full-prebuild costs are hypothetical. Totals are not concurrent wall time.\n"
+  },
+  {
+    "seconds": 40.967163500001334,
+    "stream": "stdout",
+    "text": "{\"error\": \"[Errno 2] No such file or directory: '/home/investigator/take-home-demo-v3-88a8417/simulation/../evidence/Benchmark/ace62ac/summary.json'\", \"type\": \"FileNotFoundError\"}\n"
+  },
+  {
+    "seconds": 41.07327866700143,
+    "stream": "stderr",
+    "text": "Traceback (most recent call last):\n"
+  },
+  {
+    "seconds": 41.07393033400149,
+    "stream": "stderr",
+    "text": "  File \"/home/investigator/take-home-demo-v3-88a8417/demo/combined.py\", line 114, in <module>\n"
+  },
+  {
+    "seconds": 41.07408666699848,
+    "stream": "stderr",
+    "text": "    main()\n"
+  },
+  {
+    "seconds": 41.074206708999554,
+    "stream": "stderr",
+    "text": "  File \"/home/investigator/take-home-demo-v3-88a8417/demo/combined.py\", line 72, in main\n"
+  },
+  {
+    "seconds": 41.07436312500067,
+    "stream": "stderr",
+    "text": "    execute([sys.executable, \"-m\", \"composer\", \"simulate\", \"scale\", \"--tasks\", \"1000\",\n"
+  },
+  {
+    "seconds": 41.07461200000034,
+    "stream": "stderr",
+    "text": "  File \"/home/investigator/take-home-demo-v3-88a8417/demo/combined.py\", line 53, in execute\n"
+  },
+  {
+    "seconds": 41.074795749998884,
+    "stream": "stderr",
+    "text": "    raise RuntimeError(\"demo command failed; inspect exact owned resources; exit=\" + str(code))\n"
+  },
+  {
+    "seconds": 41.07493666699884,
+    "stream": "stderr",
+    "text": "RuntimeError: demo command failed; inspect exact owned resources; exit=75\n"
+  }
+]

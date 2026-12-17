@@ -1,0 +1,34 @@
+LIVE TERMINAL RENDERING
+REAL RUN + OFFLINE SIMULATORS | source fbde61e | models are NOT measurements
+ASSUMED: constant costs at scale; no updates or extra cache hits.
+Full-prebuild costs are hypothetical. Totals are not concurrent wall time.
+ANALYTICAL_SCALE_SIMULATION_NOT_A_BENCHMARK
+Wrote 1 scenarios to /home/investigator/take-home-demo-v3-fbde61e/.work/combined/scale.json; no live resources used.
+Preview (modeled aggregate seconds, NOT latency/throughput):
+  1000x10 repeats=1 reference-cost-proxies: dynamic=4851.254s, proposed=4795.984s, full_prebuild=2831.377s
+    proposed non-worse than dynamic at integer starts: {'from': 7805, 'through': None} (assumption-dependent)
+Full assumptions, limitations, input hashes and every scenario are in the JSON output.
+SCALE INTERPRETATION | 1,010 component preparations / 10,000 logical pairs
+The ~7,805-start break-even depends on an unproven stable 25-ms saving.
+The old tiny benchmark does NOT establish a general performance win.
+PART 3 | FILESYSTEM MODEL - ALL PHASE INPUTS ARE ASSUMPTIONS
+CLI: python3 -m composer simulate filesystem --base-only
+     --set harness_MB=1000 --set concurrency=100 --set reuses_per_slot=10
+     --output <run>/filesystem.json
+1 GB is decimal; 100 slots x 10 starts = 1,000 modeled starts; only 5% read.
+ASSUMED: 95% page-cache hits, 500 MB/s read/hash; no contention model.
+UNCALIBRATED_FILESYSTEM_SENSITIVITY_MODEL
+Wrote 1 scenarios to /home/investigator/take-home-demo-v3-fbde61e/.work/combined/filesystem.json; no live resources used
+ALL phase inputs are assumptions; partial serial budgets are NOT real wall times.
+  dynamic_eager: 9036.355s assumed partial budget
+  dynamic_shared_preunpacked: 116.970s assumed partial budget
+  dynamic_lazy_shared: 106.237s assumed partial budget
+  erofs_current_checks: 4862.215s assumed partial budget
+  erofs_reused_validation_hypothesis: 115.078s assumed partial budget
+Full assumptions, limitations, input hashes and every scenario are in the JSON output.
+MODEL INTERPRETATION | Shared/lazy baselines can be competitive.
+Current EROFS still hashes/scans the whole artifact on each launch.
+Reused verification is a HYPOTHESIS, not implemented in the runtime.
+Filesystem seconds are incomplete serial budgets, NOT observed latency or throughput.
+Reproduce: python3 -m composer simulate <scale|filesystem> --help
+COMBINED DEMO PASS | real core + labeled offline models | 64.7 seconds including reading pauses

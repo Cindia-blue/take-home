@@ -1,0 +1,6 @@
+{
+  "command": "cd ~/take-home-demo-v3-fbde61e && sudo cp .work/combined/result.json .work/demo-proof/combined-result.json && sudo cp .work/combined/commands.json .work/demo-proof/combined-commands.json && sudo cp .work/combined/scale.json .work/demo-proof/scale.json && sudo cp .work/combined/filesystem.json .work/demo-proof/filesystem.json && sudo sha256sum .work/runtime-observer && df -h /",
+  "exit_code": 0,
+  "stdout": "74ed34f32432f2e2edeffc1cd03cbdaba0abd582e41ae507587d21255258b58b  .work/runtime-observer\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        15G   14G 1011M  94% /\n",
+  "stderr": ""
+}

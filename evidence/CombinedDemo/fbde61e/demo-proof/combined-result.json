@@ -1,0 +1,13 @@
+{
+  "source": "fbde61e953788b68c640972d9ea59f35315d09ce",
+  "elapsed_including_reading_pauses": 64.67792182099947,
+  "real_core": "PASS",
+  "scale_cli": "PASS: projection only",
+  "filesystem_cli": "PASS: uncalibrated assumptions only",
+  "historical_measurements": "displayed, not rerun",
+  "sha256": {
+    "core/result.json": "690f2bc098a1272fcf85d5d7adac8c81bff222bd3d2bce8ecfe912f33eed99cf",
+    "scale.json": "832f04d4a0dbabb085ec940e61e156f9e2920ae65470bc9cbb2943e73435914a",
+    "filesystem.json": "b0483596fce22312863aac29bd2167202ec1dde12aee8b2cb44e7f3790afdec0"
+  }
+}

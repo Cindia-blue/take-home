@@ -1,0 +1,65 @@
+[
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "/home/investigator/take-home-demo-v3-fbde61e/demo/final.py",
+      "--work-dir",
+      "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core",
+      "--fixtures",
+      "/home/investigator/take-home-demo-v1-63db7b2/.work/fixtures",
+      "--benchmark-results",
+      "/home/investigator/take-home-demo-v3-fbde61e/.work/benchmark-summary.json",
+      "--pause-seconds",
+      "2"
+    ],
+    "exit_code": 0,
+    "seconds": 16.57166780300031,
+    "merged_output": "BUILD 1/5 task-01 400f6a224355 0.367s\nBUILD 2/5 task-02 b0b12344d612 0.315s\nBUILD 3/5 task-03 59a4eb21f4a9 0.284s\nBUILD 4/5 harness-01 399a17b3180e 0.064s\nBUILD 5/5 harness-02 c198e9c019c3 0.055s\n1 Independent build: 5 builds / 6 logical pairs, not 6 executed: PASS (1.10s cumulative)\nPYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\nHARNESS_VERSION v1\nDEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py\nDEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py\nDEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py\nDEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py\nDEPENDENCY_OK 1\n.\n1 passed in 0.00s\n\n2 On-demand dependency-bearing containerd run: PASS (3.95s cumulative)\n3 Concurrent same-path filesystem isolation: PASS (6.52s cumulative)\nREFS A=0 B=2; identical lower mounts remain protected\n5 A cleaned while B continues running: PASS (8.75s cumulative)\nH1 399a17b3180e4e4c -> H2 f85b51dda123cd82 ; old runtime saw v1; new runtime saw v2-update\n4 Independent harness update; old runtime pinned; tasks unchanged: PASS (11.49s cumulative)\n6 Measured comparison: 3 samples/method, local inputs ready, true cold NOT RUN\ndynamic: ready 0.482s | build 0.057s | inputs 44.9MiB | task update 0.035s | harness update 0.00011s\nproposed: ready 0.456s | build 0.254s | inputs 39.4MiB | task update 0.231s | harness update 0.02418s\nTiny samples: no compelling startup win; EROFS build/update costs are higher. Raw: /home/investigator/take-home-demo-v3-fbde61e/.work/benchmark-summary.json\nCORE DEMO PASS 16.49608034800076 seconds; comparative benchmark LOADED\n"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "simulate",
+      "scale",
+      "--tasks",
+      "1000",
+      "--harnesses",
+      "10",
+      "--repeats",
+      "1",
+      "--profile",
+      "reference-cost-proxies",
+      "--measurements",
+      "/home/investigator/take-home-demo-v3-fbde61e/.work/benchmark-summary.json",
+      "--output",
+      "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/scale.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.03944465600034164,
+    "merged_output": "ANALYTICAL_SCALE_SIMULATION_NOT_A_BENCHMARK\nWrote 1 scenarios to /home/investigator/take-home-demo-v3-fbde61e/.work/combined/scale.json; no live resources used.\nPreview (modeled aggregate seconds, NOT latency/throughput):\n  1000x10 repeats=1 reference-cost-proxies: dynamic=4851.254s, proposed=4795.984s, full_prebuild=2831.377s\n    proposed non-worse than dynamic at integer starts: {'from': 7805, 'through': None} (assumption-dependent)\nFull assumptions, limitations, input hashes and every scenario are in the JSON output.\n"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "simulate",
+      "filesystem",
+      "--base-only",
+      "--set",
+      "harness_MB=1000",
+      "--set",
+      "concurrency=100",
+      "--set",
+      "reuses_per_slot=10",
+      "--output",
+      "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/filesystem.json"
+    ],
+    "exit_code": 0,
+    "seconds": 0.05028556499928527,
+    "merged_output": "UNCALIBRATED_FILESYSTEM_SENSITIVITY_MODEL\nWrote 1 scenarios to /home/investigator/take-home-demo-v3-fbde61e/.work/combined/filesystem.json; no live resources used.\nALL phase inputs are assumptions; partial serial budgets are NOT real wall times.\n  dynamic_eager: 9036.355s assumed partial budget\n  dynamic_shared_preunpacked: 116.970s assumed partial budget\n  dynamic_lazy_shared: 106.237s assumed partial budget\n  erofs_current_checks: 4862.215s assumed partial budget\n  erofs_reused_validation_hypothesis: 115.078s assumed partial budget\nFull assumptions, limitations, input hashes and every scenario are in the JSON output.\n"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/Users/xinhuili/.local/toolchains/go1.26.7/go/bin/go",
+    "build",
+    "-trimpath",
+    "-buildvcs=false",
+    "-o",
+    "/Users/xinhuili/take-home/.work/runtime-observer-v3",
+    "."
+  ],
+  "cwd": "runtime_adapter",
+  "env": {
+    "CGO_ENABLED": "0",
+    "GOOS": "linux",
+    "GOARCH": "arm64"
+  },
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "sha256": "74ed34f32432f2e2edeffc1cd03cbdaba0abd582e41ae507587d21255258b58b"
+}

@@ -1,0 +1,382 @@
+{
+  "milestones": [
+    {
+      "scenario": "1 Independent build: 5 builds / 6 logical pairs, not 6 executed",
+      "elapsed_seconds": 1.0958010220001597
+    },
+    {
+      "scenario": "2 On-demand dependency-bearing containerd run",
+      "elapsed_seconds": 3.9523748040010105
+    },
+    {
+      "scenario": "3 Concurrent same-path filesystem isolation",
+      "elapsed_seconds": 6.519902519001334
+    },
+    {
+      "scenario": "5 A cleaned while B continues running",
+      "elapsed_seconds": 8.748061226000573
+    },
+    {
+      "scenario": "4 Independent harness update; old runtime pinned; tasks unchanged",
+      "elapsed_seconds": 11.493223819001287
+    }
+  ],
+  "physical_H1_sha_after_publish": "acd6688bd6de1a7d9cbda9575b3d5f1d9e3e17788b02ac28d64dcb07b943946b",
+  "physical_H2_sha_observed_by_new_runtime": "fad6b22faad0799e5fd0298e2f14f892785d795d0b4ae9359435c78fbf1224d2",
+  "shared_mount_ids_before_and_after_A_cleanup": {
+    "task": "67",
+    "harness": "99"
+  },
+  "actual_refs_after_A_cleanup": {
+    "A": 0,
+    "B": 2
+  },
+  "pinned_B": {
+    "id": "r-09289b00e3724b97a1cbb5ddba8944bb",
+    "request": "B",
+    "fingerprint": "d17d521df00b8c4f734f6e6de57b2bb63dbe843006ab0e1ffec7aa07cdc5d9cb",
+    "state": "RUNNING",
+    "op": "2826973009124053a34b7d2533f3463d",
+    "resources": "{\"selection\": {\"task\": {\"digest\": \"400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320\"}, \"harness\": {\"digest\": \"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"alias\": \"harness/demo\", \"revision\": 1}}, \"base\": \"/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/runtimes/r-09289b00e3724b97a1cbb5ddba8944bb\", \"namespace\": \"composer-152c48926346\", \"container\": \"r-09289b00e3724b97a1cbb5ddba8944bb\", \"exec\": \"work-r-09289b00e3724b97a1cbb5ddba8944bb\", \"task\": \"400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320\", \"harness\": \"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"lowers\": {\"task\": \"/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/lowers/400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320\", \"harness\": \"/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\"}, \"mounts\": [\"/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/runtimes/r-09289b00e3724b97a1cbb5ddba8944bb/writable\", \"/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/runtimes/r-09289b00e3724b97a1cbb5ddba8944bb/root\"]}",
+    "exit_code": null,
+    "detail": null,
+    "refs": [
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320"
+    ]
+  },
+  "updated_selection": {
+    "task": {
+      "digest": "400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320"
+    },
+    "harness": {
+      "digest": "f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de",
+      "alias": "harness/demo",
+      "revision": 2
+    }
+  },
+  "mkfs_erofs_invocations": 6,
+  "initial_builds": 5,
+  "logical_combinations": 6,
+  "update_builds": 1,
+  "initial_selected": {
+    "duplicate": false,
+    "exit_code": 0,
+    "id": "r-682a90b956be4ab7aef3e539cac110a7",
+    "log": "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/runtimes/r-682a90b956be4ab7aef3e539cac110a7/commands.json",
+    "state": "CLEANED",
+    "stderr": "",
+    "stdout": "PYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\nHARNESS_VERSION v1\nDEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py\nDEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py\nDEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py\nDEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py\nDEPENDENCY_OK 1\n.\n1 passed in 0.00s\n"
+  },
+  "concurrent_runtimes": [
+    {
+      "duplicate": false,
+      "exit_code": null,
+      "id": "r-2d084ac885ac40759a9e7bdf681c5248",
+      "log": "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/runtimes/r-2d084ac885ac40759a9e7bdf681c5248/commands.json",
+      "state": "RUNNING"
+    },
+    {
+      "duplicate": false,
+      "exit_code": null,
+      "id": "r-09289b00e3724b97a1cbb5ddba8944bb",
+      "log": "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/runtimes/r-09289b00e3724b97a1cbb5ddba8944bb/commands.json",
+      "state": "RUNNING"
+    }
+  ],
+  "shared_lowers": [
+    {
+      "digest": "400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320",
+      "target": "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/lowers/400f6a22435590c21e6b1836c018eb6de91d8d13083d4616b31a280cd9c98320",
+      "state": "READY",
+      "op": "97dcb035ebac43e1993ba431bb287064",
+      "owner": "r-09289b00e3724b97a1cbb5ddba8944bb",
+      "detail": null
+    },
+    {
+      "digest": "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "target": "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "state": "READY",
+      "op": "0011d455a3ad40ba89ea7db452ab5e95",
+      "owner": "r-09289b00e3724b97a1cbb5ddba8944bb",
+      "detail": null
+    }
+  ],
+  "published": {
+    "alias": "harness/demo",
+    "digest": "f85b51dda123cd82af2062d4bd96bab70469e58b77ff22f342d6dc883b5404de",
+    "revision": 2
+  },
+  "updated": {
+    "duplicate": false,
+    "exit_code": 0,
+    "id": "r-43048b3bcca149039c1ddc3fbbcd5d4a",
+    "log": "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core/state/runtimes/r-43048b3bcca149039c1ddc3fbbcd5d4a/commands.json",
+    "state": "CLEANED",
+    "stderr": "",
+    "stdout": "v2-update\nfad6b22faad0799e5fd0298e2f14f892785d795d0b4ae9359435c78fbf1224d2\n"
+  },
+  "task_digests_unchanged": true,
+  "seconds": 16.49608034800076,
+  "benchmark": {
+    "condition": "local inputs ready; host page cache uncontrolled; true cold NOT RUN",
+    "units": {
+      "time": "seconds",
+      "storage": "bytes"
+    },
+    "methods": {
+      "dynamic": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.4816302380004345,
+          "min": 0.4759901430006721,
+          "max": 0.4840111710000201
+        },
+        "management_seconds": {
+          "n": 3,
+          "median": 0.047136674000284984,
+          "min": 0.03739130300164106,
+          "max": 0.04933639999944717
+        },
+        "process_start_to_ready_seconds": {
+          "n": 3,
+          "median": 0.43467477100057295,
+          "min": 0.4344935640001495,
+          "max": 0.43859883999903104
+        },
+        "completion_seconds": {
+          "n": 3,
+          "median": 0.5023929479993967,
+          "min": 0.5007529270005762,
+          "max": 0.5067898969991802
+        },
+        "cleanup_seconds": {
+          "n": 3,
+          "median": 0.02278072599983716,
+          "min": 0.02240184800029965,
+          "max": 0.027255344999502995
+        },
+        "updates": {
+          "initial": {
+            "seconds": {
+              "n": 3,
+              "median": 0.05708674699963012,
+              "min": 0.055441524998968816,
+              "max": 0.06087298500096949
+            },
+            "additional_bytes": {
+              "n": 3,
+              "median": 47054169,
+              "min": 47054169,
+              "max": 47054169
+            },
+            "retained_bytes_after": {
+              "n": 3,
+              "median": 47054169,
+              "min": 47054169,
+              "max": 47054169
+            },
+            "allocated_bytes_after": {
+              "n": 3,
+              "median": 50634752,
+              "min": 50634752,
+              "max": 50634752
+            }
+          },
+          "task-change": {
+            "seconds": {
+              "n": 3,
+              "median": 0.034928528000818915,
+              "min": 0.03295372100001259,
+              "max": 0.039003018999210326
+            },
+            "additional_bytes": {
+              "n": 3,
+              "median": 39148306,
+              "min": 39148306,
+              "max": 39148306
+            },
+            "retained_bytes_after": {
+              "n": 3,
+              "median": 86202491,
+              "min": 86202491,
+              "max": 86202491
+            },
+            "allocated_bytes_after": {
+              "n": 3,
+              "median": 92397568,
+              "min": 92397568,
+              "max": 92397568
+            }
+          },
+          "harness-change": {
+            "seconds": {
+              "n": 3,
+              "median": 0.00010691799980122596,
+              "min": 8.625000009487849e-05,
+              "max": 0.0001581269989401335
+            },
+            "additional_bytes": {
+              "n": 3,
+              "median": 16,
+              "min": 16,
+              "max": 16
+            },
+            "retained_bytes_after": {
+              "n": 3,
+              "median": 47054185,
+              "min": 47054185,
+              "max": 47054185
+            },
+            "allocated_bytes_after": {
+              "n": 3,
+              "median": 50642944,
+              "min": 50642944,
+              "max": 50642944
+            }
+          }
+        }
+      },
+      "proposed": {
+        "ready_seconds": {
+          "n": 3,
+          "median": 0.45646073799980513,
+          "min": 0.4559294900009263,
+          "max": 0.47240904299906106
+        },
+        "management_seconds": {
+          "n": 3,
+          "median": 0.21538312300071993,
+          "min": 0.21489257299981546,
+          "max": 0.22771422299956612
+        },
+        "process_start_to_ready_seconds": {
+          "n": 3,
+          "median": 0.24156816499998968,
+          "min": 0.24054636700020637,
+          "max": 0.24469481999949494
+        },
+        "completion_seconds": {
+          "n": 3,
+          "median": 0.48458971599939105,
+          "min": 0.48372829900108627,
+          "max": 0.4979852079995908
+        },
+        "cleanup_seconds": {
+          "n": 3,
+          "median": 0.04376735400001053,
+          "min": 0.043656230000124197,
+          "max": 0.047259424998628674
+        },
+        "updates": {
+          "initial": {
+            "seconds": {
+              "n": 3,
+              "median": 0.25384173300153634,
+              "min": 0.24087216899897612,
+              "max": 0.25943698800074344
+            },
+            "additional_bytes": {
+              "n": 3,
+              "median": 41310025,
+              "min": 41310025,
+              "max": 41310025
+            },
+            "retained_bytes_after": {
+              "n": 3,
+              "median": 41310025,
+              "min": 41310025,
+              "max": 41310025
+            },
+            "allocated_bytes_after": {
+              "n": 3,
+              "median": 41324544,
+              "min": 41324544,
+              "max": 41324544
+            }
+          },
+          "task-change": {
+            "seconds": {
+              "n": 3,
+              "median": 0.23113476100115804,
+              "min": 0.21960595800010196,
+              "max": 0.24789718399915728
+            },
+            "additional_bytes": {
+              "n": 3,
+              "median": 39728831,
+              "min": 39728831,
+              "max": 39728831
+            },
+            "retained_bytes_after": {
+              "n": 3,
+              "median": 82620050,
+              "min": 82620050,
+              "max": 82620050
+            },
+            "allocated_bytes_after": {
+              "n": 3,
+              "median": 82649088,
+              "min": 82649088,
+              "max": 82649088
+            }
+          },
+          "harness-change": {
+            "seconds": {
+              "n": 3,
+              "median": 0.02418152599966561,
+              "min": 0.024025025000810274,
+              "max": 0.02529695100020035
+            },
+            "additional_bytes": {
+              "n": 3,
+              "median": 1581194,
+              "min": 1581194,
+              "max": 1581194
+            },
+            "retained_bytes_after": {
+              "n": 3,
+              "median": 42891219,
+              "min": 42891219,
+              "max": 42891219
+            },
+            "allocated_bytes_after": {
+              "n": 3,
+              "median": 42913792,
+              "min": 42913792,
+              "max": 42913792
+            }
+          }
+        }
+      }
+    },
+    "limitations": [
+      "dynamic includes offline dependency installation before identical oracle; proposed verifies and mounts prebuilt artifacts",
+      "ready excludes cleanup; completion includes host validation handshake overhead; process_start_to_ready begins after ctr detach returns",
+      "no retained EROFS mount warm or global cold cache claim",
+      "apparent and allocated regular-file bytes; directories/catalog/runtime overhead excluded; page cache uncontrolled",
+      "dynamic measures base/wheel/recipe staging; install execution measured separately",
+      "proposed actual mkfs+fsck included; build command journals retained separately",
+      "three samples are descriptive, not p95/SLA or statistical significance",
+      "update fixtures change task content or harness plugin/version; dependency wheel versions stay pinned",
+      "build/storage scopes immutable inputs; runtime catalog and private state are excluded"
+    ],
+    "actual_profile_sha256": "192b6014e12426f6948a79e097ed0964a66f4e0aedb4e374cc9b8ef5a41e8b68",
+    "summary": {
+      "dynamic": {
+        "ready_median_seconds": 0.4816302380004345,
+        "initial_build_median_seconds": 0.05708674699963012,
+        "initial_immutable_input_MiB": 44.87435245513916,
+        "task_update_seconds": 0.034928528000818915,
+        "harness_update_seconds": 0.00010691799980122596
+      },
+      "proposed": {
+        "ready_median_seconds": 0.45646073799980513,
+        "initial_build_median_seconds": 0.25384173300153634,
+        "initial_immutable_input_MiB": 39.3963098526001,
+        "task_update_seconds": 0.23113476100115804,
+        "harness_update_seconds": 0.02418152599966561
+      }
+    }
+  }
+}
