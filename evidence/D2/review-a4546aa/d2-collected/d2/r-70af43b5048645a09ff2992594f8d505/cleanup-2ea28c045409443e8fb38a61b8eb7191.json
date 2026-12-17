@@ -1,0 +1,85 @@
+[
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-94849a4273b9",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-70af43b5048645a09ff2992594f8d505    56984    STOPPED\nr-503ff5cecd194a4f911942e8425f5aa8    57059    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:32:26.053123+00:00",
+    "elapsed_seconds": 0.005545168000026024
+  },
+  {
+    "argv": [
+      "/home/investigator/take-home-d2-a4546aa/.work/runtime-observer",
+      "--namespace",
+      "composer-94849a4273b9",
+      "--id",
+      "r-70af43b5048645a09ff2992594f8d505",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"r-70af43b5048645a09ff2992594f8d505\",\"exit_code\":143,\"exited_at\":\"2026-12-17T21:32:25.987538673Z\",\"namespace\":\"composer-94849a4273b9\",\"status\":\"EXITED\",\"task_pid\":56984}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:32:26.058835+00:00",
+    "elapsed_seconds": 0.004365894999864395
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-94849a4273b9",
+      "tasks",
+      "delete",
+      "r-70af43b5048645a09ff2992594f8d505"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "time=\"2026-12-17T21:32:26Z\" level=warning msg=\"task r-70af43b5048645a09ff2992594f8d505 exit with non-zero exit code 143\"\n",
+    "start_utc": "2026-12-17T21:32:26.065116+00:00",
+    "elapsed_seconds": 0.013390043000981677
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-94849a4273b9",
+      "containers",
+      "delete",
+      "r-70af43b5048645a09ff2992594f8d505"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:32:26.078614+00:00",
+    "elapsed_seconds": 0.006943586000488722
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-ram2k85v/runtimes/r-70af43b5048645a09ff2992594f8d505/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:32:26.085736+00:00",
+    "elapsed_seconds": 0.001173980999737978
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-ram2k85v/runtimes/r-70af43b5048645a09ff2992594f8d505/writable"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:32:26.086988+00:00",
+    "elapsed_seconds": 0.0005987209988234099
+  }
+]

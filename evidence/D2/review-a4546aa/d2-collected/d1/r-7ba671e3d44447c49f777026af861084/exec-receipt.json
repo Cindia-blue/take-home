@@ -1,0 +1,42 @@
+{
+  "namespace": "composer-29f697308983",
+  "container_id": "r-7ba671e3d44447c49f777026af861084",
+  "exec_id": "work-r-7ba671e3d44447c49f777026af861084",
+  "argv": [
+    "/usr/bin/python3.12",
+    "-m",
+    "pytest",
+    "/opt/task/tests",
+    "-q",
+    "-s",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "event_command": [
+    "ctr",
+    "events"
+  ],
+  "status": "CONFIRMED",
+  "client_exit_code": 0,
+  "observation": {
+    "namespace": "composer-29f697308983",
+    "container_id": "r-7ba671e3d44447c49f777026af861084",
+    "exec_id": "work-r-7ba671e3d44447c49f777026af861084",
+    "pid": 55550,
+    "exit_code": 0,
+    "started": {
+      "container_id": "r-7ba671e3d44447c49f777026af861084",
+      "exec_id": "work-r-7ba671e3d44447c49f777026af861084",
+      "pid": 55550
+    },
+    "exit": {
+      "container_id": "r-7ba671e3d44447c49f777026af861084",
+      "id": "work-r-7ba671e3d44447c49f777026af861084",
+      "pid": 55550,
+      "exited_at": {
+        "seconds": 1797543140,
+        "nanos": 57322756
+      }
+    }
+  }
+}

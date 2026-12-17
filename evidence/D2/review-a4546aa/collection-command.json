@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T21:32:54.485531+00:00",
+  "end_utc": "2026-12-17T21:32:55.158954+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home-d2-a4546aa && sudo python3 collect-evidence.py",
+  "exit_code": 0,
+  "stdout": "/home/investigator/take-home-d2-a4546aa/.work/d2-collected\n",
+  "stderr": ""
+}

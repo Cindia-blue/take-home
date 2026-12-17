@@ -1,0 +1,13 @@
+{
+  "namespace": "composer-1d1313182da6",
+  "container_id": "r-7b727e6d18f04f11bea464d5bd19ec20",
+  "exec_id": "work-r-7b727e6d18f04f11bea464d5bd19ec20",
+  "argv": [
+    "/no-such-executable"
+  ],
+  "event_command": [
+    "ctr",
+    "events"
+  ],
+  "status": "UNCONFIRMED"
+}

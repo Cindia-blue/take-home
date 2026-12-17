@@ -1,0 +1,6 @@
+test_cross_compile (test_adapter.AdapterBuild.test_cross_compile) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.338s
+
+OK

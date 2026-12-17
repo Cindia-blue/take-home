@@ -1,0 +1,539 @@
+[
+  {
+    "argv": [
+      "uname",
+      "-a"
+    ],
+    "start_utc": "2026-12-17T21:32:54.955129+00:00",
+    "elapsed_seconds": 0.0016457660003652563,
+    "exit_code": 0,
+    "stdout": "Linux composition-arm64 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:46:24 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "version"
+    ],
+    "start_utc": "2026-12-17T21:32:54.966914+00:00",
+    "elapsed_seconds": 0.011779051999837975,
+    "exit_code": 0,
+    "stdout": "Client:\n  Version:  2.2.1\n  Revision: \n  Go version: go1.24.13\n\nServer:\n  Version:  2.2.1\n  Revision: \n  UUID: 156dd93c-5e80-49cd-920d-f17488b29049\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "runc",
+      "--version"
+    ],
+    "start_utc": "2026-12-17T21:32:54.970191+00:00",
+    "elapsed_seconds": 0.0032716969999455614,
+    "exit_code": 0,
+    "stdout": "runc version 1.3.4-0ubuntu1~24.04.1\nspec: 1.2.1\ngo: go1.24.4\nlibseccomp: 2.5.5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "findmnt",
+      "--json"
+    ],
+    "start_utc": "2026-12-17T21:32:54.971158+00:00",
+    "elapsed_seconds": 0.0009625399998185458,
+    "exit_code": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/\",\n         \"source\": \"/dev/vda1\",\n         \"fstype\": \"ext4\",\n         \"options\": \"rw,relatime,discard,errors=remount-ro,commit=30\",\n         \"children\": [\n            {\n               \"target\": \"/sys\",\n               \"source\": \"sysfs\",\n               \"fstype\": \"sysfs\",\n               \"options\": \"rw,nosuid,nodev,noexec,relatime\",\n               \"children\": [\n                  {\n                     \"target\": \"/sys/firmware/efi/efivars\",\n                     \"source\": \"efivarfs\",\n                     \"fstype\": \"efivarfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/kernel/security\",\n                     \"source\": \"securityfs\",\n                     \"fstype\": \"securityfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/fs/cgroup\",\n                     \"source\": \"cgroup2\",\n                     \"fstype\": \"cgroup2\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot\"\n                  },{\n                     \"target\": \"/sys/fs/pstore\",\n                     \"source\": \"pstore\",\n                     \"fstype\": \"pstore\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/fs/bpf\",\n                     \"source\": \"bpf\",\n                     \"fstype\": \"bpf\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime,mode=700\"\n                  },{\n                     \"target\": \"/sys/kernel/debug\",\n                     \"source\": \"debugfs\",\n                     \"fstype\": \"debugfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/kernel/tracing\",\n                     \"source\": \"tracefs\",\n                     \"fstype\": \"tracefs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/fs/fuse/connections\",\n                     \"source\": \"fusectl\",\n                     \"fstype\": \"fusectl\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/kernel/config\",\n                     \"source\": \"configfs\",\n                     \"fstype\": \"configfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  }\n               ]\n            },{\n               \"target\": \"/proc\",\n               \"source\": \"proc\",\n               \"fstype\": \"proc\",\n               \"options\": \"rw,nosuid,nodev,noexec,relatime\",\n               \"children\": [\n                  {\n                     \"target\": \"/proc/sys/fs/binfmt_misc\",\n                     \"source\": \"systemd-1\",\n                     \"fstype\": \"autofs\",\n                     \"options\": \"rw,relatime,fd=32,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=2230\",\n                     \"children\": [\n                        {\n                           \"target\": \"/proc/sys/fs/binfmt_misc\",\n                           \"source\": \"binfmt_misc\",\n                           \"fstype\": \"binfmt_misc\",\n                           \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                        }\n                     ]\n                  }\n               ]\n            },{\n               \"target\": \"/dev\",\n               \"source\": \"udev\",\n               \"fstype\": \"devtmpfs\",\n               \"options\": \"rw,nosuid,relatime,size=1960740k,nr_inodes=490185,mode=755,inode64\",\n               \"children\": [\n                  {\n                     \"target\": \"/dev/pts\",\n                     \"source\": \"devpts\",\n                     \"fstype\": \"devpts\",\n                     \"options\": \"rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000\"\n                  },{\n                     \"target\": \"/dev/shm\",\n                     \"source\": \"tmpfs\",\n                     \"fstype\": \"tmpfs\",\n                     \"options\": \"rw,nosuid,nodev,inode64\"\n                  },{\n                     \"target\": \"/dev/hugepages\",\n                     \"source\": \"hugetlbfs\",\n                     \"fstype\": \"hugetlbfs\",\n                     \"options\": \"rw,nosuid,nodev,relatime,pagesize=2M\"\n                  },{\n                     \"target\": \"/dev/mqueue\",\n                     \"source\": \"mqueue\",\n                     \"fstype\": \"mqueue\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  }\n               ]\n            },{\n               \"target\": \"/run\",\n               \"source\": \"tmpfs\",\n               \"fstype\": \"tmpfs\",\n               \"options\": \"rw,nosuid,nodev,noexec,relatime,size=399520k,mode=755,inode64\",\n               \"children\": [\n                  {\n                     \"target\": \"/run/lock\",\n                     \"source\": \"tmpfs\",\n                     \"fstype\": \"tmpfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime,size=5120k,inode64\"\n                  },{\n                     \"target\": \"/run/user/1001\",\n                     \"source\": \"tmpfs\",\n                     \"fstype\": \"tmpfs\",\n                     \"options\": \"rw,nosuid,nodev,relatime,size=399516k,nr_inodes=99879,mode=700,uid=1001,gid=1001,inode64\"\n                  }\n               ]\n            },{\n               \"target\": \"/boot\",\n               \"source\": \"/dev/vda16\",\n               \"fstype\": \"ext4\",\n               \"options\": \"rw,relatime\",\n               \"children\": [\n                  {\n                     \"target\": \"/boot/efi\",\n                     \"source\": \"/dev/vda15\",\n                     \"fstype\": \"vfat\",\n                     \"options\": \"rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro\"\n                  }\n               ]\n            },{\n               \"target\": \"/var/tmp/composer-d1-_a44rx8r/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\",\n               \"source\": \"/dev/loop0\",\n               \"fstype\": \"erofs\",\n               \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n            },{\n               \"target\": \"/var/tmp/composer-d1-_a44rx8r/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\",\n               \"source\": \"/dev/loop1\",\n               \"fstype\": \"erofs\",\n               \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n            },{\n               \"target\": \"/var/tmp/composer-d2-ram2k85v/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\",\n               \"source\": \"/dev/loop2\",\n               \"fstype\": \"erofs\",\n               \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n            },{\n               \"target\": \"/var/tmp/composer-d2-ram2k85v/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\",\n               \"source\": \"/dev/loop3\",\n               \"fstype\": \"erofs\",\n               \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n            },{\n               \"target\": \"/var/tmp/composer-d2-ram2k85v/runtimes/r-18ee2d57fdd148b884d4da6a2c1ddcab/writable\",\n               \"source\": \"tmpfs\",\n               \"fstype\": \"tmpfs\",\n               \"options\": \"rw,relatime,size=65536k,mode=700,inode64\"\n            },{\n               \"target\": \"/var/tmp/composer-d2-ram2k85v/runtimes/r-18ee2d57fdd148b884d4da6a2c1ddcab/root\",\n               \"source\": \"overlay\",\n               \"fstype\": \"overlay\",\n               \"options\": \"rw,relatime,lowerdir=/var/tmp/composer-d2-ram2k85v/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44:/var/tmp/composer-d2-ram2k85v/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04,upperdir=/var/tmp/composer-d2-ram2k85v/runtimes/r-18ee2d57fdd148b884d4da6a2c1ddcab/writable/upper,workdir=/var/tmp/composer-d2-ram2k85v/runtimes/r-18ee2d57fdd148b884d4da6a2c1ddcab/writable/work,uuid=on,xino=off,nouserxattr\"\n            },{\n               \"target\": \"/var/tmp/composer-review-mrkxlw2z/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\",\n               \"source\": \"/dev/loop4\",\n               \"fstype\": \"erofs\",\n               \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n            },{\n               \"target\": \"/var/tmp/composer-review-mrkxlw2z/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\",\n               \"source\": \"/dev/loop5\",\n               \"fstype\": \"erofs\",\n               \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n            },{\n               \"target\": \"/var/tmp/composer-review-mrkxlw2z/runtimes/r-7b727e6d18f04f11bea464d5bd19ec20/writable\",\n               \"source\": \"tmpfs\",\n               \"fstype\": \"tmpfs\",\n               \"options\": \"rw,relatime,size=65536k,mode=700,inode64\"\n            },{\n               \"target\": \"/var/tmp/composer-review-mrkxlw2z/runtimes/r-7b727e6d18f04f11bea464d5bd19ec20/root\",\n               \"source\": \"overlay\",\n               \"fstype\": \"overlay\",\n               \"options\": \"rw,relatime,lowerdir=/var/tmp/composer-review-mrkxlw2z/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44:/var/tmp/composer-review-mrkxlw2z/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04,upperdir=/var/tmp/composer-review-mrkxlw2z/runtimes/r-7b727e6d18f04f11bea464d5bd19ec20/writable/upper,workdir=/var/tmp/composer-review-mrkxlw2z/runtimes/r-7b727e6d18f04f11bea464d5bd19ec20/writable/work,uuid=on,xino=off,nouserxattr\"\n            }\n         ]\n      }\n   ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "losetup",
+      "--list",
+      "--json"
+    ],
+    "start_utc": "2026-12-17T21:32:54.972140+00:00",
+    "elapsed_seconds": 0.0009820010000112234,
+    "exit_code": 0,
+    "stdout": "{\n   \"loopdevices\": [\n      {\n         \"name\": \"/dev/loop1\",\n         \"sizelimit\": 0,\n         \"offset\": 0,\n         \"autoclear\": true,\n         \"ro\": true,\n         \"back-file\": \"/var/tmp/composer-d1-_a44rx8r/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\",\n         \"dio\": false,\n         \"log-sec\": 512\n      },{\n         \"name\": \"/dev/loop4\",\n         \"sizelimit\": 0,\n         \"offset\": 0,\n         \"autoclear\": true,\n         \"ro\": true,\n         \"back-file\": \"/var/tmp/composer-review-mrkxlw2z/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\",\n         \"dio\": false,\n         \"log-sec\": 512\n      },{\n         \"name\": \"/dev/loop2\",\n         \"sizelimit\": 0,\n         \"offset\": 0,\n         \"autoclear\": true,\n         \"ro\": true,\n         \"back-file\": \"/var/tmp/composer-d2-ram2k85v/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\",\n         \"dio\": false,\n         \"log-sec\": 512\n      },{\n         \"name\": \"/dev/loop0\",\n         \"sizelimit\": 0,\n         \"offset\": 0,\n         \"autoclear\": true,\n         \"ro\": true,\n         \"back-file\": \"/var/tmp/composer-d1-_a44rx8r/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\",\n         \"dio\": false,\n         \"log-sec\": 512\n      },{\n         \"name\": \"/dev/loop5\",\n         \"sizelimit\": 0,\n         \"offset\": 0,\n         \"autoclear\": true,\n         \"ro\": true,\n         \"back-file\": \"/var/tmp/composer-review-mrkxlw2z/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\",\n         \"dio\": false,\n         \"log-sec\": 512\n      },{\n         \"name\": \"/dev/loop3\",\n         \"sizelimit\": 0,\n         \"offset\": 0,\n         \"autoclear\": true,\n         \"ro\": true,\n         \"back-file\": \"/var/tmp/composer-d2-ram2k85v/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\",\n         \"dio\": false,\n         \"log-sec\": 512\n      }\n   ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "cat",
+      "/proc/sys/kernel/random/boot_id"
+    ],
+    "start_utc": "2026-12-17T21:32:54.974061+00:00",
+    "elapsed_seconds": 0.0019366659998922842,
+    "exit_code": 0,
+    "stdout": "b70a3b8e-ca44-40a6-b1f5-d20efdabf509\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-29f697308983",
+      "tasks",
+      "list"
+    ],
+    "start_utc": "2026-12-17T21:32:54.981120+00:00",
+    "elapsed_seconds": 0.007014685001195176,
+    "exit_code": 0,
+    "stdout": "TASK    PID    STATUS    \n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d1-_a44rx8r/runtimes/r-bf94eb7ea3da4e4095922a33280c99f0/root"
+    ],
+    "start_utc": "2026-12-17T21:32:54.981825+00:00",
+    "elapsed_seconds": 0.0007618569998157909,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d1-_a44rx8r/runtimes/r-bf94eb7ea3da4e4095922a33280c99f0/writable"
+    ],
+    "start_utc": "2026-12-17T21:32:54.982382+00:00",
+    "elapsed_seconds": 0.00048212399997282773,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d1-_a44rx8r/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "start_utc": "2026-12-17T21:32:54.983208+00:00",
+    "elapsed_seconds": 0.0008228200003941311,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d1-_a44rx8r/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "start_utc": "2026-12-17T21:32:54.993223+00:00",
+    "elapsed_seconds": 0.010016442000051029,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d1-_a44rx8r/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "start_utc": "2026-12-17T21:32:54.994118+00:00",
+    "elapsed_seconds": 0.0008892019995982992,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d1-_a44rx8r/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "start_utc": "2026-12-17T21:32:54.996597+00:00",
+    "elapsed_seconds": 0.002477712998370407,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d1-_a44rx8r/lowers/c198e9c019c34e376bb61623f61309c4be9edfae2a8793e60a969f1ac871f720"
+    ],
+    "start_utc": "2026-12-17T21:32:54.998003+00:00",
+    "elapsed_seconds": 0.0014083710011618678,
+    "exit_code": 32,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d1-_a44rx8r/lowers/b20f90d5cffbf76ab0a51878fac077c3792a4e8542349324e125081ea5d75a99"
+    ],
+    "start_utc": "2026-12-17T21:32:54.998638+00:00",
+    "elapsed_seconds": 0.0006258870016608853,
+    "exit_code": 32,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d1-_a44rx8r/lowers/4fe4833ff24f92d0e8c9094be8a393f9cf42c82377ba9ad7fd72f24b472adb34"
+    ],
+    "start_utc": "2026-12-17T21:32:54.999530+00:00",
+    "elapsed_seconds": 0.0008922020006139064,
+    "exit_code": 32,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-94849a4273b9",
+      "tasks",
+      "list"
+    ],
+    "start_utc": "2026-12-17T21:32:55.008158+00:00",
+    "elapsed_seconds": 0.008631489001345471,
+    "exit_code": 0,
+    "stdout": "TASK    PID    STATUS    \n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d2-ram2k85v/runtimes/r-18ee2d57fdd148b884d4da6a2c1ddcab/root"
+    ],
+    "start_utc": "2026-12-17T21:32:55.009147+00:00",
+    "elapsed_seconds": 0.000942664000831428,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-ram2k85v/runtimes/r-18ee2d57fdd148b884d4da6a2c1ddcab/root"
+    ],
+    "start_utc": "2026-12-17T21:32:55.010269+00:00",
+    "elapsed_seconds": 0.0011204709990124684,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d2-ram2k85v/runtimes/r-18ee2d57fdd148b884d4da6a2c1ddcab/writable"
+    ],
+    "start_utc": "2026-12-17T21:32:55.010783+00:00",
+    "elapsed_seconds": 0.0005110020010761218,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-ram2k85v/runtimes/r-18ee2d57fdd148b884d4da6a2c1ddcab/writable"
+    ],
+    "start_utc": "2026-12-17T21:32:55.011364+00:00",
+    "elapsed_seconds": 0.0005803830008517252,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d2-ram2k85v/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "start_utc": "2026-12-17T21:32:55.011837+00:00",
+    "elapsed_seconds": 0.0004692069996963255,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-ram2k85v/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "start_utc": "2026-12-17T21:32:55.017836+00:00",
+    "elapsed_seconds": 0.006003096999847912,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d2-ram2k85v/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "start_utc": "2026-12-17T21:32:55.018673+00:00",
+    "elapsed_seconds": 0.0007464800000889227,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-ram2k85v/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "start_utc": "2026-12-17T21:32:55.020650+00:00",
+    "elapsed_seconds": 0.0019801700000243727,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-1d1313182da6",
+      "tasks",
+      "list"
+    ],
+    "start_utc": "2026-12-17T21:32:55.028670+00:00",
+    "elapsed_seconds": 0.007993100998646696,
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-7b727e6d18f04f11bea464d5bd19ec20    58705    RUNNING\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-1d1313182da6",
+      "tasks",
+      "ps",
+      "r-7b727e6d18f04f11bea464d5bd19ec20"
+    ],
+    "start_utc": "2026-12-17T21:32:55.040660+00:00",
+    "elapsed_seconds": 0.011983607999354717,
+    "exit_code": 0,
+    "stdout": "PID      INFO\n58705    -\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-1d1313182da6",
+      "tasks",
+      "kill",
+      "--signal",
+      "SIGTERM",
+      "--all",
+      "r-7b727e6d18f04f11bea464d5bd19ec20"
+    ],
+    "start_utc": "2026-12-17T21:32:55.051386+00:00",
+    "elapsed_seconds": 0.010723584000515984,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-1d1313182da6",
+      "tasks",
+      "list"
+    ],
+    "start_utc": "2026-12-17T21:32:55.057613+00:00",
+    "elapsed_seconds": 0.006220573999598855,
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-7b727e6d18f04f11bea464d5bd19ec20    58705    STOPPED\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-1d1313182da6",
+      "tasks",
+      "delete",
+      "r-7b727e6d18f04f11bea464d5bd19ec20"
+    ],
+    "start_utc": "2026-12-17T21:32:55.075252+00:00",
+    "elapsed_seconds": 0.01763171700076782,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-1d1313182da6",
+      "containers",
+      "delete",
+      "r-7b727e6d18f04f11bea464d5bd19ec20"
+    ],
+    "start_utc": "2026-12-17T21:32:55.085123+00:00",
+    "elapsed_seconds": 0.009863801999017596,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-review-mrkxlw2z/runtimes/r-7b727e6d18f04f11bea464d5bd19ec20/root"
+    ],
+    "start_utc": "2026-12-17T21:32:55.086082+00:00",
+    "elapsed_seconds": 0.0009524140004941728,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-review-mrkxlw2z/runtimes/r-7b727e6d18f04f11bea464d5bd19ec20/root"
+    ],
+    "start_utc": "2026-12-17T21:32:55.086951+00:00",
+    "elapsed_seconds": 0.0008671989999129437,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-review-mrkxlw2z/runtimes/r-7b727e6d18f04f11bea464d5bd19ec20/writable"
+    ],
+    "start_utc": "2026-12-17T21:32:55.087419+00:00",
+    "elapsed_seconds": 0.00045962200056237634,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-review-mrkxlw2z/runtimes/r-7b727e6d18f04f11bea464d5bd19ec20/writable"
+    ],
+    "start_utc": "2026-12-17T21:32:55.088025+00:00",
+    "elapsed_seconds": 0.0006044269994163187,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-1d1313182da6",
+      "tasks",
+      "list"
+    ],
+    "start_utc": "2026-12-17T21:32:55.094802+00:00",
+    "elapsed_seconds": 0.006767912998839165,
+    "exit_code": 0,
+    "stdout": "TASK    PID    STATUS    \n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-review-mrkxlw2z/runtimes/r-bce331b601a9432db7905b9fd78a8fd8/root"
+    ],
+    "start_utc": "2026-12-17T21:32:55.095604+00:00",
+    "elapsed_seconds": 0.000791651000326965,
+    "exit_code": 32,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-review-mrkxlw2z/runtimes/r-bce331b601a9432db7905b9fd78a8fd8/writable"
+    ],
+    "start_utc": "2026-12-17T21:32:55.096209+00:00",
+    "elapsed_seconds": 0.0006038850006007124,
+    "exit_code": 32,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-review-mrkxlw2z/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "start_utc": "2026-12-17T21:32:55.096699+00:00",
+    "elapsed_seconds": 0.0004878750005445909,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-review-mrkxlw2z/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "start_utc": "2026-12-17T21:32:55.102487+00:00",
+    "elapsed_seconds": 0.005790911998701631,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-review-mrkxlw2z/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "start_utc": "2026-12-17T21:32:55.103484+00:00",
+    "elapsed_seconds": 0.000997210001514759,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-review-mrkxlw2z/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "start_utc": "2026-12-17T21:32:55.105061+00:00",
+    "elapsed_seconds": 0.001567592000355944,
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "findmnt",
+      "--json"
+    ],
+    "start_utc": "2026-12-17T21:32:55.110794+00:00",
+    "elapsed_seconds": 0.001012878001347417,
+    "exit_code": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/\",\n         \"source\": \"/dev/vda1\",\n         \"fstype\": \"ext4\",\n         \"options\": \"rw,relatime,discard,errors=remount-ro,commit=30\",\n         \"children\": [\n            {\n               \"target\": \"/sys\",\n               \"source\": \"sysfs\",\n               \"fstype\": \"sysfs\",\n               \"options\": \"rw,nosuid,nodev,noexec,relatime\",\n               \"children\": [\n                  {\n                     \"target\": \"/sys/firmware/efi/efivars\",\n                     \"source\": \"efivarfs\",\n                     \"fstype\": \"efivarfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/kernel/security\",\n                     \"source\": \"securityfs\",\n                     \"fstype\": \"securityfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/fs/cgroup\",\n                     \"source\": \"cgroup2\",\n                     \"fstype\": \"cgroup2\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot\"\n                  },{\n                     \"target\": \"/sys/fs/pstore\",\n                     \"source\": \"pstore\",\n                     \"fstype\": \"pstore\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/fs/bpf\",\n                     \"source\": \"bpf\",\n                     \"fstype\": \"bpf\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime,mode=700\"\n                  },{\n                     \"target\": \"/sys/kernel/debug\",\n                     \"source\": \"debugfs\",\n                     \"fstype\": \"debugfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/kernel/tracing\",\n                     \"source\": \"tracefs\",\n                     \"fstype\": \"tracefs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/fs/fuse/connections\",\n                     \"source\": \"fusectl\",\n                     \"fstype\": \"fusectl\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  },{\n                     \"target\": \"/sys/kernel/config\",\n                     \"source\": \"configfs\",\n                     \"fstype\": \"configfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  }\n               ]\n            },{\n               \"target\": \"/proc\",\n               \"source\": \"proc\",\n               \"fstype\": \"proc\",\n               \"options\": \"rw,nosuid,nodev,noexec,relatime\",\n               \"children\": [\n                  {\n                     \"target\": \"/proc/sys/fs/binfmt_misc\",\n                     \"source\": \"systemd-1\",\n                     \"fstype\": \"autofs\",\n                     \"options\": \"rw,relatime,fd=32,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=2230\",\n                     \"children\": [\n                        {\n                           \"target\": \"/proc/sys/fs/binfmt_misc\",\n                           \"source\": \"binfmt_misc\",\n                           \"fstype\": \"binfmt_misc\",\n                           \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                        }\n                     ]\n                  }\n               ]\n            },{\n               \"target\": \"/dev\",\n               \"source\": \"udev\",\n               \"fstype\": \"devtmpfs\",\n               \"options\": \"rw,nosuid,relatime,size=1960740k,nr_inodes=490185,mode=755,inode64\",\n               \"children\": [\n                  {\n                     \"target\": \"/dev/pts\",\n                     \"source\": \"devpts\",\n                     \"fstype\": \"devpts\",\n                     \"options\": \"rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000\"\n                  },{\n                     \"target\": \"/dev/shm\",\n                     \"source\": \"tmpfs\",\n                     \"fstype\": \"tmpfs\",\n                     \"options\": \"rw,nosuid,nodev,inode64\"\n                  },{\n                     \"target\": \"/dev/hugepages\",\n                     \"source\": \"hugetlbfs\",\n                     \"fstype\": \"hugetlbfs\",\n                     \"options\": \"rw,nosuid,nodev,relatime,pagesize=2M\"\n                  },{\n                     \"target\": \"/dev/mqueue\",\n                     \"source\": \"mqueue\",\n                     \"fstype\": \"mqueue\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime\"\n                  }\n               ]\n            },{\n               \"target\": \"/run\",\n               \"source\": \"tmpfs\",\n               \"fstype\": \"tmpfs\",\n               \"options\": \"rw,nosuid,nodev,noexec,relatime,size=399520k,mode=755,inode64\",\n               \"children\": [\n                  {\n                     \"target\": \"/run/lock\",\n                     \"source\": \"tmpfs\",\n                     \"fstype\": \"tmpfs\",\n                     \"options\": \"rw,nosuid,nodev,noexec,relatime,size=5120k,inode64\"\n                  },{\n                     \"target\": \"/run/user/1001\",\n                     \"source\": \"tmpfs\",\n                     \"fstype\": \"tmpfs\",\n                     \"options\": \"rw,nosuid,nodev,relatime,size=399516k,nr_inodes=99879,mode=700,uid=1001,gid=1001,inode64\"\n                  }\n               ]\n            },{\n               \"target\": \"/boot\",\n               \"source\": \"/dev/vda16\",\n               \"fstype\": \"ext4\",\n               \"options\": \"rw,relatime\",\n               \"children\": [\n                  {\n                     \"target\": \"/boot/efi\",\n                     \"source\": \"/dev/vda15\",\n                     \"fstype\": \"vfat\",\n                     \"options\": \"rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro\"\n                  }\n               ]\n            }\n         ]\n      }\n   ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "losetup",
+      "--list",
+      "--json"
+    ],
+    "start_utc": "2026-12-17T21:32:55.111378+00:00",
+    "elapsed_seconds": 0.0005783409997093258,
+    "exit_code": 0,
+    "stdout": "{\n   \"loopdevices\": [\n\n   ]\n}\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,554 @@
+[
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "launch",
+      "--task",
+      "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "--harness",
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "--request-id",
+      "direct-exit-0",
+      "--",
+      "/usr/bin/python3.12",
+      "-c",
+      "import sys;sys.exit(0)"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"duplicate\": false, \"exit_code\": null, \"id\": \"r-f337cf7cb1a34829b5a4ab7ed38e16cd\", \"log\": \"/var/tmp/composer-d2-ram2k85v/runtimes/r-f337cf7cb1a34829b5a4ab7ed38e16cd/commands.json\", \"state\": \"RUNNING\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "wait",
+      "r-f337cf7cb1a34829b5a4ab7ed38e16cd"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"container_id\": \"r-f337cf7cb1a34829b5a4ab7ed38e16cd\", \"exit_code\": 0, \"exited_at\": \"2026-12-17T21:32:23.90889289Z\", \"id\": \"r-f337cf7cb1a34829b5a4ab7ed38e16cd\", \"namespace\": \"composer-94849a4273b9\", \"state\": \"EXITED\", \"status\": \"EXITED\", \"task_pid\": 56381}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "inspect",
+      "r-f337cf7cb1a34829b5a4ab7ed38e16cd"
+    ],
+    "exit_code": 0,
+    "stdout": "[{\"detail\": null, \"exit_code\": 0, \"fingerprint\": \"dfc20693dc5afb45029f4e9dfabf4c9446e8fb4164cdbbca19e8c44af179e9c5\", \"id\": \"r-f337cf7cb1a34829b5a4ab7ed38e16cd\", \"observed_task\": \"STOPPED\", \"op\": \"3f7125db826746b2ad90d8ff8b705ff2\", \"refs\": [\"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\"], \"request\": \"direct-exit-0\", \"resources\": \"{\\\"base\\\": \\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-f337cf7cb1a34829b5a4ab7ed38e16cd\\\", \\\"namespace\\\": \\\"composer-94849a4273b9\\\", \\\"container\\\": \\\"r-f337cf7cb1a34829b5a4ab7ed38e16cd\\\", \\\"exec\\\": \\\"work-r-f337cf7cb1a34829b5a4ab7ed38e16cd\\\", \\\"task\\\": \\\"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\\\", \\\"harness\\\": \\\"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\\\", \\\"lowers\\\": {\\\"task\\\": \\\"/var/tmp/composer-d2-ram2k85v/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\\\", \\\"harness\\\": \\\"/var/tmp/composer-d2-ram2k85v/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\\\"}, \\\"mounts\\\": [\\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-f337cf7cb1a34829b5a4ab7ed38e16cd/writable\\\", \\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-f337cf7cb1a34829b5a4ab7ed38e16cd/root\\\"]}\", \"state\": \"EXITED\"}]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "cleanup",
+      "r-f337cf7cb1a34829b5a4ab7ed38e16cd"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"exit_code\": 0, \"id\": \"r-f337cf7cb1a34829b5a4ab7ed38e16cd\", \"state\": \"CLEANED\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "launch",
+      "--task",
+      "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "--harness",
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "--request-id",
+      "direct-exit-1",
+      "--",
+      "/usr/bin/python3.12",
+      "-c",
+      "import sys;sys.exit(1)"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"duplicate\": false, \"exit_code\": null, \"id\": \"r-045c6265a277450697e701afe0d2290a\", \"log\": \"/var/tmp/composer-d2-ram2k85v/runtimes/r-045c6265a277450697e701afe0d2290a/commands.json\", \"state\": \"RUNNING\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "wait",
+      "r-045c6265a277450697e701afe0d2290a"
+    ],
+    "exit_code": 1,
+    "stdout": "{\"container_id\": \"r-045c6265a277450697e701afe0d2290a\", \"exit_code\": 1, \"exited_at\": \"2026-12-17T21:32:24.382443062Z\", \"id\": \"r-045c6265a277450697e701afe0d2290a\", \"namespace\": \"composer-94849a4273b9\", \"state\": \"EXITED\", \"status\": \"EXITED\", \"task_pid\": 56530}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "inspect",
+      "r-045c6265a277450697e701afe0d2290a"
+    ],
+    "exit_code": 0,
+    "stdout": "[{\"detail\": null, \"exit_code\": 1, \"fingerprint\": \"84edf96b11b43fb6eee63d9fda0646d7f04a757596dd2e24b77451f2a8bf422a\", \"id\": \"r-045c6265a277450697e701afe0d2290a\", \"observed_task\": \"STOPPED\", \"op\": \"5cf304c51b084b56ab36226cb0a91478\", \"refs\": [\"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\"], \"request\": \"direct-exit-1\", \"resources\": \"{\\\"base\\\": \\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-045c6265a277450697e701afe0d2290a\\\", \\\"namespace\\\": \\\"composer-94849a4273b9\\\", \\\"container\\\": \\\"r-045c6265a277450697e701afe0d2290a\\\", \\\"exec\\\": \\\"work-r-045c6265a277450697e701afe0d2290a\\\", \\\"task\\\": \\\"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\\\", \\\"harness\\\": \\\"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\\\", \\\"lowers\\\": {\\\"task\\\": \\\"/var/tmp/composer-d2-ram2k85v/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\\\", \\\"harness\\\": \\\"/var/tmp/composer-d2-ram2k85v/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\\\"}, \\\"mounts\\\": [\\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-045c6265a277450697e701afe0d2290a/writable\\\", \\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-045c6265a277450697e701afe0d2290a/root\\\"]}\", \"state\": \"EXITED\"}]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "cleanup",
+      "r-045c6265a277450697e701afe0d2290a"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"exit_code\": 1, \"id\": \"r-045c6265a277450697e701afe0d2290a\", \"state\": \"CLEANED\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "launch",
+      "--task",
+      "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "--harness",
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "--request-id",
+      "direct-exit-7",
+      "--",
+      "/usr/bin/python3.12",
+      "-c",
+      "import sys;sys.exit(7)"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"duplicate\": false, \"exit_code\": null, \"id\": \"r-efbe7ef533104e969beb9865164b9232\", \"log\": \"/var/tmp/composer-d2-ram2k85v/runtimes/r-efbe7ef533104e969beb9865164b9232/commands.json\", \"state\": \"RUNNING\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "wait",
+      "r-efbe7ef533104e969beb9865164b9232"
+    ],
+    "exit_code": 7,
+    "stdout": "{\"container_id\": \"r-efbe7ef533104e969beb9865164b9232\", \"exit_code\": 7, \"exited_at\": \"2026-12-17T21:32:24.846273628Z\", \"id\": \"r-efbe7ef533104e969beb9865164b9232\", \"namespace\": \"composer-94849a4273b9\", \"state\": \"EXITED\", \"status\": \"EXITED\", \"task_pid\": 56678}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "inspect",
+      "r-efbe7ef533104e969beb9865164b9232"
+    ],
+    "exit_code": 0,
+    "stdout": "[{\"detail\": null, \"exit_code\": 7, \"fingerprint\": \"1850c99eefc0396836ab12e8e45c3513edffc2d6c742db7963b882dcda42f6e1\", \"id\": \"r-efbe7ef533104e969beb9865164b9232\", \"observed_task\": \"STOPPED\", \"op\": \"aa9ef84cb4b1422699d8588edf01940a\", \"refs\": [\"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\"], \"request\": \"direct-exit-7\", \"resources\": \"{\\\"base\\\": \\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-efbe7ef533104e969beb9865164b9232\\\", \\\"namespace\\\": \\\"composer-94849a4273b9\\\", \\\"container\\\": \\\"r-efbe7ef533104e969beb9865164b9232\\\", \\\"exec\\\": \\\"work-r-efbe7ef533104e969beb9865164b9232\\\", \\\"task\\\": \\\"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\\\", \\\"harness\\\": \\\"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\\\", \\\"lowers\\\": {\\\"task\\\": \\\"/var/tmp/composer-d2-ram2k85v/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\\\", \\\"harness\\\": \\\"/var/tmp/composer-d2-ram2k85v/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\\\"}, \\\"mounts\\\": [\\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-efbe7ef533104e969beb9865164b9232/writable\\\", \\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-efbe7ef533104e969beb9865164b9232/root\\\"]}\", \"state\": \"EXITED\"}]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "cleanup",
+      "r-efbe7ef533104e969beb9865164b9232"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"exit_code\": 7, \"id\": \"r-efbe7ef533104e969beb9865164b9232\", \"state\": \"CLEANED\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "launch",
+      "--task",
+      "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "--harness",
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "--request-id",
+      "direct-exit-42",
+      "--",
+      "/usr/bin/python3.12",
+      "-c",
+      "import sys;sys.exit(42)"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"duplicate\": false, \"exit_code\": null, \"id\": \"r-60181049afc94f3f9433a2145970bf69\", \"log\": \"/var/tmp/composer-d2-ram2k85v/runtimes/r-60181049afc94f3f9433a2145970bf69/commands.json\", \"state\": \"RUNNING\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "wait",
+      "r-60181049afc94f3f9433a2145970bf69"
+    ],
+    "exit_code": 42,
+    "stdout": "{\"container_id\": \"r-60181049afc94f3f9433a2145970bf69\", \"exit_code\": 42, \"exited_at\": \"2026-12-17T21:32:25.300221164Z\", \"id\": \"r-60181049afc94f3f9433a2145970bf69\", \"namespace\": \"composer-94849a4273b9\", \"state\": \"EXITED\", \"status\": \"EXITED\", \"task_pid\": 56831}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "inspect",
+      "r-60181049afc94f3f9433a2145970bf69"
+    ],
+    "exit_code": 0,
+    "stdout": "[{\"detail\": null, \"exit_code\": 42, \"fingerprint\": \"8348e12f8480cebefd47d1bd56d387d0e4197ffa374b8a682affa9f0e3efac2a\", \"id\": \"r-60181049afc94f3f9433a2145970bf69\", \"observed_task\": \"STOPPED\", \"op\": \"59fe0757d610435788a1662ff5409ebc\", \"refs\": [\"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\"], \"request\": \"direct-exit-42\", \"resources\": \"{\\\"base\\\": \\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-60181049afc94f3f9433a2145970bf69\\\", \\\"namespace\\\": \\\"composer-94849a4273b9\\\", \\\"container\\\": \\\"r-60181049afc94f3f9433a2145970bf69\\\", \\\"exec\\\": \\\"work-r-60181049afc94f3f9433a2145970bf69\\\", \\\"task\\\": \\\"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\\\", \\\"harness\\\": \\\"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\\\", \\\"lowers\\\": {\\\"task\\\": \\\"/var/tmp/composer-d2-ram2k85v/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\\\", \\\"harness\\\": \\\"/var/tmp/composer-d2-ram2k85v/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\\\"}, \\\"mounts\\\": [\\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-60181049afc94f3f9433a2145970bf69/writable\\\", \\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-60181049afc94f3f9433a2145970bf69/root\\\"]}\", \"state\": \"EXITED\"}]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "cleanup",
+      "r-60181049afc94f3f9433a2145970bf69"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"exit_code\": 42, \"id\": \"r-60181049afc94f3f9433a2145970bf69\", \"state\": \"CLEANED\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "launch",
+      "--task",
+      "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "--harness",
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "--request-id",
+      "a",
+      "--",
+      "/usr/bin/python3.12",
+      "-c",
+      "import time,pathlib,signal,sys; signal.signal(signal.SIGTERM,lambda *_:sys.exit(143)); p=pathlib.Path('/work/private'); end=time.monotonic()+30\nwhile time.monotonic()<end:p.write_text(str(time.monotonic()));time.sleep(.05)"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"duplicate\": false, \"exit_code\": null, \"id\": \"r-70af43b5048645a09ff2992594f8d505\", \"log\": \"/var/tmp/composer-d2-ram2k85v/runtimes/r-70af43b5048645a09ff2992594f8d505/commands.json\", \"state\": \"RUNNING\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "launch",
+      "--task",
+      "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "--harness",
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "--request-id",
+      "b",
+      "--",
+      "/usr/bin/python3.12",
+      "-c",
+      "import time,pathlib,signal,sys; signal.signal(signal.SIGTERM,lambda *_:sys.exit(143)); p=pathlib.Path('/work/private'); end=time.monotonic()+30\nwhile time.monotonic()<end:p.write_text(str(time.monotonic()));time.sleep(.05)"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"duplicate\": false, \"exit_code\": null, \"id\": \"r-503ff5cecd194a4f911942e8425f5aa8\", \"log\": \"/var/tmp/composer-d2-ram2k85v/runtimes/r-503ff5cecd194a4f911942e8425f5aa8/commands.json\", \"state\": \"RUNNING\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "launch",
+      "--task",
+      "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "--harness",
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "--request-id",
+      "a",
+      "--",
+      "/usr/bin/python3.12",
+      "-c",
+      "import time,pathlib,signal,sys; signal.signal(signal.SIGTERM,lambda *_:sys.exit(143)); p=pathlib.Path('/work/private'); end=time.monotonic()+30\nwhile time.monotonic()<end:p.write_text(str(time.monotonic()));time.sleep(.05)"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"duplicate\": true, \"exit_code\": null, \"id\": \"r-70af43b5048645a09ff2992594f8d505\", \"state\": \"RUNNING\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "stop",
+      "r-70af43b5048645a09ff2992594f8d505"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"id\": \"r-70af43b5048645a09ff2992594f8d505\", \"observed_task\": \"STOPPED\", \"state\": \"RUNNING\", \"stop_requested\": true}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "wait",
+      "r-70af43b5048645a09ff2992594f8d505"
+    ],
+    "exit_code": 143,
+    "stdout": "{\"container_id\": \"r-70af43b5048645a09ff2992594f8d505\", \"exit_code\": 143, \"exited_at\": \"2026-12-17T21:32:25.987538673Z\", \"id\": \"r-70af43b5048645a09ff2992594f8d505\", \"namespace\": \"composer-94849a4273b9\", \"state\": \"EXITED\", \"status\": \"EXITED\", \"task_pid\": 56984}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "cleanup",
+      "r-70af43b5048645a09ff2992594f8d505"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"exit_code\": 143, \"id\": \"r-70af43b5048645a09ff2992594f8d505\", \"state\": \"CLEANED\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "launch",
+      "--task",
+      "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "--harness",
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "--request-id",
+      "c",
+      "--",
+      "/usr/bin/python3.12",
+      "-c",
+      "print('D2_C_ALIVE')"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"duplicate\": false, \"exit_code\": null, \"id\": \"r-f752e23f717343458415cce67924659f\", \"log\": \"/var/tmp/composer-d2-ram2k85v/runtimes/r-f752e23f717343458415cce67924659f/commands.json\", \"state\": \"RUNNING\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "wait",
+      "r-f752e23f717343458415cce67924659f"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"container_id\": \"r-f752e23f717343458415cce67924659f\", \"exit_code\": 0, \"exited_at\": \"2026-12-17T21:32:26.222015695Z\", \"id\": \"r-f752e23f717343458415cce67924659f\", \"namespace\": \"composer-94849a4273b9\", \"state\": \"EXITED\", \"status\": \"EXITED\", \"task_pid\": 57223}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "cleanup",
+      "r-f752e23f717343458415cce67924659f"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"exit_code\": 0, \"id\": \"r-f752e23f717343458415cce67924659f\", \"state\": \"CLEANED\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "stop",
+      "r-503ff5cecd194a4f911942e8425f5aa8"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"id\": \"r-503ff5cecd194a4f911942e8425f5aa8\", \"observed_task\": \"STOPPED\", \"state\": \"RUNNING\", \"stop_requested\": true}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "wait",
+      "r-503ff5cecd194a4f911942e8425f5aa8"
+    ],
+    "exit_code": 143,
+    "stdout": "{\"container_id\": \"r-503ff5cecd194a4f911942e8425f5aa8\", \"exit_code\": 143, \"exited_at\": \"2026-12-17T21:32:26.383919198Z\", \"id\": \"r-503ff5cecd194a4f911942e8425f5aa8\", \"namespace\": \"composer-94849a4273b9\", \"state\": \"EXITED\", \"status\": \"EXITED\", \"task_pid\": 57059}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "cleanup",
+      "r-503ff5cecd194a4f911942e8425f5aa8"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"exit_code\": 143, \"id\": \"r-503ff5cecd194a4f911942e8425f5aa8\", \"state\": \"CLEANED\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "stop",
+      "r-dc05cb05e1cc49a791992cf77e51cb75"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"id\": \"r-dc05cb05e1cc49a791992cf77e51cb75\", \"state\": \"LAUNCHING\", \"stop_queued\": true}\n",
+    "stderr": ""
+  },
+  {
+    "case": "stop-submitted-ignore-term",
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import sys,time,pathlib,json\nfrom composer.runtime import Runner\nclass Paused(Runner):\n def command(self,argv,**kw):\n  result=super().command(argv,**kw)\n  if argv[0]=='ctr' and 'run' in argv and '--detach' in argv:\n   pathlib.Path(sys.argv[4]).write_text('submitted');deadline=time.monotonic()+10\n   while not pathlib.Path(sys.argv[5]).exists() and time.monotonic()<deadline:time.sleep(.01)\n  return result\ntry:\n code=\"import signal,time,pathlib;signal.signal(signal.SIGTERM,signal.SIG_IGN);pathlib.Path('/work/ignore-ready').write_text('ready');time.sleep(20)\"\n print(json.dumps(Paused(sys.argv[1]).run(sys.argv[2],sys.argv[3],'stop-submitted',['/usr/bin/python3.12','-c',code],detach=True)))\nexcept Exception as e:\n print(json.dumps({'error':str(e)}));sys.exit(75)\n",
+      "/var/tmp/composer-d2-ram2k85v",
+      "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "/var/tmp/composer-d2-ram2k85v/submitted-paused",
+      "/var/tmp/composer-d2-ram2k85v/release-submitted"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"container_id\": \"r-dc05cb05e1cc49a791992cf77e51cb75\", \"exit_code\": 137, \"exited_at\": \"2026-12-17T21:32:28.909788899Z\", \"namespace\": \"composer-94849a4273b9\", \"status\": \"EXITED\", \"task_pid\": 57443, \"id\": \"r-dc05cb05e1cc49a791992cf77e51cb75\", \"state\": \"EXITED\", \"duplicate\": false, \"stop_completed\": true}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "inspect",
+      "r-dc05cb05e1cc49a791992cf77e51cb75"
+    ],
+    "exit_code": 0,
+    "stdout": "[{\"detail\": null, \"exit_code\": 137, \"fingerprint\": \"bc57a8bbfebdb8db34179ddaeeffa6e6fe4341ffe1649a308df7f3ff1eb2184e\", \"id\": \"r-dc05cb05e1cc49a791992cf77e51cb75\", \"observed_task\": \"STOPPED\", \"op\": \"2fdb5c9dbc864f4a8504d3ddb053e529\", \"refs\": [\"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\"], \"request\": \"stop-submitted\", \"resources\": \"{\\\"base\\\": \\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-dc05cb05e1cc49a791992cf77e51cb75\\\", \\\"namespace\\\": \\\"composer-94849a4273b9\\\", \\\"container\\\": \\\"r-dc05cb05e1cc49a791992cf77e51cb75\\\", \\\"exec\\\": \\\"work-r-dc05cb05e1cc49a791992cf77e51cb75\\\", \\\"task\\\": \\\"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\\\", \\\"harness\\\": \\\"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\\\", \\\"lowers\\\": {\\\"task\\\": \\\"/var/tmp/composer-d2-ram2k85v/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\\\", \\\"harness\\\": \\\"/var/tmp/composer-d2-ram2k85v/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\\\"}, \\\"mounts\\\": [\\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-dc05cb05e1cc49a791992cf77e51cb75/writable\\\", \\\"/var/tmp/composer-d2-ram2k85v/runtimes/r-dc05cb05e1cc49a791992cf77e51cb75/root\\\"]}\", \"state\": \"EXITED\"}]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "cleanup",
+      "r-dc05cb05e1cc49a791992cf77e51cb75"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"exit_code\": 137, \"id\": \"r-dc05cb05e1cc49a791992cf77e51cb75\", \"state\": \"CLEANED\"}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "composer",
+      "--state-dir",
+      "/var/tmp/composer-d2-ram2k85v",
+      "stop",
+      "r-18ee2d57fdd148b884d4da6a2c1ddcab"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"id\": \"r-18ee2d57fdd148b884d4da6a2c1ddcab\", \"state\": \"PREPARING\", \"stop_queued\": true}\n",
+    "stderr": ""
+  },
+  {
+    "case": "stop-during-launch",
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import sys,time,pathlib,json\nfrom composer.runtime import Runner\nclass Paused(Runner):\n def command(self,argv,**kw):\n  if argv[0]=='mount' and not pathlib.Path(sys.argv[4]).exists():\n   pathlib.Path(sys.argv[4]).write_text('paused');deadline=time.monotonic()+5\n   while not pathlib.Path(sys.argv[5]).exists() and time.monotonic()<deadline:time.sleep(.01)\n  return super().command(argv,**kw)\ntry:\n print(json.dumps(Paused(sys.argv[1]).run(sys.argv[2],sys.argv[3],'stop-launch',['/usr/bin/python3.12','-c','print(123)'],detach=True)))\nexcept Exception as e:\n print(json.dumps({'error':str(e)}));sys.exit(75)\n",
+      "/var/tmp/composer-d2-ram2k85v",
+      "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "/var/tmp/composer-d2-ram2k85v/paused-before-mount",
+      "/var/tmp/composer-d2-ram2k85v/release-mount"
+    ],
+    "exit_code": 75,
+    "stdout": "{\"error\": \"stop requested before submission; no workload submitted; refs retained for inspection\"}\n",
+    "stderr": ""
+  }
+]

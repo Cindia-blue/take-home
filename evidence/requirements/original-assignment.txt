@@ -1,0 +1,45 @@
+RUNTA TAKE-HOME CHALLENGE
+Run Every Agent on Every Task Efficiently
+About 6–8 hours of work · take up to 5 days
+PROBLEM
+Runta is runtime infrastructure for long-running AI agents. We run, govern and record them (microVMs, snapshot
+graphs, audit). One workload is a matrix: each agent harness must run on each task image. 1,000 tasks × 10 agents
+gives 10,000 combinations of image and harness. Each combination must start as a ready sandbox. Today, we load
+the agent layer into the task image when the sandbox starts. This works, but it is not efficient. Tell us how you would
+solve this problem, and show us a solution that runs.
+01 YOUR TASKS
+02 WHAT WE LOOK FOR
+Systems insight first
+Find where the time and the storage
+go. Show us the cost of start-up, build,
+storage and changes. Use numbers.
+Judgment over volume
+One good design is better than ten
+weak designs. Show us the tradeoffs in
+what you built and how you built it.
+Clear, high-signal communication
+You can use AI tools. But make sure
+that you can explain each sentence to
+us. Write short and specific text.
+03 SUBMIT
+TIME
+About 6–8 hours of work. You have 5 days to send it.
+If you have questions, send us an email.
+Choose your design. Find where the current approach loses time and resources. Then choose a design that is practical
+for 10,000 combinations, and tell us why. Tell us what your design makes better and what it makes worse.
+1.
+Build it. Write code that runs. It tells us more than a plan. You do not need our code or 1,000 real images. A small matrix
+is sufficient (for example, 20 tasks × 3 harnesses). Use the technology that best tests your idea (OCI layers, overlay
+filesystems, VM snapshots or others), and tell us why. Tell us which parts are real and which are mocked.
+2.
+Measure it. Compare your solution with the dynamic-loading baseline. Measure the start time of a sandbox, the build
+time and the storage. Measure the cost when a task image or a harness changes. Then tell us how your design works at
+1,000 × 10 and larger, and what fails first.
+3.
+A short memo (2 pages maximum): your design, your reasons, the other designs you compared, your measurements,
+the parts you removed, and how the design works at 1,000 × 10 and larger.
+1.
+A code repository with a README that tells us how to run it. Include the benchmark and the important tests. Do not
+include credentials or keys.
+2.
+A video (5 minutes maximum) that shows your solution in operation.3.

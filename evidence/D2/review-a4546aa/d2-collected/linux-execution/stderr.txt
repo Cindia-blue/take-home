@@ -1,0 +1,42 @@
+test_cross_compile (test_adapter.AdapterBuild.test_cross_compile) ... skipped 'NOT RUN: opt-in Go toolchain build'
+test_no_overwrite_and_invalid_manifest (test_artifacts.ArtifactTests.test_no_overwrite_and_invalid_manifest) ... ok
+test_reject_escape_and_malformed (test_artifacts.ArtifactTests.test_reject_escape_and_malformed) ... ok
+test_roundtrip_and_content_change (test_artifacts.ArtifactTests.test_roundtrip_and_content_change) ... ok
+test_staging_preserves_owner_mode_without_following_links (test_artifacts.ArtifactTests.test_staging_preserves_owner_mode_without_following_links) ... ok
+test_oci_digests_and_layer_reuse (test_baselines.Baselines.test_oci_digests_and_layer_reuse) ... ok
+test_runtime_permissions_and_no_cap_all (test_baselines.Baselines.test_runtime_permissions_and_no_cap_all) ... ok
+test_cleanup_releases_only_own_refs (test_catalog.CatalogTests.test_cleanup_releases_only_own_refs) ... ok
+test_lock_acquisition_is_bounded (test_catalog.CatalogTests.test_lock_acquisition_is_bounded) ... ok
+test_references_idempotence_unknown (test_catalog.CatalogTests.test_references_idempotence_unknown) ... ok
+test_index_group_counts (test_fixtures.Fixtures.test_index_group_counts) ... ok
+test_lock (test_fixtures.Fixtures.test_lock) ... ok
+test_zip_escape (test_fixtures.Fixtures.test_zip_escape) ... ok
+test_a_dependency_pass_failure_and_retry (test_live_d1.LiveD1.test_a_dependency_pass_failure_and_retry) ... ok
+test_b_missing_and_incompatible_before_launch (test_live_d1.LiveD1.test_b_missing_and_incompatible_before_launch) ... ok
+test_c_corruption_rejected_before_launch (test_live_d1.LiveD1.test_c_corruption_rejected_before_launch) ... ok
+test_d_unknown_retains_reservation_without_side_effect (test_live_d1.LiveD1.test_d_unknown_retains_reservation_without_side_effect) ... ok
+test_e_all_six_dependency_combinations (test_live_d1.LiveD1.test_e_all_six_dependency_combinations) ... ok
+test_detached_exact_exits_and_non_destructive_wait (test_live_d2.LiveD2.test_detached_exact_exits_and_non_destructive_wait) ... ok
+test_shared_lower_concurrent_lifecycle_and_duplicate (test_live_d2.LiveD2.test_shared_lower_concurrent_lifecycle_and_duplicate) ... ok
+test_stop_queued_after_submission_ignores_term (test_live_d2.LiveD2.test_stop_queued_after_submission_ignores_term) ... ok
+test_stop_queued_during_launch (test_live_d2.LiveD2.test_stop_queued_during_launch) ... ok
+test_a_confirmed_0_1_7_42 (test_live_review.ReviewControls.test_a_confirmed_0_1_7_42) ... ok
+test_b_missing_executable_unknown (test_live_review.ReviewControls.test_b_missing_executable_unknown) ... ok
+test_c_client_rpc_failure_unknown (test_live_review.ReviewControls.test_c_client_rpc_failure_unknown) ... ok
+test_d_same_abi_override_rejected (test_live_review.ReviewControls.test_d_same_abi_override_rejected) ... ok
+test_ancestor_and_symlink_policy (test_policy_execution.PolicyExecution.test_ancestor_and_symlink_policy) ... ok
+test_exact_event_identity (test_policy_execution.PolicyExecution.test_exact_event_identity) ... ok
+test_forbidden_harness_publish (test_policy_execution.PolicyExecution.test_forbidden_harness_publish) ... ok
+test_harness_root_xattr_rejected (test_policy_execution.PolicyExecution.test_harness_root_xattr_rejected) ... ok
+test_concurrent_retirement_evicts_once_without_releasing_artifact_refs (test_shared_lowers.SharedLowerTests.test_concurrent_retirement_evicts_once_without_releasing_artifact_refs) ... ok
+test_duplicate_request_across_process_returns_one_uuid (test_shared_lowers.SharedLowerTests.test_duplicate_request_across_process_returns_one_uuid) ... ok
+test_eviction_retains_shared_ref_and_stale_result_rejected (test_shared_lowers.SharedLowerTests.test_eviction_retains_shared_ref_and_stale_result_rejected) ... ok
+test_pending_mount_has_one_target_and_no_held_flock (test_shared_lowers.SharedLowerTests.test_pending_mount_has_one_target_and_no_held_flock) ... ok
+test_ref_required_before_lower_side_effect (test_shared_lowers.SharedLowerTests.test_ref_required_before_lower_side_effect) ... ok
+test_separate_process_lock_timeout_is_bounded (test_shared_lowers.SharedLowerTests.test_separate_process_lock_timeout_is_bounded) ... ok
+test_unknown_mount_never_reused_or_expired (test_shared_lowers.SharedLowerTests.test_unknown_mount_never_reused_or_expired) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 19.834s
+
+OK (skipped=1)
