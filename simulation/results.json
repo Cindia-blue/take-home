@@ -25,7 +25,7 @@
   },
   "input_provenance": {
     "config_sha256": "1046fc155f4dec6084126499a88fd1fd59a1702c988d43df7712818226d034e8",
-    "model_sha256": "7f1f9c1043a171ec1c84f291a2821aa60a825380e690bf27e4318a1d6dbc37ce",
+    "model_sha256": "75b7190684582180443244da7b62c06991bf7dcbddd9305052a851fa0eb24ea8",
     "runtime_base_commit": "d36670606c9ab4800c1ccafe04cbbb3a5e616503",
     "summary_reference": "../evidence/Benchmark/ace62ac/summary.json",
     "summary_sha256": "703fc6496f18952001f92f6f3cca6674f2f5603844b707c3d0bb32032cfee111"
@@ -138,7 +138,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 0.6147166140017362,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 25,
           "through": null
@@ -228,7 +228,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 0.6147166140017362,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 25,
           "through": null
@@ -318,7 +318,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 0.6147166140017362,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 25,
           "through": null
@@ -406,9 +406,9 @@
       },
       "profile": "reference-cost-proxies",
       "proposed_vs_dynamic_break_even": {
-        "extra_fixed_seconds": 3.9742971830073657,
+        "extra_fixed_seconds": 3.974297183007366,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 158,
           "through": null
@@ -496,9 +496,9 @@
       },
       "profile": "reference-cost-proxies",
       "proposed_vs_dynamic_break_even": {
-        "extra_fixed_seconds": 3.9742971830073657,
+        "extra_fixed_seconds": 3.974297183007366,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 158,
           "through": null
@@ -586,9 +586,9 @@
       },
       "profile": "reference-cost-proxies",
       "proposed_vs_dynamic_break_even": {
-        "extra_fixed_seconds": 3.9742971830073657,
+        "extra_fixed_seconds": 3.974297183007366,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 158,
           "through": null
@@ -678,7 +678,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 196.42492777933876,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 7805,
           "through": null
@@ -768,7 +768,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 196.42492777933876,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 7805,
           "through": null
@@ -858,7 +858,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 196.42492777933876,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 7805,
           "through": null
@@ -948,7 +948,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 1963.2440091023855,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 78001,
           "through": null
@@ -1038,7 +1038,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 1963.2440091023855,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 78001,
           "through": null
@@ -1128,7 +1128,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 1963.2440091023855,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 78001,
           "through": null
@@ -1218,7 +1218,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 19623.0087095329,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 779635,
           "through": null
@@ -1308,7 +1308,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 19623.0087095329,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 779635,
           "through": null
@@ -1398,7 +1398,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 19623.0087095329,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 779635,
           "through": null
@@ -2793,7 +2793,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 0.6147166140017362,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 25,
           "through": null
@@ -2883,7 +2883,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 0.6147166140017362,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 25,
           "through": null
@@ -2973,7 +2973,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 0.6147166140017362,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 25,
           "through": null
@@ -3061,9 +3061,9 @@
       },
       "profile": "highly-deduplicated-cheap-pair-assembly",
       "proposed_vs_dynamic_break_even": {
-        "extra_fixed_seconds": 3.9742971830073657,
+        "extra_fixed_seconds": 3.974297183007366,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 158,
           "through": null
@@ -3151,9 +3151,9 @@
       },
       "profile": "highly-deduplicated-cheap-pair-assembly",
       "proposed_vs_dynamic_break_even": {
-        "extra_fixed_seconds": 3.9742971830073657,
+        "extra_fixed_seconds": 3.974297183007366,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 158,
           "through": null
@@ -3241,9 +3241,9 @@
       },
       "profile": "highly-deduplicated-cheap-pair-assembly",
       "proposed_vs_dynamic_break_even": {
-        "extra_fixed_seconds": 3.9742971830073657,
+        "extra_fixed_seconds": 3.974297183007366,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 158,
           "through": null
@@ -3333,7 +3333,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 196.42492777933876,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 7805,
           "through": null
@@ -3423,7 +3423,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 196.42492777933876,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 7805,
           "through": null
@@ -3513,7 +3513,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 196.42492777933876,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 7805,
           "through": null
@@ -3603,7 +3603,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 1963.2440091023855,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 78001,
           "through": null
@@ -3693,7 +3693,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 1963.2440091023855,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 78001,
           "through": null
@@ -3783,7 +3783,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 1963.2440091023855,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 78001,
           "through": null
@@ -3873,7 +3873,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 19623.0087095329,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 779635,
           "through": null
@@ -3963,7 +3963,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 19623.0087095329,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 779635,
           "through": null
@@ -4053,7 +4053,7 @@
       "proposed_vs_dynamic_break_even": {
         "extra_fixed_seconds": 19623.0087095329,
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "per_start_saving_seconds": 0.02516950000062934,
+        "per_start_saving_seconds": 0.02516950000062937,
         "proposed_nonworse_integer_starts": {
           "from": 779635,
           "through": null

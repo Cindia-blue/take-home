@@ -1,5 +1,6 @@
 import json
 import unittest
+from decimal import Decimal
 from pathlib import Path
 from scale_model import assumptions, break_even, calibrated_costs, project, simulate
 
@@ -27,7 +28,14 @@ class ScaleModelTests(unittest.TestCase):
                 if actual is not None:
                     for r in [actual["from"], actual["through"]]:
                         if r is not None:
-                            self.assertLessEqual(args[0]+r*args[2], args[1]+r*args[3])
+                            pf, df, pl, dl = (Decimal(str(x)) for x in args)
+                            self.assertLessEqual(pf+r*pl, df+r*dl)
+
+    def test_exact_decimal_tie_in_both_break_even_directions(self):
+        self.assertEqual(break_even(0.8, 0.1, 0.1, 0.2)["proposed_nonworse_integer_starts"],
+                         {"from": 7, "through": None})
+        self.assertEqual(break_even(0.1, 0.8, 0.2, 0.1)["proposed_nonworse_integer_starts"],
+                         {"from": 0, "through": 7})
 
     def test_large_scale_uses_scalar_counts_and_updates(self):
         a = assumptions({"task_updates_per_task": 2, "harness_updates_per_harness": 3})

@@ -5,6 +5,7 @@ import copy
 import hashlib
 import json
 import math
+from fractions import Fraction
 from pathlib import Path
 
 DEFAULTS = {
@@ -92,8 +93,11 @@ def calibrated_costs(measured, overrides):
 
 def break_even(proposed_fixed, dynamic_fixed, proposed_per_start, dynamic_per_start):
     """Integer R >= 0 for which proposed fixed + R*L <= dynamic fixed + R*L."""
-    difference = proposed_fixed - dynamic_fixed
-    saving = dynamic_per_start - proposed_per_start
+    # Treat the supplied decimal values exactly; float subtraction before ceil/floor
+    # can turn the exact threshold 7 into 7.000000000000001 and return 8.
+    pf, df, pl, dl = (Fraction(str(v)) for v in
+                      (proposed_fixed, dynamic_fixed, proposed_per_start, dynamic_per_start))
+    difference, saving = pf-df, dl-pl
     if saving == 0:
         interval = {"from": 0, "through": None} if difference <= 0 else None
     elif saving > 0:
@@ -104,8 +108,8 @@ def break_even(proposed_fixed, dynamic_fixed, proposed_per_start, dynamic_per_st
         interval = None
     return {
         "meaning": "non-worse aggregate modeled work, not latency or statistical evidence",
-        "extra_fixed_seconds": difference,
-        "per_start_saving_seconds": saving,
+        "extra_fixed_seconds": float(difference),
+        "per_start_saving_seconds": float(saving),
         "proposed_nonworse_integer_starts": interval,
     }
 

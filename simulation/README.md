@@ -46,6 +46,8 @@ layered OCI implementation that already builds independent components.
    an assumed cache-hit time. Zero extra modeled cache hits does not mean cold
    cache. Break-even reports the integer interval where proposed work is no
    greater than dynamic work, including never and loses-after cases.
+   Decimal input values are compared as exact rationals at integer thresholds,
+   so a tie at seven starts is included rather than rounded up to eight.
 3. Updates: task update events are M*task_updates_per_task; harness update events
    are N*harness_updates_per_harness. Full-prebuild pair assembly updates are
    task_events*N + harness_events*M. Layer reuse reduces payload duplication;
