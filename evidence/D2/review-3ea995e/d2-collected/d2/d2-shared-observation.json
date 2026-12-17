@@ -1,0 +1,138 @@
+{
+  "A": {
+    "base": "/var/tmp/composer-d2-5n8gkohe/runtimes/r-b8cd9bd0251c4d24b973c60e6850a708",
+    "namespace": "composer-50d236fedde5",
+    "container": "r-b8cd9bd0251c4d24b973c60e6850a708",
+    "exec": "work-r-b8cd9bd0251c4d24b973c60e6850a708",
+    "task": "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+    "harness": "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+    "lowers": {
+      "task": "/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "harness": "/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    },
+    "mounts": [
+      "/var/tmp/composer-d2-5n8gkohe/runtimes/r-b8cd9bd0251c4d24b973c60e6850a708/writable",
+      "/var/tmp/composer-d2-5n8gkohe/runtimes/r-b8cd9bd0251c4d24b973c60e6850a708/root"
+    ]
+  },
+  "B": {
+    "base": "/var/tmp/composer-d2-5n8gkohe/runtimes/r-e0bccab1181b470e9e5a753b7660ddb5",
+    "namespace": "composer-50d236fedde5",
+    "container": "r-e0bccab1181b470e9e5a753b7660ddb5",
+    "exec": "work-r-e0bccab1181b470e9e5a753b7660ddb5",
+    "task": "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+    "harness": "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+    "lowers": {
+      "task": "/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "harness": "/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    },
+    "mounts": [
+      "/var/tmp/composer-d2-5n8gkohe/runtimes/r-e0bccab1181b470e9e5a753b7660ddb5/writable",
+      "/var/tmp/composer-d2-5n8gkohe/runtimes/r-e0bccab1181b470e9e5a753b7660ddb5/root"
+    ]
+  },
+  "lower_mount_ids": {
+    "task": "524",
+    "harness": "532"
+  },
+  "catalog": [
+    {
+      "id": "r-b3c1c9260c814f63976fe5a4f564223f",
+      "request": "direct-exit-0",
+      "fingerprint": "dfc20693dc5afb45029f4e9dfabf4c9446e8fb4164cdbbca19e8c44af179e9c5",
+      "state": "CLEANED",
+      "op": "5938c145fb474e2c86be3416678a726f",
+      "resources": "{\"base\": \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-b3c1c9260c814f63976fe5a4f564223f\", \"namespace\": \"composer-50d236fedde5\", \"container\": \"r-b3c1c9260c814f63976fe5a4f564223f\", \"exec\": \"work-r-b3c1c9260c814f63976fe5a4f564223f\", \"task\": \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"lowers\": {\"task\": \"/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\"}, \"mounts\": [\"/var/tmp/composer-d2-5n8gkohe/runtimes/r-b3c1c9260c814f63976fe5a4f564223f/writable\", \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-b3c1c9260c814f63976fe5a4f564223f/root\"]}",
+      "exit_code": 0,
+      "detail": null,
+      "refs": []
+    },
+    {
+      "id": "r-f3419139de7c482187eb7e8e28a4809d",
+      "request": "direct-exit-1",
+      "fingerprint": "84edf96b11b43fb6eee63d9fda0646d7f04a757596dd2e24b77451f2a8bf422a",
+      "state": "CLEANED",
+      "op": "1414e8849b84415580afa5dfe67c419f",
+      "resources": "{\"base\": \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-f3419139de7c482187eb7e8e28a4809d\", \"namespace\": \"composer-50d236fedde5\", \"container\": \"r-f3419139de7c482187eb7e8e28a4809d\", \"exec\": \"work-r-f3419139de7c482187eb7e8e28a4809d\", \"task\": \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"lowers\": {\"task\": \"/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\"}, \"mounts\": [\"/var/tmp/composer-d2-5n8gkohe/runtimes/r-f3419139de7c482187eb7e8e28a4809d/writable\", \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-f3419139de7c482187eb7e8e28a4809d/root\"]}",
+      "exit_code": 1,
+      "detail": null,
+      "refs": []
+    },
+    {
+      "id": "r-adcbaca345174708914dc0f04f10c65b",
+      "request": "direct-exit-7",
+      "fingerprint": "1850c99eefc0396836ab12e8e45c3513edffc2d6c742db7963b882dcda42f6e1",
+      "state": "CLEANED",
+      "op": "a5484239fc1e4f2fb259409f12101ad0",
+      "resources": "{\"base\": \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-adcbaca345174708914dc0f04f10c65b\", \"namespace\": \"composer-50d236fedde5\", \"container\": \"r-adcbaca345174708914dc0f04f10c65b\", \"exec\": \"work-r-adcbaca345174708914dc0f04f10c65b\", \"task\": \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"lowers\": {\"task\": \"/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\"}, \"mounts\": [\"/var/tmp/composer-d2-5n8gkohe/runtimes/r-adcbaca345174708914dc0f04f10c65b/writable\", \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-adcbaca345174708914dc0f04f10c65b/root\"]}",
+      "exit_code": 7,
+      "detail": null,
+      "refs": []
+    },
+    {
+      "id": "r-18e1da30b85944aba05c4419cea185d2",
+      "request": "direct-exit-42",
+      "fingerprint": "8348e12f8480cebefd47d1bd56d387d0e4197ffa374b8a682affa9f0e3efac2a",
+      "state": "CLEANED",
+      "op": "87b556a258ab4df980402d09b36f1b8e",
+      "resources": "{\"base\": \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-18e1da30b85944aba05c4419cea185d2\", \"namespace\": \"composer-50d236fedde5\", \"container\": \"r-18e1da30b85944aba05c4419cea185d2\", \"exec\": \"work-r-18e1da30b85944aba05c4419cea185d2\", \"task\": \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"lowers\": {\"task\": \"/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\"}, \"mounts\": [\"/var/tmp/composer-d2-5n8gkohe/runtimes/r-18e1da30b85944aba05c4419cea185d2/writable\", \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-18e1da30b85944aba05c4419cea185d2/root\"]}",
+      "exit_code": 42,
+      "detail": null,
+      "refs": []
+    },
+    {
+      "id": "r-e0bccab1181b470e9e5a753b7660ddb5",
+      "request": "b",
+      "fingerprint": "9ca9ae38ea9fdc52555d83d5e26f5cc8ef8791990e20167055f86fdcbfaf246b",
+      "state": "RUNNING",
+      "op": "1fc79e1a459c484ab8dd8e3180a5a4a9",
+      "resources": "{\"base\": \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-e0bccab1181b470e9e5a753b7660ddb5\", \"namespace\": \"composer-50d236fedde5\", \"container\": \"r-e0bccab1181b470e9e5a753b7660ddb5\", \"exec\": \"work-r-e0bccab1181b470e9e5a753b7660ddb5\", \"task\": \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"lowers\": {\"task\": \"/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\"}, \"mounts\": [\"/var/tmp/composer-d2-5n8gkohe/runtimes/r-e0bccab1181b470e9e5a753b7660ddb5/writable\", \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-e0bccab1181b470e9e5a753b7660ddb5/root\"]}",
+      "exit_code": null,
+      "detail": null,
+      "refs": [
+        "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+        "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+      ]
+    },
+    {
+      "id": "r-b8cd9bd0251c4d24b973c60e6850a708",
+      "request": "a",
+      "fingerprint": "9ca9ae38ea9fdc52555d83d5e26f5cc8ef8791990e20167055f86fdcbfaf246b",
+      "state": "RUNNING",
+      "op": "85ee936e514a4d8d903241db90e36c17",
+      "resources": "{\"base\": \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-b8cd9bd0251c4d24b973c60e6850a708\", \"namespace\": \"composer-50d236fedde5\", \"container\": \"r-b8cd9bd0251c4d24b973c60e6850a708\", \"exec\": \"work-r-b8cd9bd0251c4d24b973c60e6850a708\", \"task\": \"5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\", \"lowers\": {\"task\": \"/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\", \"harness\": \"/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\"}, \"mounts\": [\"/var/tmp/composer-d2-5n8gkohe/runtimes/r-b8cd9bd0251c4d24b973c60e6850a708/writable\", \"/var/tmp/composer-d2-5n8gkohe/runtimes/r-b8cd9bd0251c4d24b973c60e6850a708/root\"]}",
+      "exit_code": null,
+      "detail": null,
+      "refs": [
+        "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+        "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+      ]
+    }
+  ],
+  "lowers": [
+    {
+      "digest": "5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "target": "/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "state": "READY",
+      "op": "95636d5f3e4e4b4a96007c0731daada4",
+      "owner": "r-e0bccab1181b470e9e5a753b7660ddb5",
+      "detail": null
+    },
+    {
+      "digest": "399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "target": "/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "state": "READY",
+      "op": "e8e5286e54ec489fad1f2e56d059a0a3",
+      "owner": "r-e0bccab1181b470e9e5a753b7660ddb5",
+      "detail": null
+    }
+  ],
+  "mountinfo": "26 33 0:24 / /sys rw,nosuid,nodev,noexec,relatime shared:7 - sysfs sysfs rw\n27 33 0:25 / /proc rw,nosuid,nodev,noexec,relatime shared:13 - proc proc rw\n28 33 0:5 / /dev rw,nosuid,relatime shared:2 - devtmpfs udev rw,size=1960740k,nr_inodes=490185,mode=755,inode64\n29 28 0:26 / /dev/pts rw,nosuid,noexec,relatime shared:3 - devpts devpts rw,gid=5,mode=620,ptmxmode=000\n30 33 0:27 / /run rw,nosuid,nodev,noexec,relatime shared:5 - tmpfs tmpfs rw,size=399520k,mode=755,inode64\n31 26 0:28 / /sys/firmware/efi/efivars rw,nosuid,nodev,noexec,relatime shared:8 - efivarfs efivarfs rw\n33 1 253:1 / / rw,relatime shared:1 - ext4 /dev/vda1 rw,discard,errors=remount-ro,commit=30\n34 26 0:6 / /sys/kernel/security rw,nosuid,nodev,noexec,relatime shared:9 - securityfs securityfs rw\n35 28 0:30 / /dev/shm rw,nosuid,nodev shared:4 - tmpfs tmpfs rw,inode64\n36 30 0:31 / /run/lock rw,nosuid,nodev,noexec,relatime shared:6 - tmpfs tmpfs rw,size=5120k,inode64\n37 26 0:32 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime shared:10 - cgroup2 cgroup2 rw,nsdelegate,memory_recursiveprot\n38 26 0:33 / /sys/fs/pstore rw,nosuid,nodev,noexec,relatime shared:11 - pstore pstore rw\n39 26 0:34 / /sys/fs/bpf rw,nosuid,nodev,noexec,relatime shared:12 - bpf bpf rw,mode=700\n40 27 0:35 / /proc/sys/fs/binfmt_misc rw,relatime shared:14 - autofs systemd-1 rw,fd=32,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=2230\n41 28 0:36 / /dev/hugepages rw,nosuid,nodev,relatime shared:15 - hugetlbfs hugetlbfs rw,pagesize=2M\n42 28 0:22 / /dev/mqueue rw,nosuid,nodev,noexec,relatime shared:16 - mqueue mqueue rw\n43 26 0:7 / /sys/kernel/debug rw,nosuid,nodev,noexec,relatime shared:17 - debugfs debugfs rw\n44 26 0:12 / /sys/kernel/tracing rw,nosuid,nodev,noexec,relatime shared:18 - tracefs tracefs rw\n45 26 0:37 / /sys/fs/fuse/connections rw,nosuid,nodev,noexec,relatime shared:19 - fusectl fusectl rw\n46 26 0:23 / /sys/kernel/config rw,nosuid,nodev,noexec,relatime shared:20 - configfs configfs rw\n48 33 259:0 / /boot rw,relatime shared:30 - ext4 /dev/vda16 rw\n50 48 253:15 / /boot/efi rw,relatime shared:46 - vfat /dev/vda15 rw,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro\n52 40 0:38 / /proc/sys/fs/binfmt_misc rw,nosuid,nodev,noexec,relatime shared:48 - binfmt_misc binfmt_misc rw\n67 33 7:0 / /var/tmp/composer-d1-wd7u_v5g/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04 ro,nosuid,nodev,relatime shared:296 - erofs /dev/loop0 ro,user_xattr,acl,cache_strategy=readaround\n99 33 7:1 / /var/tmp/composer-d1-wd7u_v5g/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44 ro,nosuid,nodev,relatime shared:304 - erofs /dev/loop1 ro,user_xattr,acl,cache_strategy=readaround\n352 33 7:2 / /var/tmp/composer-review-9zp4e2fs/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04 ro,nosuid,nodev,relatime shared:312 - erofs /dev/loop2 ro,user_xattr,acl,cache_strategy=readaround\n360 33 7:3 / /var/tmp/composer-review-9zp4e2fs/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44 ro,nosuid,nodev,relatime shared:320 - erofs /dev/loop3 ro,user_xattr,acl,cache_strategy=readaround\n368 33 0:49 / /var/tmp/composer-review-9zp4e2fs/runtimes/r-e38a60f8180f4c208ea08f9d664c775f/writable rw,relatime shared:328 - tmpfs tmpfs rw,size=65536k,mode=700,inode64\n379 33 0:50 / /var/tmp/composer-review-9zp4e2fs/runtimes/r-e38a60f8180f4c208ea08f9d664c775f/root rw,relatime shared:336 - overlay overlay rw,lowerdir=/var/tmp/composer-review-9zp4e2fs/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44:/var/tmp/composer-review-9zp4e2fs/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04,upperdir=/var/tmp/composer-review-9zp4e2fs/runtimes/r-e38a60f8180f4c208ea08f9d664c775f/writable/upper,workdir=/var/tmp/composer-review-9zp4e2fs/runtimes/r-e38a60f8180f4c208ea08f9d664c775f/writable/work,uuid=on,xino=off,nouserxattr\n387 33 7:4 / /var/tmp/composer-d1-d852hdu7/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04 ro,nosuid,nodev,relatime shared:344 - erofs /dev/loop4 ro,user_xattr,acl,cache_strategy=readaround\n408 33 7:5 / /var/tmp/composer-d1-d852hdu7/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44 ro,nosuid,nodev,relatime shared:352 - erofs /dev/loop5 ro,user_xattr,acl,cache_strategy=readaround\n416 33 7:6 / /var/tmp/composer-d2-aw6s1cbb/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04 ro,nosuid,nodev,relatime shared:360 - erofs /dev/loop6 ro,user_xattr,acl,cache_strategy=readaround\n433 33 7:7 / /var/tmp/composer-d2-aw6s1cbb/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44 ro,nosuid,nodev,relatime shared:368 - erofs /dev/loop7 ro,user_xattr,acl,cache_strategy=readaround\n441 33 0:54 / /var/tmp/composer-d2-aw6s1cbb/runtimes/r-d90de0d7916647b79576848cf7a44990/writable rw,relatime shared:376 - tmpfs tmpfs rw,size=65536k,mode=700,inode64\n452 33 0:55 / /var/tmp/composer-d2-aw6s1cbb/runtimes/r-d90de0d7916647b79576848cf7a44990/root rw,relatime shared:384 - overlay overlay rw,lowerdir=/var/tmp/composer-d2-aw6s1cbb/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44:/var/tmp/composer-d2-aw6s1cbb/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04,upperdir=/var/tmp/composer-d2-aw6s1cbb/runtimes/r-d90de0d7916647b79576848cf7a44990/writable/upper,workdir=/var/tmp/composer-d2-aw6s1cbb/runtimes/r-d90de0d7916647b79576848cf7a44990/writable/work,uuid=on,xino=off,nouserxattr\n460 33 7:8 / /var/tmp/composer-review-yenz7ut2/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04 ro,nosuid,nodev,relatime shared:392 - erofs /dev/loop8 ro,user_xattr,acl,cache_strategy=readaround\n468 33 7:9 / /var/tmp/composer-review-yenz7ut2/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44 ro,nosuid,nodev,relatime shared:400 - erofs /dev/loop9 ro,user_xattr,acl,cache_strategy=readaround\n476 33 0:60 / /var/tmp/composer-review-yenz7ut2/runtimes/r-4296bdfb37b842c581df556a00870446/writable rw,relatime shared:408 - tmpfs tmpfs rw,size=65536k,mode=700,inode64\n487 33 0:69 / /var/tmp/composer-review-yenz7ut2/runtimes/r-4296bdfb37b842c581df556a00870446/root rw,relatime shared:416 - overlay overlay rw,lowerdir=/var/tmp/composer-review-yenz7ut2/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44:/var/tmp/composer-review-yenz7ut2/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04,upperdir=/var/tmp/composer-review-yenz7ut2/runtimes/r-4296bdfb37b842c581df556a00870446/writable/upper,workdir=/var/tmp/composer-review-yenz7ut2/runtimes/r-4296bdfb37b842c581df556a00870446/writable/work,uuid=on,xino=off,nouserxattr\n59 30 0:48 / /run/user/1001 rw,nosuid,nodev,relatime shared:267 - tmpfs tmpfs rw,size=399516k,nr_inodes=99879,mode=700,uid=1001,gid=1001,inode64\n495 33 7:10 / /var/tmp/composer-d1-i4cos_0b/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04 ro,nosuid,nodev,relatime shared:424 - erofs /dev/loop10 ro,user_xattr,acl,cache_strategy=readaround\n516 33 7:11 / /var/tmp/composer-d1-i4cos_0b/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44 ro,nosuid,nodev,relatime shared:432 - erofs /dev/loop11 ro,user_xattr,acl,cache_strategy=readaround\n524 33 7:12 / /var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04 ro,nosuid,nodev,relatime shared:440 - erofs /dev/loop12 ro,user_xattr,acl,cache_strategy=readaround\n532 33 7:13 / /var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44 ro,nosuid,nodev,relatime shared:448 - erofs /dev/loop13 ro,user_xattr,acl,cache_strategy=readaround\n542 33 0:73 / /var/tmp/composer-d2-5n8gkohe/runtimes/r-e0bccab1181b470e9e5a753b7660ddb5/writable rw,relatime shared:456 - tmpfs tmpfs rw,size=65536k,mode=700,inode64\n560 33 0:74 / /var/tmp/composer-d2-5n8gkohe/runtimes/r-e0bccab1181b470e9e5a753b7660ddb5/root rw,relatime shared:464 - overlay overlay rw,lowerdir=/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44:/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04,upperdir=/var/tmp/composer-d2-5n8gkohe/runtimes/r-e0bccab1181b470e9e5a753b7660ddb5/writable/upper,workdir=/var/tmp/composer-d2-5n8gkohe/runtimes/r-e0bccab1181b470e9e5a753b7660ddb5/writable/work,uuid=on,xino=off,nouserxattr\n585 33 0:102 / /var/tmp/composer-d2-5n8gkohe/runtimes/r-b8cd9bd0251c4d24b973c60e6850a708/writable rw,relatime shared:472 - tmpfs tmpfs rw,size=65536k,mode=700,inode64\n596 33 0:103 / /var/tmp/composer-d2-5n8gkohe/runtimes/r-b8cd9bd0251c4d24b973c60e6850a708/root rw,relatime shared:480 - overlay overlay rw,lowerdir=/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44:/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04,upperdir=/var/tmp/composer-d2-5n8gkohe/runtimes/r-b8cd9bd0251c4d24b973c60e6850a708/writable/upper,workdir=/var/tmp/composer-d2-5n8gkohe/runtimes/r-b8cd9bd0251c4d24b973c60e6850a708/writable/work,uuid=on,xino=off,nouserxattr\n",
+  "B_heartbeat_before": "8358.803225916",
+  "B_heartbeat_after": "8358.853370086",
+  "A_cleaned_B_running": true,
+  "mount_ids_after_A_cleanup": {
+    "task": "524",
+    "harness": "532"
+  }
+}

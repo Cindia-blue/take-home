@@ -1,0 +1,176 @@
+[
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "exit_code": 32,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.103604+00:00",
+    "elapsed_seconds": 0.0008098229991446715
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "erofs",
+      "-o",
+      "loop,ro,nosuid,nodev",
+      "/var/tmp/composer-d2-5n8gkohe/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs",
+      "/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.136530+00:00",
+    "elapsed_seconds": 0.001542063999295351
+  },
+  {
+    "argv": [
+      "findmnt",
+      "--json",
+      "--mountpoint",
+      "/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "--output",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\",\n         \"source\": \"/dev/loop12\",\n         \"fstype\": \"erofs\",\n         \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.138134+00:00",
+    "elapsed_seconds": 0.0009453630009375047
+  },
+  {
+    "argv": [
+      "losetup",
+      "--json",
+      "--list",
+      "--output",
+      "NAME,BACK-FILE"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"loopdevices\": [\n      {\n         \"name\": \"/dev/loop1\",\n         \"back-file\": \"/var/tmp/composer-d1-wd7u_v5g/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop8\",\n         \"back-file\": \"/var/tmp/composer-review-yenz7ut2/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop6\",\n         \"back-file\": \"/var/tmp/composer-d2-aw6s1cbb/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop4\",\n         \"back-file\": \"/var/tmp/composer-d1-d852hdu7/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop11\",\n         \"back-file\": \"/var/tmp/composer-d1-i4cos_0b/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop2\",\n         \"back-file\": \"/var/tmp/composer-review-9zp4e2fs/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop0\",\n         \"back-file\": \"/var/tmp/composer-d1-wd7u_v5g/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop9\",\n         \"back-file\": \"/var/tmp/composer-review-yenz7ut2/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop7\",\n         \"back-file\": \"/var/tmp/composer-d2-aw6s1cbb/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop5\",\n         \"back-file\": \"/var/tmp/composer-d1-d852hdu7/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop12\",\n         \"back-file\": \"/var/tmp/composer-d2-5n8gkohe/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop3\",\n         \"back-file\": \"/var/tmp/composer-review-9zp4e2fs/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop10\",\n         \"back-file\": \"/var/tmp/composer-d1-i4cos_0b/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.139144+00:00",
+    "elapsed_seconds": 0.0005502849999174941
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "exit_code": 32,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.272910+00:00",
+    "elapsed_seconds": 0.0008665730001666816
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "erofs",
+      "-o",
+      "loop,ro,nosuid,nodev",
+      "/var/tmp/composer-d2-5n8gkohe/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs",
+      "/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.273819+00:00",
+    "elapsed_seconds": 0.0015413139990414493
+  },
+  {
+    "argv": [
+      "findmnt",
+      "--json",
+      "--mountpoint",
+      "/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "--output",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\",\n         \"source\": \"/dev/loop13\",\n         \"fstype\": \"erofs\",\n         \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.275544+00:00",
+    "elapsed_seconds": 0.0024443860002065776
+  },
+  {
+    "argv": [
+      "losetup",
+      "--json",
+      "--list",
+      "--output",
+      "NAME,BACK-FILE"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"loopdevices\": [\n      {\n         \"name\": \"/dev/loop1\",\n         \"back-file\": \"/var/tmp/composer-d1-wd7u_v5g/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop8\",\n         \"back-file\": \"/var/tmp/composer-review-yenz7ut2/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop6\",\n         \"back-file\": \"/var/tmp/composer-d2-aw6s1cbb/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop13\",\n         \"back-file\": \"/var/tmp/composer-d2-5n8gkohe/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop4\",\n         \"back-file\": \"/var/tmp/composer-d1-d852hdu7/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop11\",\n         \"back-file\": \"/var/tmp/composer-d1-i4cos_0b/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop2\",\n         \"back-file\": \"/var/tmp/composer-review-9zp4e2fs/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop0\",\n         \"back-file\": \"/var/tmp/composer-d1-wd7u_v5g/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop9\",\n         \"back-file\": \"/var/tmp/composer-review-yenz7ut2/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop7\",\n         \"back-file\": \"/var/tmp/composer-d2-aw6s1cbb/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop5\",\n         \"back-file\": \"/var/tmp/composer-d1-d852hdu7/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop12\",\n         \"back-file\": \"/var/tmp/composer-d2-5n8gkohe/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop3\",\n         \"back-file\": \"/var/tmp/composer-review-9zp4e2fs/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop10\",\n         \"back-file\": \"/var/tmp/composer-d1-i4cos_0b/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.278086+00:00",
+    "elapsed_seconds": 0.0005719929995393613
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "tmpfs",
+      "-o",
+      "size=64m,mode=0700",
+      "tmpfs",
+      "/var/tmp/composer-d2-5n8gkohe/runtimes/r-bae192eb958840ebbd80f114bb84bd8f/writable"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.294952+00:00",
+    "elapsed_seconds": 0.0006891159991937457
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "overlay",
+      "overlay",
+      "-o",
+      "lowerdir=/var/tmp/composer-d2-5n8gkohe/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44:/var/tmp/composer-d2-5n8gkohe/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04,upperdir=/var/tmp/composer-d2-5n8gkohe/runtimes/r-bae192eb958840ebbd80f114bb84bd8f/writable/upper,workdir=/var/tmp/composer-d2-5n8gkohe/runtimes/r-bae192eb958840ebbd80f114bb84bd8f/writable/work",
+      "/var/tmp/composer-d2-5n8gkohe/runtimes/r-bae192eb958840ebbd80f114bb84bd8f/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.295753+00:00",
+    "elapsed_seconds": 0.0007807820002199151
+  },
+  {
+    "argv": [
+      "runc",
+      "spec",
+      "--bundle",
+      "/var/tmp/composer-d2-5n8gkohe/runtimes/r-bae192eb958840ebbd80f114bb84bd8f"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:46.297997+00:00",
+    "elapsed_seconds": 0.0020788490000995807
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-50d236fedde5",
+      "namespaces",
+      "create",
+      "composer-50d236fedde5"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "ctr: namespace \"composer-50d236fedde5\": already exists\n",
+    "start_utc": "2026-12-17T21:26:46.300557+00:00",
+    "elapsed_seconds": 0.004375861999506014
+  }
+]

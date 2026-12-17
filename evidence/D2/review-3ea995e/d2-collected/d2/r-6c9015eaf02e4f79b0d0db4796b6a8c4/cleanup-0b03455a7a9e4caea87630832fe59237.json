@@ -1,0 +1,85 @@
+[
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-50d236fedde5",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-e0bccab1181b470e9e5a753b7660ddb5    47622    RUNNING\nr-6c9015eaf02e4f79b0d0db4796b6a8c4    47862    STOPPED\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:45.860985+00:00",
+    "elapsed_seconds": 0.005120604000694584
+  },
+  {
+    "argv": [
+      "/home/investigator/take-home-d2-3ea995e/.work/runtime-observer",
+      "--namespace",
+      "composer-50d236fedde5",
+      "--id",
+      "r-6c9015eaf02e4f79b0d0db4796b6a8c4",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"r-6c9015eaf02e4f79b0d0db4796b6a8c4\",\"exit_code\":0,\"exited_at\":\"2026-12-17T21:26:45.784570327Z\",\"namespace\":\"composer-50d236fedde5\",\"status\":\"EXITED\",\"task_pid\":47862}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:45.866297+00:00",
+    "elapsed_seconds": 0.007249577000038698
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-50d236fedde5",
+      "tasks",
+      "delete",
+      "r-6c9015eaf02e4f79b0d0db4796b6a8c4"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:45.877985+00:00",
+    "elapsed_seconds": 0.012943673000336275
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-50d236fedde5",
+      "containers",
+      "delete",
+      "r-6c9015eaf02e4f79b0d0db4796b6a8c4"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:45.891029+00:00",
+    "elapsed_seconds": 0.0051927690001321025
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-5n8gkohe/runtimes/r-6c9015eaf02e4f79b0d0db4796b6a8c4/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:45.896304+00:00",
+    "elapsed_seconds": 0.0009567800007062033
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-5n8gkohe/runtimes/r-6c9015eaf02e4f79b0d0db4796b6a8c4/writable"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:26:45.897315+00:00",
+    "elapsed_seconds": 0.0007896980005170917
+  }
+]

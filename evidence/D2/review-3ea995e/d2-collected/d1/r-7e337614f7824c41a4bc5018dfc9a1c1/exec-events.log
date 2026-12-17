@@ -1,0 +1,3 @@
+2026-12-17 21:26:42.088745437 +0000 UTC composer-d94edc0f2144 /tasks/exec-added {"container_id":"r-7e337614f7824c41a4bc5018dfc9a1c1","exec_id":"work-r-7e337614f7824c41a4bc5018dfc9a1c1"}
+2026-12-17 21:26:42.107562245 +0000 UTC composer-d94edc0f2144 /tasks/exec-started {"container_id":"r-7e337614f7824c41a4bc5018dfc9a1c1","exec_id":"work-r-7e337614f7824c41a4bc5018dfc9a1c1","pid":46696}
+2026-12-17 21:26:42.422377759 +0000 UTC composer-d94edc0f2144 /tasks/exit {"container_id":"r-7e337614f7824c41a4bc5018dfc9a1c1","id":"work-r-7e337614f7824c41a4bc5018dfc9a1c1","pid":46696,"exited_at":{"seconds":1797542802,"nanos":422327217}}

@@ -1,0 +1,37 @@
+{
+  "namespace": "composer-d94edc0f2144",
+  "container_id": "r-11d0883fc4b740ba88c55b75da2a8dc6",
+  "exec_id": "work-r-11d0883fc4b740ba88c55b75da2a8dc6",
+  "argv": [
+    "/usr/bin/python3.12",
+    "-c",
+    "from pathlib import Path; p=Path(\"/work/probe\"); p.write_text(\"private-write\"); print(p.read_text())"
+  ],
+  "event_command": [
+    "ctr",
+    "events"
+  ],
+  "status": "CONFIRMED",
+  "client_exit_code": 0,
+  "observation": {
+    "namespace": "composer-d94edc0f2144",
+    "container_id": "r-11d0883fc4b740ba88c55b75da2a8dc6",
+    "exec_id": "work-r-11d0883fc4b740ba88c55b75da2a8dc6",
+    "pid": 45641,
+    "exit_code": 0,
+    "started": {
+      "container_id": "r-11d0883fc4b740ba88c55b75da2a8dc6",
+      "exec_id": "work-r-11d0883fc4b740ba88c55b75da2a8dc6",
+      "pid": 45641
+    },
+    "exit": {
+      "container_id": "r-11d0883fc4b740ba88c55b75da2a8dc6",
+      "id": "work-r-11d0883fc4b740ba88c55b75da2a8dc6",
+      "pid": 45641,
+      "exited_at": {
+        "seconds": 1797542797,
+        "nanos": 259483791
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+LIVE_STATE=/var/tmp/composer-d1-i4cos_0b
+REAL_DEPENDENCY_COMBINATIONS=6
+D2_LIVE_STATE=/var/tmp/composer-d2-5n8gkohe
+REVIEW_STATE=/var/tmp/composer-review-2f60_lr5
