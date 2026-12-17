@@ -1,0 +1,31 @@
+{
+  "base": {},
+  "one_factor_sweeps": {
+    "task_MB": [100, 1000, 5000],
+    "harness_MB": [10, 100, 1000],
+    "harness_files": [100, 10000, 100000],
+    "concurrency": [1, 10, 100, 1000],
+    "reuses_per_slot": [1, 10, 100],
+    "page_cache_hit_rate": [0, 0.5, 0.95, 1],
+    "harness_updates": [0, 1, 10],
+    "harness_access_fraction": [0.05, 0.5, 1]
+  },
+  "interaction_cases": [
+    {
+      "name": "1GB-harness-50MB-used-cold-file-pages",
+      "parameters": {"harness_MB": 1000, "harness_access_fraction": 0.05, "concurrency": 100, "reuses_per_slot": 10, "page_cache_hit_rate": 0}
+    },
+    {
+      "name": "1GB-harness-50MB-used-preverified-hypothesis",
+      "parameters": {"harness_MB": 1000, "harness_access_fraction": 0.05, "concurrency": 100, "reuses_per_slot": 10, "page_cache_hit_rate": 0, "trusted_preverified_hypothesis": 1}
+    },
+    {
+      "name": "tmpfs-and-perfect-shared-cache",
+      "parameters": {"materialization_disk_fraction": 0, "page_cache_hit_rate": 1, "materialized_cache_hit_rate": 1, "trusted_preverified_hypothesis": 1}
+    },
+    {
+      "name": "remote-artifact-cache-misses",
+      "parameters": {"artifact_cache_hit_rate": 0, "page_cache_hit_rate": 0}
+    }
+  ]
+}
