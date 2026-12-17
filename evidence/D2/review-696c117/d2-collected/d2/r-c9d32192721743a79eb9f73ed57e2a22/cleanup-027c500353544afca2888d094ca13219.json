@@ -1,0 +1,107 @@
+[
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-c9d32192721743a79eb9f73ed57e2a22    87396    STOPPED\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:08.987221+00:00",
+    "elapsed_seconds": 0.0049803080000856426
+  },
+  {
+    "argv": [
+      "/home/investigator/take-home-d2-696c117/.work/runtime-observer",
+      "--namespace",
+      "composer-0a87123de863",
+      "--id",
+      "r-c9d32192721743a79eb9f73ed57e2a22",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"r-c9d32192721743a79eb9f73ed57e2a22\",\"exit_code\":137,\"exited_at\":\"2026-12-17T21:43:08.926076759Z\",\"namespace\":\"composer-0a87123de863\",\"status\":\"EXITED\",\"task_pid\":87396}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:08.992334+00:00",
+    "elapsed_seconds": 0.004379791000246769
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "delete",
+      "r-c9d32192721743a79eb9f73ed57e2a22"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "time=\"2026-12-17T21:43:09Z\" level=warning msg=\"task r-c9d32192721743a79eb9f73ed57e2a22 exit with non-zero exit code 137\"\n",
+    "start_utc": "2026-12-17T21:43:08.998489+00:00",
+    "elapsed_seconds": 0.011937461998968502
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "containers",
+      "delete",
+      "r-c9d32192721743a79eb9f73ed57e2a22"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.010525+00:00",
+    "elapsed_seconds": 0.005246481001449865
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-i721en1y/runtimes/r-c9d32192721743a79eb9f73ed57e2a22/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.015885+00:00",
+    "elapsed_seconds": 0.00160787900131254
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-i721en1y/runtimes/r-c9d32192721743a79eb9f73ed57e2a22/writable"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.017561+00:00",
+    "elapsed_seconds": 0.0012117010010115337
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-i721en1y/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.021572+00:00",
+    "elapsed_seconds": 0.00274611900022137
+  },
+  {
+    "argv": [
+      "umount",
+      "/var/tmp/composer-d2-i721en1y/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.029316+00:00",
+    "elapsed_seconds": 0.0011021979989891406
+  }
+]

@@ -1,0 +1,1046 @@
+[
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d2-i721en1y/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "exit_code": 32,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.422305+00:00",
+    "elapsed_seconds": 0.0007155620005505625
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "erofs",
+      "-o",
+      "loop,ro,nosuid,nodev",
+      "/var/tmp/composer-d2-i721en1y/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs",
+      "/var/tmp/composer-d2-i721en1y/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.423069+00:00",
+    "elapsed_seconds": 0.0009350269992864924
+  },
+  {
+    "argv": [
+      "findmnt",
+      "--json",
+      "--mountpoint",
+      "/var/tmp/composer-d2-i721en1y/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04",
+      "--output",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/var/tmp/composer-d2-i721en1y/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04\",\n         \"source\": \"/dev/loop8\",\n         \"fstype\": \"erofs\",\n         \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.424053+00:00",
+    "elapsed_seconds": 0.0006657689991698135
+  },
+  {
+    "argv": [
+      "losetup",
+      "--json",
+      "--list",
+      "--output",
+      "NAME,BACK-FILE"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"loopdevices\": [\n      {\n         \"name\": \"/dev/loop1\",\n         \"back-file\": \"/var/tmp/composer-d1-ma__2md9/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop8\",\n         \"back-file\": \"/var/tmp/composer-d2-i721en1y/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop6\",\n         \"back-file\": \"/var/tmp/composer-d1-yojpzdq2/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop4\",\n         \"back-file\": \"/var/tmp/composer-review-hcusbvij/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop2\",\n         \"back-file\": \"/var/tmp/composer-d2-_0ntnzsg/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop0\",\n         \"back-file\": \"/var/tmp/composer-d1-ma__2md9/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop7\",\n         \"back-file\": \"/var/tmp/composer-d1-yojpzdq2/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop5\",\n         \"back-file\": \"/var/tmp/composer-review-hcusbvij/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop3\",\n         \"back-file\": \"/var/tmp/composer-d2-_0ntnzsg/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.424792+00:00",
+    "elapsed_seconds": 0.0005413069993664976
+  },
+  {
+    "argv": [
+      "mountpoint",
+      "-q",
+      "/var/tmp/composer-d2-i721en1y/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "exit_code": 32,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.546937+00:00",
+    "elapsed_seconds": 0.0006966439996176632
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "erofs",
+      "-o",
+      "loop,ro,nosuid,nodev",
+      "/var/tmp/composer-d2-i721en1y/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs",
+      "/var/tmp/composer-d2-i721en1y/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.547710+00:00",
+    "elapsed_seconds": 0.0008977749985206174
+  },
+  {
+    "argv": [
+      "findmnt",
+      "--json",
+      "--mountpoint",
+      "/var/tmp/composer-d2-i721en1y/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44",
+      "--output",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/var/tmp/composer-d2-i721en1y/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44\",\n         \"source\": \"/dev/loop9\",\n         \"fstype\": \"erofs\",\n         \"options\": \"ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.548670+00:00",
+    "elapsed_seconds": 0.0006292679991020123
+  },
+  {
+    "argv": [
+      "losetup",
+      "--json",
+      "--list",
+      "--output",
+      "NAME,BACK-FILE"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n   \"loopdevices\": [\n      {\n         \"name\": \"/dev/loop1\",\n         \"back-file\": \"/var/tmp/composer-d1-ma__2md9/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop8\",\n         \"back-file\": \"/var/tmp/composer-d2-i721en1y/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop6\",\n         \"back-file\": \"/var/tmp/composer-d1-yojpzdq2/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop4\",\n         \"back-file\": \"/var/tmp/composer-review-hcusbvij/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop2\",\n         \"back-file\": \"/var/tmp/composer-d2-_0ntnzsg/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop0\",\n         \"back-file\": \"/var/tmp/composer-d1-ma__2md9/blobs/sha256/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04.erofs\"\n      },{\n         \"name\": \"/dev/loop9\",\n         \"back-file\": \"/var/tmp/composer-d2-i721en1y/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop7\",\n         \"back-file\": \"/var/tmp/composer-d1-yojpzdq2/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop5\",\n         \"back-file\": \"/var/tmp/composer-review-hcusbvij/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      },{\n         \"name\": \"/dev/loop3\",\n         \"back-file\": \"/var/tmp/composer-d2-_0ntnzsg/blobs/sha256/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44.erofs\"\n      }\n   ]\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.549368+00:00",
+    "elapsed_seconds": 0.0005198060007387539
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "tmpfs",
+      "-o",
+      "size=64m,mode=0700",
+      "tmpfs",
+      "/var/tmp/composer-d2-i721en1y/runtimes/r-f3ba4b6ea9e843eb97df92be82be5a9d/writable"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.563560+00:00",
+    "elapsed_seconds": 0.000728603999959887
+  },
+  {
+    "argv": [
+      "mount",
+      "-t",
+      "overlay",
+      "overlay",
+      "-o",
+      "lowerdir=/var/tmp/composer-d2-i721en1y/lowers/399a17b3180e4e4cc7b61842729a0588b60754290b062dfaeebfbe72c1119c44:/var/tmp/composer-d2-i721en1y/lowers/5df055864485f722634a9dc33cd00b9b60c58543c6fd984f98baa40fc33f7c04,upperdir=/var/tmp/composer-d2-i721en1y/runtimes/r-f3ba4b6ea9e843eb97df92be82be5a9d/writable/upper,workdir=/var/tmp/composer-d2-i721en1y/runtimes/r-f3ba4b6ea9e843eb97df92be82be5a9d/writable/work",
+      "/var/tmp/composer-d2-i721en1y/runtimes/r-f3ba4b6ea9e843eb97df92be82be5a9d/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.564401+00:00",
+    "elapsed_seconds": 0.0006145179995655781
+  },
+  {
+    "argv": [
+      "runc",
+      "spec",
+      "--bundle",
+      "/var/tmp/composer-d2-i721en1y/runtimes/r-f3ba4b6ea9e843eb97df92be82be5a9d"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.565090+00:00",
+    "elapsed_seconds": 0.0014725830005772877
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "namespaces",
+      "create",
+      "composer-0a87123de863"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "ctr: namespace \"composer-0a87123de863\": already exists\n",
+    "start_utc": "2026-12-17T21:43:09.566988+00:00",
+    "elapsed_seconds": 0.004002280000349856
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "run",
+      "--config",
+      "/var/tmp/composer-d2-i721en1y/runtimes/r-f3ba4b6ea9e843eb97df92be82be5a9d/config.json",
+      "--detach",
+      "--null-io",
+      "r-f3ba4b6ea9e843eb97df92be82be5a9d"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.572990+00:00",
+    "elapsed_seconds": 0.03739876400140929
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "containers",
+      "info",
+      "r-f3ba4b6ea9e843eb97df92be82be5a9d"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n    \"ID\": \"r-f3ba4b6ea9e843eb97df92be82be5a9d\",\n    \"Labels\": null,\n    \"Image\": \"\",\n    \"Runtime\": {\n        \"Name\": \"io.containerd.runc.v2\",\n        \"Options\": {\n            \"type_url\": \"containerd.runc.v1.Options\"\n        }\n    },\n    \"SnapshotKey\": \"\",\n    \"Snapshotter\": \"\",\n    \"CreatedAt\": \"2026-12-17T21:43:09.578214718Z\",\n    \"UpdatedAt\": \"2026-12-17T21:43:09.578214718Z\",\n    \"Extensions\": {},\n    \"SandboxID\": \"\",\n    \"Spec\": {\n        \"ociVersion\": \"1.2.1\",\n        \"process\": {\n            \"user\": {\n                \"uid\": 65534,\n                \"gid\": 65534\n            },\n            \"args\": [\n                \"/usr/bin/python3.12\",\n                \"-c\",\n                \"import signal,time,pathlib;signal.signal(signal.SIGTERM,signal.SIG_IGN);pathlib.Path('/work/ignore-ready').write_text('ready');time.sleep(20)\"\n            ],\n            \"env\": [\n                \"PATH=/usr/bin:/bin\",\n                \"PYTHONPATH=/opt/harness/site-packages:/opt/task\",\n                \"PYTHONDONTWRITEBYTECODE=1\",\n                \"HOME=/work\",\n                \"TMPDIR=/tmp\"\n            ],\n            \"cwd\": \"/work\",\n            \"capabilities\": {},\n            \"rlimits\": [\n                {\n                    \"type\": \"RLIMIT_NOFILE\",\n                    \"hard\": 1024,\n                    \"soft\": 1024\n                }\n            ],\n            \"noNewPrivileges\": true\n        },\n        \"root\": {\n            \"path\": \"/var/tmp/composer-d2-i721en1y/runtimes/r-f3ba4b6ea9e843eb97df92be82be5a9d/root\"\n        },\n        \"hostname\": \"runc\",\n        \"mounts\": [\n            {\n                \"destination\": \"/proc\",\n                \"type\": \"proc\",\n                \"source\": \"proc\"\n            },\n            {\n                \"destination\": \"/dev\",\n                \"type\": \"tmpfs\",\n                \"source\": \"tmpfs\",\n                \"options\": [\n                    \"nosuid\",\n                    \"strictatime\",\n                    \"mode=755\",\n                    \"size=65536k\"\n                ]\n            },\n            {\n                \"destination\": \"/dev/pts\",\n                \"type\": \"devpts\",\n                \"source\": \"devpts\",\n                \"options\": [\n                    \"nosuid\",\n                    \"noexec\",\n                    \"newinstance\",\n                    \"ptmxmode=0666\",\n                    \"mode=0620\",\n                    \"gid=5\"\n                ]\n            },\n            {\n                \"destination\": \"/dev/shm\",\n                \"type\": \"tmpfs\",\n                \"source\": \"shm\",\n                \"options\": [\n                    \"nosuid\",\n                    \"noexec\",\n                    \"nodev\",\n                    \"mode=1777\",\n                    \"size=65536k\"\n                ]\n            },\n            {\n                \"destination\": \"/dev/mqueue\",\n                \"type\": \"mqueue\",\n                \"source\": \"mqueue\",\n                \"options\": [\n                    \"nosuid\",\n                    \"noexec\",\n                    \"nodev\"\n                ]\n            },\n            {\n                \"destination\": \"/sys\",\n                \"type\": \"sysfs\",\n                \"source\": \"sysfs\",\n                \"options\": [\n                    \"nosuid\",\n                    \"noexec\",\n                    \"nodev\",\n                    \"ro\"\n                ]\n            },\n            {\n                \"destination\": \"/sys/fs/cgroup\",\n                \"type\": \"cgroup\",\n                \"source\": \"cgroup\",\n                \"options\": [\n                    \"nosuid\",\n                    \"noexec\",\n                    \"nodev\",\n                    \"relatime\",\n                    \"ro\"\n                ]\n            }\n        ],\n        \"linux\": {\n            \"resources\": {\n                \"memory\": {\n                    \"limit\": 268435456,\n                    \"swap\": 268435456\n                },\n                \"cpu\": {\n                    \"quota\": 100000,\n                    \"period\": 100000\n                },\n                \"pids\": {\n                    \"limit\": 64\n                }\n            },\n            \"cgroupsPath\": \"/composer-0a87123de863/r-f3ba4b6ea9e843eb97df92be82be5a9d\",\n            \"namespaces\": [\n                {\n                    \"type\": \"pid\"\n                },\n                {\n                    \"type\": \"network\"\n                },\n                {\n                    \"type\": \"ipc\"\n                },\n                {\n                    \"type\": \"uts\"\n                },\n                {\n                    \"type\": \"mount\"\n                },\n                {\n                    \"type\": \"cgroup\"\n                }\n            ],\n            \"seccomp\": {\n                \"defaultAction\": \"SCMP_ACT_ERRNO\",\n                \"architectures\": [\n                    \"SCMP_ARCH_ARM\",\n                    \"SCMP_ARCH_AARCH64\"\n                ],\n                \"syscalls\": [\n                    {\n                        \"names\": [\n                            \"accept\",\n                            \"accept4\",\n                            \"access\",\n                            \"adjtimex\",\n                            \"alarm\",\n                            \"bind\",\n                            \"brk\",\n                            \"cachestat\",\n                            \"capget\",\n                            \"capset\",\n                            \"chdir\",\n                            \"chmod\",\n                            \"chown\",\n                            \"chown32\",\n                            \"clock_adjtime\",\n                            \"clock_adjtime64\",\n                            \"clock_getres\",\n                            \"clock_getres_time64\",\n                            \"clock_gettime\",\n                            \"clock_gettime64\",\n                            \"clock_nanosleep\",\n                            \"clock_nanosleep_time64\",\n                            \"close\",\n                            \"close_range\",\n                            \"connect\",\n                            \"copy_file_range\",\n                            \"creat\",\n                            \"dup\",\n                            \"dup2\",\n                            \"dup3\",\n                            \"epoll_create\",\n                            \"epoll_create1\",\n                            \"epoll_ctl\",\n                            \"epoll_ctl_old\",\n                            \"epoll_pwait\",\n                            \"epoll_pwait2\",\n                            \"epoll_wait\",\n                            \"epoll_wait_old\",\n                            \"eventfd\",\n                            \"eventfd2\",\n                            \"execve\",\n                            \"execveat\",\n                            \"exit\",\n                            \"exit_group\",\n                            \"faccessat\",\n                            \"faccessat2\",\n                            \"fadvise64\",\n                            \"fadvise64_64\",\n                            \"fallocate\",\n                            \"fanotify_mark\",\n                            \"fchdir\",\n                            \"fchmod\",\n                            \"fchmodat\",\n                            \"fchmodat2\",\n                            \"fchown\",\n                            \"fchown32\",\n                            \"fchownat\",\n                            \"fcntl\",\n                            \"fcntl64\",\n                            \"fdatasync\",\n                            \"fgetxattr\",\n                            \"flistxattr\",\n                            \"flock\",\n                            \"fork\",\n                            \"fremovexattr\",\n                            \"fsetxattr\",\n                            \"fstat\",\n                            \"fstat64\",\n                            \"fstatat64\",\n                            \"fstatfs\",\n                            \"fstatfs64\",\n                            \"fsync\",\n                            \"ftruncate\",\n                            \"ftruncate64\",\n                            \"futex\",\n                            \"futex_requeue\",\n                            \"futex_time64\",\n                            \"futex_wait\",\n                            \"futex_waitv\",\n                            \"futex_wake\",\n                            \"futimesat\",\n                            \"getcpu\",\n                            \"getcwd\",\n                            \"getdents\",\n                            \"getdents64\",\n                            \"getegid\",\n                            \"getegid32\",\n                            \"geteuid\",\n                            \"geteuid32\",\n                            \"getgid\",\n                            \"getgid32\",\n                            \"getgroups\",\n                            \"getgroups32\",\n                            \"getitimer\",\n                            \"getpeername\",\n                            \"getpgid\",\n                            \"getpgrp\",\n                            \"getpid\",\n                            \"getppid\",\n                            \"getpriority\",\n                            \"getrandom\",\n                            \"getresgid\",\n                            \"getresgid32\",\n                            \"getresuid\",\n                            \"getresuid32\",\n                            \"getrlimit\",\n                            \"get_robust_list\",\n                            \"getrusage\",\n                            \"getsid\",\n                            \"getsockname\",\n                            \"getsockopt\",\n                            \"get_thread_area\",\n                            \"gettid\",\n                            \"gettimeofday\",\n                            \"getuid\",\n                            \"getuid32\",\n                            \"getxattr\",\n                            \"getxattrat\",\n                            \"inotify_add_watch\",\n                            \"inotify_init\",\n                            \"inotify_init1\",\n                            \"inotify_rm_watch\",\n                            \"io_cancel\",\n                            \"ioctl\",\n                            \"io_destroy\",\n                            \"io_getevents\",\n                            \"io_pgetevents\",\n                            \"io_pgetevents_time64\",\n                            \"ioprio_get\",\n                            \"ioprio_set\",\n                            \"io_setup\",\n                            \"io_submit\",\n                            \"ipc\",\n                            \"kill\",\n                            \"landlock_add_rule\",\n                            \"landlock_create_ruleset\",\n                            \"landlock_restrict_self\",\n                            \"lchown\",\n                            \"lchown32\",\n                            \"lgetxattr\",\n                            \"link\",\n                            \"linkat\",\n                            \"listen\",\n                            \"listmount\",\n                            \"listxattr\",\n                            \"listxattrat\",\n                            \"llistxattr\",\n                            \"_llseek\",\n                            \"lremovexattr\",\n                            \"lseek\",\n                            \"lsetxattr\",\n                            \"lsm_get_self_attr\",\n                            \"lsm_list_modules\",\n                            \"lsm_set_self_attr\",\n                            \"lstat\",\n                            \"lstat64\",\n                            \"madvise\",\n                            \"membarrier\",\n                            \"memfd_create\",\n                            \"memfd_secret\",\n                            \"mincore\",\n                            \"mkdir\",\n                            \"mkdirat\",\n                            \"mknod\",\n                            \"mknodat\",\n                            \"mlock\",\n                            \"mlock2\",\n                            \"mlockall\",\n                            \"map_shadow_stack\",\n                            \"mmap\",\n                            \"mmap2\",\n                            \"mprotect\",\n                            \"mq_getsetattr\",\n                            \"mq_notify\",\n                            \"mq_open\",\n                            \"mq_timedreceive\",\n                            \"mq_timedreceive_time64\",\n                            \"mq_timedsend\",\n                            \"mq_timedsend_time64\",\n                            \"mq_unlink\",\n                            \"mremap\",\n                            \"mseal\",\n                            \"msgctl\",\n                            \"msgget\",\n                            \"msgrcv\",\n                            \"msgsnd\",\n                            \"msync\",\n                            \"munlock\",\n                            \"munlockall\",\n                            \"munmap\",\n                            \"name_to_handle_at\",\n                            \"nanosleep\",\n                            \"newfstatat\",\n                            \"_newselect\",\n                            \"open\",\n                            \"openat\",\n                            \"openat2\",\n                            \"pause\",\n                            \"pidfd_open\",\n                            \"pidfd_send_signal\",\n                            \"pipe\",\n                            \"pipe2\",\n                            \"pkey_alloc\",\n                            \"pkey_free\",\n                            \"pkey_mprotect\",\n                            \"poll\",\n                            \"ppoll\",\n                            \"ppoll_time64\",\n                            \"prctl\",\n                            \"pread64\",\n                            \"preadv\",\n                            \"preadv2\",\n                            \"prlimit64\",\n                            \"process_mrelease\",\n                            \"pselect6\",\n                            \"pselect6_time64\",\n                            \"pwrite64\",\n                            \"pwritev\",\n                            \"pwritev2\",\n                            \"read\",\n                            \"readahead\",\n                            \"readlink\",\n                            \"readlinkat\",\n                            \"readv\",\n                            \"recv\",\n                            \"recvfrom\",\n                            \"recvmmsg\",\n                            \"recvmmsg_time64\",\n                            \"recvmsg\",\n                            \"remap_file_pages\",\n                            \"removexattr\",\n                            \"removexattrat\",\n                            \"rename\",\n                            \"renameat\",\n                            \"renameat2\",\n                            \"restart_syscall\",\n                            \"rmdir\",\n                            \"rseq\",\n                            \"rt_sigaction\",\n                            \"rt_sigpending\",\n                            \"rt_sigprocmask\",\n                            \"rt_sigqueueinfo\",\n                            \"rt_sigreturn\",\n                            \"rt_sigsuspend\",\n                            \"rt_sigtimedwait\",\n                            \"rt_sigtimedwait_time64\",\n                            \"rt_tgsigqueueinfo\",\n                            \"sched_getaffinity\",\n                            \"sched_getattr\",\n                            \"sched_getparam\",\n                            \"sched_get_priority_max\",\n                            \"sched_get_priority_min\",\n                            \"sched_getscheduler\",\n                            \"sched_rr_get_interval\",\n                            \"sched_rr_get_interval_time64\",\n                            \"sched_setaffinity\",\n                            \"sched_setattr\",\n                            \"sched_setparam\",\n                            \"sched_setscheduler\",\n                            \"sched_yield\",\n                            \"seccomp\",\n                            \"select\",\n                            \"semctl\",\n                            \"semget\",\n                            \"semop\",\n                            \"semtimedop\",\n                            \"semtimedop_time64\",\n                            \"send\",\n                            \"sendfile\",\n                            \"sendfile64\",\n                            \"sendmmsg\",\n                            \"sendmsg\",\n                            \"sendto\",\n                            \"setfsgid\",\n                            \"setfsgid32\",\n                            \"setfsuid\",\n                            \"setfsuid32\",\n                            \"setgid\",\n                            \"setgid32\",\n                            \"setgroups\",\n                            \"setgroups32\",\n                            \"setitimer\",\n                            \"setpgid\",\n                            \"setpriority\",\n                            \"setregid\",\n                            \"setregid32\",\n                            \"setresgid\",\n                            \"setresgid32\",\n                            \"setresuid\",\n                            \"setresuid32\",\n                            \"setreuid\",\n                            \"setreuid32\",\n                            \"setrlimit\",\n                            \"set_robust_list\",\n                            \"setsid\",\n                            \"setsockopt\",\n                            \"set_thread_area\",\n                            \"set_tid_address\",\n                            \"setuid\",\n                            \"setuid32\",\n                            \"setxattr\",\n                            \"setxattrat\",\n                            \"shmat\",\n                            \"shmctl\",\n                            \"shmdt\",\n                            \"shmget\",\n                            \"shutdown\",\n                            \"sigaltstack\",\n                            \"signalfd\",\n                            \"signalfd4\",\n                            \"sigprocmask\",\n                            \"sigreturn\",\n                            \"socketcall\",\n                            \"socketpair\",\n                            \"splice\",\n                            \"stat\",\n                            \"stat64\",\n                            \"statfs\",\n                            \"statfs64\",\n                            \"statmount\",\n                            \"statx\",\n                            \"symlink\",\n                            \"symlinkat\",\n                            \"sync\",\n                            \"sync_file_range\",\n                            \"syncfs\",\n                            \"sysinfo\",\n                            \"tee\",\n                            \"tgkill\",\n                            \"time\",\n                            \"timer_create\",\n                            \"timer_delete\",\n                            \"timer_getoverrun\",\n                            \"timer_gettime\",\n                            \"timer_gettime64\",\n                            \"timer_settime\",\n                            \"timer_settime64\",\n                            \"timerfd_create\",\n                            \"timerfd_gettime\",\n                            \"timerfd_gettime64\",\n                            \"timerfd_settime\",\n                            \"timerfd_settime64\",\n                            \"times\",\n                            \"tkill\",\n                            \"truncate\",\n                            \"truncate64\",\n                            \"ugetrlimit\",\n                            \"umask\",\n                            \"uname\",\n                            \"unlink\",\n                            \"unlinkat\",\n                            \"uretprobe\",\n                            \"utime\",\n                            \"utimensat\",\n                            \"utimensat_time64\",\n                            \"utimes\",\n                            \"vfork\",\n                            \"vmsplice\",\n                            \"wait4\",\n                            \"waitid\",\n                            \"waitpid\",\n                            \"write\",\n                            \"writev\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\"\n                    },\n                    {\n                        \"names\": [\n                            \"socket\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 40,\n                                \"op\": \"SCMP_CMP_NE\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"personality\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 0,\n                                \"op\": \"SCMP_CMP_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"personality\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 8,\n                                \"op\": \"SCMP_CMP_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"personality\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 131072,\n                                \"op\": \"SCMP_CMP_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"personality\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 131080,\n                                \"op\": \"SCMP_CMP_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"personality\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 4294967295,\n                                \"op\": \"SCMP_CMP_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"process_vm_readv\",\n                            \"process_vm_writev\",\n                            \"ptrace\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\"\n                    },\n                    {\n                        \"names\": [\n                            \"arm_fadvise64_64\",\n                            \"arm_sync_file_range\",\n                            \"sync_file_range2\",\n                            \"breakpoint\",\n                            \"cacheflush\",\n                            \"set_tls\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\"\n                    },\n                    {\n                        \"names\": [\n                            \"clone\"\n                        ],\n                        \"action\": \"SCMP_ACT_ALLOW\",\n                        \"args\": [\n                            {\n                                \"index\": 0,\n                                \"value\": 2114060288,\n                                \"op\": \"SCMP_CMP_MASKED_EQ\"\n                            }\n                        ]\n                    },\n                    {\n                        \"names\": [\n                            \"clone3\"\n                        ],\n                        \"action\": \"SCMP_ACT_ERRNO\",\n                        \"errnoRet\": 38\n                    }\n                ]\n            },\n            \"maskedPaths\": [\n                \"/proc/acpi\",\n                \"/proc/asound\",\n                \"/proc/kcore\",\n                \"/proc/keys\",\n                \"/proc/latency_stats\",\n                \"/proc/timer_list\",\n                \"/proc/timer_stats\",\n                \"/proc/sched_debug\",\n                \"/sys/firmware\",\n                \"/proc/scsi\"\n            ],\n            \"readonlyPaths\": [\n                \"/proc/bus\",\n                \"/proc/fs\",\n                \"/proc/irq\",\n                \"/proc/sys\",\n                \"/proc/sysrq-trigger\"\n            ]\n        }\n    }\n}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.673181+00:00",
+    "elapsed_seconds": 0.0051213949991506524
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.678795+00:00",
+    "elapsed_seconds": 0.003992445999756455
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "kill",
+      "--signal",
+      "SIGTERM",
+      "--all",
+      "r-f3ba4b6ea9e843eb97df92be82be5a9d"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.682983+00:00",
+    "elapsed_seconds": 0.00656385199908982
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.689734+00:00",
+    "elapsed_seconds": 0.0041612839995650575
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.727302+00:00",
+    "elapsed_seconds": 0.004238702998918598
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.761820+00:00",
+    "elapsed_seconds": 0.004344790000686771
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.796435+00:00",
+    "elapsed_seconds": 0.00410582400036219
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.832155+00:00",
+    "elapsed_seconds": 0.004264871000486892
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.867011+00:00",
+    "elapsed_seconds": 0.004345539999121684
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.904139+00:00",
+    "elapsed_seconds": 0.004184993000308168
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.941305+00:00",
+    "elapsed_seconds": 0.00404794800124364
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:09.975625+00:00",
+    "elapsed_seconds": 0.0043451229994389
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.012909+00:00",
+    "elapsed_seconds": 0.005876414999875124
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.053131+00:00",
+    "elapsed_seconds": 0.004826260999834631
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.092023+00:00",
+    "elapsed_seconds": 0.004494752000027802
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.130329+00:00",
+    "elapsed_seconds": 0.004264328999852296
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.168408+00:00",
+    "elapsed_seconds": 0.004259244999047951
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.204807+00:00",
+    "elapsed_seconds": 0.004501626999626751
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.242310+00:00",
+    "elapsed_seconds": 0.0043150799992872635
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.278340+00:00",
+    "elapsed_seconds": 0.00444904199866869
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.313323+00:00",
+    "elapsed_seconds": 0.004100698999536689
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.348552+00:00",
+    "elapsed_seconds": 0.004620756000804249
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.383651+00:00",
+    "elapsed_seconds": 0.004334330998972291
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.422138+00:00",
+    "elapsed_seconds": 0.004768467000758392
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.461969+00:00",
+    "elapsed_seconds": 0.004258828999809339
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.501263+00:00",
+    "elapsed_seconds": 0.004257245000189869
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.537737+00:00",
+    "elapsed_seconds": 0.0044666249996225815
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.575994+00:00",
+    "elapsed_seconds": 0.004480542998862802
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.610968+00:00",
+    "elapsed_seconds": 0.004504627000642358
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.646058+00:00",
+    "elapsed_seconds": 0.0040976990003400715
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.681343+00:00",
+    "elapsed_seconds": 0.0040276550007547485
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.718298+00:00",
+    "elapsed_seconds": 0.004212867999740411
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.756322+00:00",
+    "elapsed_seconds": 0.0045616289989993675
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.795315+00:00",
+    "elapsed_seconds": 0.004408873999636853
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.832994+00:00",
+    "elapsed_seconds": 0.004200535000563832
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.867516+00:00",
+    "elapsed_seconds": 0.004196410000076867
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.905905+00:00",
+    "elapsed_seconds": 0.004447875000550994
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.944639+00:00",
+    "elapsed_seconds": 0.003867400999297388
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:10.981822+00:00",
+    "elapsed_seconds": 0.004908263999823248
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.019868+00:00",
+    "elapsed_seconds": 0.007183618999988539
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.060318+00:00",
+    "elapsed_seconds": 0.004675382000641548
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.097407+00:00",
+    "elapsed_seconds": 0.005515863998880377
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.135309+00:00",
+    "elapsed_seconds": 0.004602754001098219
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.172091+00:00",
+    "elapsed_seconds": 0.004911513000479317
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.211738+00:00",
+    "elapsed_seconds": 0.0048280949995387346
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.250034+00:00",
+    "elapsed_seconds": 0.004977055999916047
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.287947+00:00",
+    "elapsed_seconds": 0.0050597250010469
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.328114+00:00",
+    "elapsed_seconds": 0.0061588820008182665
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.368213+00:00",
+    "elapsed_seconds": 0.005136645000675344
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.405518+00:00",
+    "elapsed_seconds": 0.0052749819988093805
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.444671+00:00",
+    "elapsed_seconds": 0.004915514000458643
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.483975+00:00",
+    "elapsed_seconds": 0.005054059000030975
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.524017+00:00",
+    "elapsed_seconds": 0.004745342001115205
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.559673+00:00",
+    "elapsed_seconds": 0.004577879000862595
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.597911+00:00",
+    "elapsed_seconds": 0.004629713001122582
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.635331+00:00",
+    "elapsed_seconds": 0.004418582999278442
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.672145+00:00",
+    "elapsed_seconds": 0.005328482999175321
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "kill",
+      "--signal",
+      "SIGKILL",
+      "--all",
+      "r-f3ba4b6ea9e843eb97df92be82be5a9d"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.709908+00:00",
+    "elapsed_seconds": 0.007985432999703335
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-0a87123de863",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-f3ba4b6ea9e843eb97df92be82be5a9d    88031    STOPPED\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.718262+00:00",
+    "elapsed_seconds": 0.004403666000143858
+  },
+  {
+    "argv": [
+      "/home/investigator/take-home-d2-696c117/.work/runtime-observer",
+      "--namespace",
+      "composer-0a87123de863",
+      "--id",
+      "r-f3ba4b6ea9e843eb97df92be82be5a9d",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"r-f3ba4b6ea9e843eb97df92be82be5a9d\",\"exit_code\":137,\"exited_at\":\"2026-12-17T21:43:11.717619717Z\",\"namespace\":\"composer-0a87123de863\",\"status\":\"EXITED\",\"task_pid\":88031}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:11.726964+00:00",
+    "elapsed_seconds": 0.0041289079999842215
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "argv": [
+      "/home/investigator/take-home-d2-696c117/.work/runtime-observer",
+      "--namespace",
+      "composer-0a87123de863",
+      "--id",
+      "r-c9d32192721743a79eb9f73ed57e2a22",
+      "--timeout",
+      "30s",
+      "wait"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"container_id\":\"r-c9d32192721743a79eb9f73ed57e2a22\",\"exit_code\":137,\"exited_at\":\"2026-12-17T21:43:08.926076759Z\",\"namespace\":\"composer-0a87123de863\",\"status\":\"EXITED\",\"task_pid\":87396}\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:43:08.958099+00:00",
+    "elapsed_seconds": 0.004812469000171404
+  }
+]
