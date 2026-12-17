@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "fsck.erofs",
+    "/var/tmp/composer-review-hgy43fao/build-qgsblojy/image.erofs"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

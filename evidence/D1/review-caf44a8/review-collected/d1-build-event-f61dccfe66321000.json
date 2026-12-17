@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "fsck.erofs",
+    "/var/tmp/composer-d1-jlei2pv5/build-ow0h1ibs/image.erofs"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

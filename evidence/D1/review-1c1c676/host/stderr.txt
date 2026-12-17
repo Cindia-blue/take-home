@@ -1,0 +1,30 @@
+test_no_overwrite_and_invalid_manifest (test_artifacts.ArtifactTests.test_no_overwrite_and_invalid_manifest) ... ok
+test_reject_escape_and_malformed (test_artifacts.ArtifactTests.test_reject_escape_and_malformed) ... ok
+test_roundtrip_and_content_change (test_artifacts.ArtifactTests.test_roundtrip_and_content_change) ... ok
+test_staging_preserves_owner_mode_without_following_links (test_artifacts.ArtifactTests.test_staging_preserves_owner_mode_without_following_links) ... ok
+test_oci_digests_and_layer_reuse (test_baselines.Baselines.test_oci_digests_and_layer_reuse) ... ok
+test_runtime_permissions_and_no_cap_all (test_baselines.Baselines.test_runtime_permissions_and_no_cap_all) ... ok
+test_cleanup_releases_only_own_refs (test_catalog.CatalogTests.test_cleanup_releases_only_own_refs) ... ok
+test_lock_acquisition_is_bounded (test_catalog.CatalogTests.test_lock_acquisition_is_bounded) ... ok
+test_references_idempotence_unknown (test_catalog.CatalogTests.test_references_idempotence_unknown) ... ok
+test_index_group_counts (test_fixtures.Fixtures.test_index_group_counts) ... ok
+test_lock (test_fixtures.Fixtures.test_lock) ... ok
+test_zip_escape (test_fixtures.Fixtures.test_zip_escape) ... ok
+test_a_dependency_pass_failure_and_retry (test_live_d1.LiveD1.test_a_dependency_pass_failure_and_retry) ... skipped 'NOT RUN: set COMPOSER_LIVE=1 on dedicated root Linux VM'
+test_b_missing_and_incompatible_before_launch (test_live_d1.LiveD1.test_b_missing_and_incompatible_before_launch) ... skipped 'NOT RUN: set COMPOSER_LIVE=1 on dedicated root Linux VM'
+test_c_corruption_rejected_before_launch (test_live_d1.LiveD1.test_c_corruption_rejected_before_launch) ... skipped 'NOT RUN: set COMPOSER_LIVE=1 on dedicated root Linux VM'
+test_d_unknown_retains_reservation_without_side_effect (test_live_d1.LiveD1.test_d_unknown_retains_reservation_without_side_effect) ... skipped 'NOT RUN: set COMPOSER_LIVE=1 on dedicated root Linux VM'
+test_e_all_six_dependency_combinations (test_live_d1.LiveD1.test_e_all_six_dependency_combinations) ... skipped 'NOT RUN: set COMPOSER_LIVE=1 on dedicated root Linux VM'
+test_a_confirmed_0_1_7_42 (test_live_review.ReviewControls.test_a_confirmed_0_1_7_42) ... skipped 'NOT RUN: dedicated privileged Linux required'
+test_b_missing_executable_unknown (test_live_review.ReviewControls.test_b_missing_executable_unknown) ... skipped 'NOT RUN: dedicated privileged Linux required'
+test_c_client_rpc_failure_unknown (test_live_review.ReviewControls.test_c_client_rpc_failure_unknown) ... skipped 'NOT RUN: dedicated privileged Linux required'
+test_d_same_abi_override_rejected (test_live_review.ReviewControls.test_d_same_abi_override_rejected) ... skipped 'NOT RUN: dedicated privileged Linux required'
+test_ancestor_and_symlink_policy (test_policy_execution.PolicyExecution.test_ancestor_and_symlink_policy) ... ok
+test_exact_event_identity (test_policy_execution.PolicyExecution.test_exact_event_identity) ... ok
+test_forbidden_harness_publish (test_policy_execution.PolicyExecution.test_forbidden_harness_publish) ... ok
+test_harness_root_xattr_rejected (test_policy_execution.PolicyExecution.test_harness_root_xattr_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.096s
+
+OK (skipped=9)

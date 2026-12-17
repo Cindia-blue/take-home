@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T21:13:09.036862+00:00",
+  "end_utc": "2026-12-17T21:13:09.159903+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home-review-caf44a8 && sudo python3 .work/collect.py",
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "python3: can't open file '/home/investigator/take-home-review-caf44a8/.work/collect.py': [Errno 2] No such file or directory\n"
+}

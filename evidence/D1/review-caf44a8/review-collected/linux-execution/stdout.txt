@@ -1,0 +1,3 @@
+LIVE_STATE=/var/tmp/composer-d1-jlei2pv5
+REAL_DEPENDENCY_COMBINATIONS=6
+REVIEW_STATE=/var/tmp/composer-review-hgy43fao

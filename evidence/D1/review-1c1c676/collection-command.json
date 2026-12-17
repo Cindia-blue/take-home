@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T21:14:09.723200+00:00",
+  "end_utc": "2026-12-17T21:14:10.119647+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home-review-1c1c676 && sudo python3 collect-evidence.py",
+  "exit_code": 0,
+  "stdout": "/home/investigator/take-home-review-1c1c676/.work/review-collected\n",
+  "stderr": ""
+}
