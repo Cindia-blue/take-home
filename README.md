@@ -215,3 +215,94 @@ failed due to a missing default measurement path; its failure and cleaned core
 resources are retained, and the successful run explicitly passes --measurements.
 V3 was executed and visually checked by the implementation task; no new
 independent Reviewer acceptance is claimed for this recording.
+
+## 复现指南（中文摘要）
+
+### 1. 真实原型
+
+环境要求：ARM64 Linux、Python 3.12、EROFS、OverlayFS、containerd 及 root 权限；完整依赖见前文。请使用新的输出目录。
+
+    sudo python3 tools/prepare_fixtures.py \
+      --output .work/fixtures --tasks 3 --harnesses 2 \
+      --shared-input-files
+
+    sh runtime_adapter/build.sh
+
+    sudo python3 demo/final.py \
+      --work-dir .work/fresh-demo \
+      --fixtures .work/fixtures --pause-seconds 3
+
+### 2. 规模模拟
+
+无需 VM、容器或 root 权限；使用 Python 3.12 标准库。
+
+    python3 -m composer simulate scale \
+      --tasks 1000 --harnesses 10 --repeats 1 \
+      --profile reference-cost-proxies \
+      --output .work/simulation/scale.json
+
+### 3. 文件系统成本模拟
+
+    python3 -m composer simulate filesystem \
+      --base-only --set harness_MB=1000 \
+      --set concurrency=100 \
+      --output .work/simulation/filesystem.json
+
+再次使用同一输出文件时需要显式 --force；历史测量和模型结果不会默认被覆盖。
+
+## Demo 与交付物
+
+- 演示视频：[V2 真实原型与测量结果](output/demo/v2-a7828b0/live.mp4)；[V3 真实原型与两个模拟器](output/demo/v3-fbde61e/live.mp4)。
+- 技术报告：[两页 Technical Memo](output/pdf/technical-memo.pdf)。
+- Benchmark 结果：[实测汇总与证据目录](evidence/Benchmark/ace62ac/summary.json)。
+- 独立验收：[原最小版本验收报告](evidence/independent/FINAL_ACCEPTANCE.md)。该历史 PASS 不自动涵盖后续 CLI 和新视频，后续执行证据见各自目录。
+
+真实原型完成了 5 次初始独立 EROFS 组件构建，支持 6 种逻辑组合；后续 Harness 更新另增加 1 次构建。已验证代表性组合的真实运行、并发隔离、独立更新、版本固定和安全清理，不表示全部 6 种组合均实际执行。
+
+## 实验结果
+
+### 真实测量
+
+每种方法 3 个有效样本，另有 1 次排除的预热；本地输入已准备，未控制 Host Page Cache，未测真正冷缓存。Dynamic 是本项目的离线安装模型，不是 Runta 生产系统或标准 OCI 实测。
+
+| 指标 | Dynamic Loading 模型 | EROFS |
+|---|---:|---:|
+| 启动：请求至就绪 | 0.482s | 0.456s |
+| 初始构建／准备 | 0.057s | 0.254s |
+| 初始不可变输入空间 | 44.9MiB | 39.4MiB |
+| Task 更新 | 34.93ms | 231.13ms |
+| Harness 更新（plugin-only） | 0.107ms | 24.18ms |
+
+EROFS 减少了运行时依赖准备，但增加了构建、校验及挂载成本。目前没有证据表明其具有显著的整体性能优势。空间统计不含 catalog 和运行时私有状态；Dynamic 包含 installer/wheels，不能据此宣称通用去重优势。
+
+### 模拟结果
+
+| 场景 | 主要发现 |
+|---|---|
+| 1,000 Tasks × 10 Harnesses | 1,010 个独立组件支持 10,000 种逻辑组合，不是实际运行容量 |
+| 10,000 次模拟启动 | 在参考成本假设下，EROFS 相比 Dynamic 模型的累计成本降低约 1.1% |
+| 1GB Harness，1,000 次模拟启动 | 重复完整校验可能抵消避免物化的收益 |
+| 假设复用校验结果 | EROFS 成本可接近共享预解包及 Lazy 方案 |
+
+模拟结果是条件性成本推算，不是真实大规模性能测量；校验复用尚未实现。文件系统阶段参数均是假设，部分 Baseline 前期准备及更新 CPU 未建模；串行预算不是实际耗时或吞吐量。
+
+## 主要 Trade-offs
+
+| 收益 | 代价 |
+|---|---|
+| M+N 独立组件构建 | 组件兼容性约束 |
+| EROFS 直接挂载，避免完整解包 | 镜像构建及挂载成本 |
+| 共享不可变文件系统 | 引用及生命周期管理 |
+| 独立版本更新与固定 | 多版本存储成本 |
+| 完整性校验 | 重复 Hash 和 Inventory 扫描 |
+
+标准 OCI 同样可以共享 Layer 并复用 Snapshot。对于小组件、频繁更新或缓存效率较高的场景，EROFS 不一定更有优势；标准 OCI 的实际对照尚未完成。
+
+## 开放讨论
+
+- **安全校验复用：** 如何明确完整性目标，并将复用证据绑定到可信不可变内容、当前策略和实际挂载对象？
+- **标准 OCI 对照：** 在相同负载、缓存及完整性目标下，相比标准 OverlayFS Snapshotter 是否仍有优势？
+- **规模瓶颈：** 校验带宽、挂载数量、存储、内存及元数据协调，哪个会首先成为瓶颈？
+- **方案选择：** 在什么组件大小、启动频率和更新频率下，EROFS 更值得采用？
+
+当前原型验证了技术可行性；真实实验和模拟分析揭示了适用条件与优化方向，尚未证明 EROFS 在所有场景下更快。
