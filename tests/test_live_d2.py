@@ -161,4 +161,16 @@ print(json.dumps(Runner(sys.argv[1]).lifecycle(sys.argv[2],'stop')))
   self.events.extend([dict(case='stale-stop-launch',argv=launch.args,exit_code=launch.returncode,stdout=lo,stderr=le),dict(case='stale-stop-caller',argv=stop.args,exit_code=stop.returncode,stdout=so,stderr=se)]);(self.state/'test-cli-events.json').write_text(json.dumps(self.events,indent=2))
   self.cli('wait',row['id'],expected=137);self.cli('cleanup',row['id']);self.assertEqual(self.cat.inspect(row['id'])[0]['refs'],[])
 
+ def test_stale_wait_claim_preserves_confirmed_exit(self):
+  from composer.runtime import Runner
+  launched=self.launch('stale-wait','import sys;sys.exit(7)');rid=launched['id'];runner=Runner(self.state);original=runner.catalog.claim
+  def raced(id,action):
+   nested=Runner(self.state).lifecycle(id,'wait');self.assertEqual(nested['exit_code'],7)
+   return original(id,action)
+  runner.catalog.claim=raced;result=runner.lifecycle(rid,'wait');self.assertEqual(result['exit_code'],7);self.assertEqual(self.cat.inspect(rid)[0]['state'],'EXITED');self.assertEqual(len(self.cat.inspect(rid)[0]['refs']),2);self.cli('cleanup',rid)
+ def test_short_wait_preserves_observable_task(self):
+  launched=self.launch('short-wait','import signal,sys,time;signal.signal(signal.SIGTERM,lambda *_:sys.exit(0));time.sleep(5)');rid=launched['id']
+  self.cli('wait',rid,'--timeout','0.05',expected=75);self.assertEqual(self.cat.inspect(rid)[0]['state'],'RUNNING');self.assertEqual(len(self.cat.inspect(rid)[0]['refs']),2)
+  self.cli('stop',rid);self.cli('wait',rid);self.cli('cleanup',rid)
+
 if __name__=='__main__':unittest.main()

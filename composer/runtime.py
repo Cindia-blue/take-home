@@ -6,6 +6,7 @@ from .execution import observe_exec
 from .lowers import LowerManager
 from .catalog import Catalog,Conflict
 class Unknown(RuntimeError):pass
+class NotReady(RuntimeError):pass
 PROFILE='linux-aarch64-python3.12-ubuntu24.04-v1'
 class Runner:
  def __init__(self,state):self.catalog=Catalog(state);self.root=self.catalog.root;self.commands=[];self.log=None
@@ -96,20 +97,27 @@ class Runner:
 
  def stop_owned(self,ctr,id,timeout):
   deadline=time.monotonic()+timeout
+  def bounded(*args,**kwargs):
+   remaining=deadline-time.monotonic()
+   if remaining<=0:raise Unknown('stop deadline expired; refs retained')
+   return ctr(*args,timeout=remaining,**kwargs)
   def status():
-   rows=ctr('tasks','list').stdout.splitlines()
+   rows=bounded('tasks','list').stdout.splitlines()
    return next((x.split()[2] for x in rows if x.split() and x.split()[0]==id),None)
+  def signal(name):
+   result=bounded('tasks','kill','--signal',name,'--all',id,check=False)
+   if result.returncode and status()!='STOPPED':raise Unknown('signal failed and stop unconfirmed; refs retained')
   observed=status()
   if observed=='STOPPED':return
   if observed!='RUNNING':raise Unknown('owned task state unavailable; stop not confirmed')
-  ctr('tasks','kill','--signal','SIGTERM','--all',id)
+  signal('SIGTERM')
   grace=min(deadline,time.monotonic()+2)
   while time.monotonic()<grace:
    observed=status()
    if observed=='STOPPED':return
    if observed!='RUNNING':raise Unknown('owned task disappeared before stop confirmation')
    time.sleep(.03)
-  ctr('tasks','kill','--signal','SIGKILL','--all',id)
+  signal('SIGKILL')
   while time.monotonic()<deadline:
    observed=status()
    if observed=='STOPPED':return
@@ -148,7 +156,9 @@ class Runner:
   if not control or control['mode']!='detached':raise Conflict('foreground owner controls execution; reconcile only after interruption')
   if action in ('wait','stop') and row['state']!='RUNNING':raise Conflict('runtime is not RUNNING')
   if action=='cleanup' and row['state']!='EXITED':raise Conflict('wait must confirm exit before cleanup')
-  token=self.catalog.claim(id,action);r=json.loads(row['resources']);base=pathlib.Path(r['base']);self.log=base/(action+'-'+token+'.json')
+  row,token=self.catalog.claim(id,action)
+  if token is None:return {'id':id,'state':row['state'],'exit_code':row['exit_code']}
+  r=json.loads(row['resources']);base=pathlib.Path(r['base']);self.log=base/(action+'-'+token+'.json')
   def ctr(*args,**kw):return self.command(['ctr','-n',r['namespace'],*args],**kw)
   def status():
    rows=ctr('tasks','list').stdout.splitlines()
@@ -156,6 +166,10 @@ class Runner:
   def observed_exit():
    result=self.command([self.observer(),'--namespace',r['namespace'],'--id',id,'--timeout',str(timeout)+'s','wait'],timeout=timeout+5,check=False)
    observation=json.loads(result.stdout)
+   if result.returncode and 'deadline exceeded' in observation.get('error','').lower():
+    known=ctr('tasks','list',timeout=1,check=False)
+    current=next((x.split()[2] for x in known.stdout.splitlines() if x.split() and x.split()[0]==id),None)
+    if known.returncode==0 and current in ('RUNNING','STOPPED'):raise NotReady('read-only wait deadline; exact task remains '+current+'; state and refs unchanged')
    if result.returncode!=0 or observation.get('status')!='EXITED' or observation.get('container_id')!=id or observation.get('namespace')!=r['namespace'] or type(observation.get('exit_code')) is not int:raise Unknown('typed exit observation failed; refs retained')
    return observation
   try:
@@ -178,6 +192,8 @@ class Runner:
     self.catalog.update(id,row['op'],'CLEANED',row['exit_code'],release=True)
     return {'id':id,'state':'CLEANED','exit_code':row['exit_code']}
    raise ValueError('unknown lifecycle action')
+  except NotReady:
+   raise
   except BaseException as e:
    try:self.catalog.update(id,row['op'],'UNKNOWN',detail=str(e))
    except Conflict:pass

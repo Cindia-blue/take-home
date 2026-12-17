@@ -104,18 +104,23 @@ class Catalog:
  def claim(self,id,kind):
   token=uuid.uuid4().hex
   with self.tx() as db:
-   row=db.execute('SELECT state FROM runtimes WHERE id=?',(id,)).fetchone()
-   if not row or row['state'] in ('UNKNOWN','CLEANED'):raise Conflict('runtime unavailable')
+   row=db.execute('SELECT * FROM runtimes WHERE id=?',(id,)).fetchone()
+   if not row or row['state']=='UNKNOWN':raise Conflict('runtime unavailable')
+   if row['state']=='CLEANED' or kind in ('wait','stop') and row['state']=='EXITED':return dict(row),None
+   expected={'wait':'RUNNING','stop':'RUNNING','cleanup':'EXITED'}.get(kind)
+   if expected is None or row['state']!=expected:raise Conflict('runtime state changed; no side effects')
    active=[r['kind'] for r in db.execute('SELECT kind FROM operations WHERE runtime=?',(id,))]
    if kind in active or kind=='cleanup' and active or 'cleanup' in active:raise Conflict('runtime operation BUSY')
    db.execute('INSERT INTO operations VALUES(?,?,?)',(id,kind,token))
-  return token
+   return dict(row),token
  def finish(self,id,kind,token):
   with self.tx() as db:db.execute('DELETE FROM operations WHERE runtime=? AND kind=? AND token=?',(id,kind,token))
  def desire_stop(self,id):
   with self.tx() as db:
    row=db.execute('SELECT * FROM runtimes WHERE id=?',(id,)).fetchone()
-   if not row or not db.execute('SELECT 1 FROM controls WHERE runtime=?',(id,)).fetchone():raise Conflict('unknown runtime')
+   control=db.execute('SELECT mode FROM controls WHERE runtime=?',(id,)).fetchone()
+   if not row or not control:raise Conflict('unknown runtime')
+   if control['mode']!='detached':raise Conflict('external stop is supported only for detached launch; no intent changed')
    db.execute("UPDATE controls SET desired='STOPPED' WHERE runtime=?",(id,))
    return dict(row)
  def control(self,id):

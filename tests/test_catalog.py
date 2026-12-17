@@ -32,3 +32,31 @@ class CatalogTests(unittest.TestCase):
     with self.assertRaises(Conflict):Catalog(p,lock_timeout=.05)
     self.assertLess(time.monotonic()-start,.5)
    finally:os.close(fd)
+
+class LifecycleClaimTests(unittest.TestCase):
+ def test_claim_reads_current_state_and_preserves_completed_exit(self):
+  with tempfile.TemporaryDirectory() as path:
+   c=Catalog(path)
+   for d in ['a'*64,'b'*64]:c.register({'digest':d})
+   r,_=c.reserve('race','a'*64,'b'*64,['x'],mode='detached')
+   with self.assertRaises(Conflict):c.claim(r['id'],'wait')
+   for state in ['LAUNCHING','RUNNING']:c.update(r['id'],r['op'],state)
+   c.update(r['id'],r['op'],'EXITED',7)
+   current,token=c.claim(r['id'],'wait');self.assertIsNone(token);self.assertEqual(current['exit_code'],7);self.assertEqual(c.inspect(r['id'])[0]['state'],'EXITED')
+ def test_stop_deadline_reaches_each_external_call(self):
+  import subprocess,time
+  from composer.runtime import Runner
+  with tempfile.TemporaryDirectory() as path:
+   runner=Runner(path);seen=[]
+   def ctr(*argv,**kwargs):
+    seen.append(kwargs['timeout']);time.sleep(.01)
+    return subprocess.CompletedProcess(argv,0,'TASK PID STATUS\nx 1 RUNNING\n' if argv[:2]==('tasks','list') and len(seen)==1 else 'TASK PID STATUS\nx 1 STOPPED\n','')
+   runner.stop_owned(ctr,'x',.5);self.assertGreaterEqual(len(seen),3);self.assertTrue(all(0<t<=.5 for t in seen));self.assertLess(seen[-1],seen[0])
+
+ def test_foreground_stop_never_queues_or_changes_intent(self):
+  with tempfile.TemporaryDirectory() as path:
+   c=Catalog(path)
+   for d in ['a'*64,'b'*64]:c.register({'digest':d})
+   row,_=c.reserve('foreground','a'*64,'b'*64,['x'])
+   with self.assertRaises(Conflict):c.desire_stop(row['id'])
+   self.assertEqual(c.control(row['id'])['desired'],'RUNNING');self.assertEqual(c.inspect(row['id'])[0]['state'],'PREPARING')
