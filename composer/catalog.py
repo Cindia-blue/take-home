@@ -1,5 +1,5 @@
 """Short catalog transactions; persistent runtime reservations survive CLI death."""
-import contextlib,fcntl,hashlib,json,os,pathlib,sqlite3,uuid,time
+import contextlib,fcntl,hashlib,json,os,pathlib,sqlite3,uuid,time,re
 class Conflict(ValueError):pass
 class Catalog:
  def __init__(self,state,lock_timeout=5):
@@ -8,6 +8,8 @@ class Catalog:
   with self.tx() as db:
    db.executescript('''CREATE TABLE IF NOT EXISTS artifacts(digest TEXT PRIMARY KEY, metadata TEXT NOT NULL);
    CREATE TABLE IF NOT EXISTS runtimes(id TEXT PRIMARY KEY,request TEXT UNIQUE NOT NULL,fingerprint TEXT NOT NULL,state TEXT NOT NULL,op TEXT NOT NULL,resources TEXT NOT NULL,exit_code INTEGER,detail TEXT);
+   CREATE TABLE IF NOT EXISTS versions(kind TEXT,name TEXT,version TEXT,compatibility TEXT,digest TEXT NOT NULL,PRIMARY KEY(kind,name,version,compatibility));
+   CREATE TABLE IF NOT EXISTS aliases(name TEXT PRIMARY KEY,digest TEXT NOT NULL,revision INTEGER NOT NULL);
    CREATE TABLE IF NOT EXISTS lowers(digest TEXT PRIMARY KEY REFERENCES artifacts(digest),target TEXT NOT NULL,state TEXT NOT NULL,op TEXT NOT NULL,owner TEXT NOT NULL,detail TEXT);
    CREATE TABLE IF NOT EXISTS consumers(runtime TEXT NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(runtime,digest));
    CREATE TABLE IF NOT EXISTS controls(runtime TEXT PRIMARY KEY,pid INTEGER,start TEXT,boot TEXT,mode TEXT,desired TEXT NOT NULL);
@@ -34,20 +36,29 @@ class Catalog:
   with self.tx() as db:
    old=db.execute('SELECT metadata FROM artifacts WHERE digest=?',(m['digest'],)).fetchone()
    if old and old['metadata']!=data:raise Conflict('digest metadata conflict')
+   if all(k in m for k in ['kind','name','version','compatibility']):
+    key=tuple(m[k] for k in ['kind','name','version','compatibility'])
+    prior=db.execute('SELECT digest FROM versions WHERE kind=? AND name=? AND version=? AND compatibility=?',key).fetchone()
+    if prior and prior['digest']!=m['digest']:raise Conflict('immutable component version already published with different bytes')
+    db.execute('INSERT OR IGNORE INTO versions VALUES(?,?,?,?,?)',(*key,m['digest']))
    db.execute('INSERT OR IGNORE INTO artifacts VALUES(?,?)',(m['digest'],data))
  def match(self,m):
   with self.tx() as db:r=db.execute('SELECT metadata FROM artifacts WHERE digest=?',(m['digest'],)).fetchone()
   if not r or json.loads(r['metadata'])!=m:raise Conflict('unregistered or changed artifact metadata')
- def reserve(self,request,task,harness,argv,mode="foreground"):
+ def reserve(self,request,task,harness,argv,mode="foreground",selection=None):
   if not request or len(request)>128:raise Conflict('request ID must be 1..128 characters')
   fingerprint=hashlib.sha256(json.dumps([task,harness,argv,mode],sort_keys=True).encode()).hexdigest()
   with self.tx() as db:
+   for descriptor in (selection or {}).values():
+    if descriptor.get('alias'):
+     current=db.execute('SELECT digest,revision FROM aliases WHERE name=?',(descriptor['alias'],)).fetchone()
+     if not current or current['digest']!=descriptor['digest'] or current['revision']!=descriptor['revision']:raise Conflict('alias changed before reservation; no side effects')
    old=db.execute('SELECT * FROM runtimes WHERE request=?',(request,)).fetchone()
    if old:
     if old['fingerprint']!=fingerprint:raise Conflict('request ID already used for different inputs')
     return dict(old),False
    id='r-'+uuid.uuid4().hex;op=uuid.uuid4().hex;base=self.root/'runtimes'/id
-   resources={'base':str(base),'namespace':'composer-'+hashlib.sha256(str(self.root).encode()).hexdigest()[:12],'container':id,'exec':'work-'+id,'task':task,'harness':harness,'lowers':{k:str(self.root/'lowers'/d) for k,d in [('task',task),('harness',harness)]},'mounts':[str(base/n) for n in ['writable','root']]}
+   resources={'selection':selection or {},'base':str(base),'namespace':'composer-'+hashlib.sha256(str(self.root).encode()).hexdigest()[:12],'container':id,'exec':'work-'+id,'task':task,'harness':harness,'lowers':{k:str(self.root/'lowers'/d) for k,d in [('task',task),('harness',harness)]},'mounts':[str(base/n) for n in ['writable','root']]}
    db.execute('INSERT INTO runtimes VALUES(?,?,?,?,?,?,NULL,NULL)',(id,request,fingerprint,'PREPARING',op,json.dumps(resources)))
    db.execute('INSERT INTO controls VALUES(?,?,?,?,?,?)',(id,os.getpid(),self.process_start(os.getpid()),self.boot_id(),mode,'RUNNING'))
    for digest in [task,harness]:
@@ -142,3 +153,25 @@ class Catalog:
    row=db.execute('SELECT state,op FROM runtimes WHERE id=?',(id,)).fetchone()
    if not row or row['state']!='CLEANING' or row['op']!=op:raise Conflict('only confirmed private cleanup can retire mount consumers')
    db.execute('DELETE FROM consumers WHERE runtime=?',(id,))
+
+ def publish_alias(self,name,digest,expected_revision):
+  if not re.fullmatch(r'(task|harness)/[A-Za-z0-9][A-Za-z0-9_.-]{0,119}',name):raise Conflict('alias must be task/name or harness/name')
+  with self.tx() as db:
+   artifact=db.execute('SELECT metadata FROM artifacts WHERE digest=?',(digest,)).fetchone()
+   if not artifact or json.loads(artifact['metadata']).get('kind')!=name.split('/')[0]:raise Conflict('alias artifact kind mismatch or unregistered')
+   old=db.execute('SELECT * FROM aliases WHERE name=?',(name,)).fetchone();revision=old['revision'] if old else 0
+   if type(expected_revision) is not int or expected_revision!=revision:raise Conflict('stale alias revision')
+   db.execute('INSERT INTO aliases VALUES(?,?,?) ON CONFLICT(name) DO UPDATE SET digest=excluded.digest,revision=excluded.revision',(name,digest,revision+1))
+   return {'alias':name,'digest':digest,'revision':revision+1}
+ def resolve_pair(self,task,harness):
+  result={}
+  with self.tx() as db:
+   for kind,value in [('task',task),('harness',harness)]:
+    if re.fullmatch('[a-f0-9]{64}',value):result[kind]={'digest':value};continue
+    if not value.startswith(kind+'/'):raise Conflict('alias kind mismatch')
+    row=db.execute('SELECT * FROM aliases WHERE name=?',(value,)).fetchone()
+    if not row:raise Conflict('unknown alias '+value)
+    result[kind]={'digest':row['digest'],'alias':value,'revision':row['revision']}
+  return result
+ def alias_rows(self):
+  with self.tx() as db:return [dict(x) for x in db.execute('SELECT * FROM aliases ORDER BY name')]

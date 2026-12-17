@@ -26,12 +26,13 @@ class Runner:
   if self.log:self.log.write_text(json.dumps(self.commands,indent=2)+'\n')
  def run(self,task,harness,request,argv=None,timeout=30,fault=None,detach=False):
   if os.uname().sysname!='Linux' or os.geteuid()!=0:raise ValueError('Linux root required for runtime operations')
+  selection=self.catalog.resolve_pair(task,harness);task=selection['task']['digest'];harness=selection['harness']['digest']
   tm=verify(task,self.root);hm=verify(harness,self.root);self.catalog.match(tm);self.catalog.match(hm)
   if tm['kind']!='task' or hm['kind']!='harness' or tm['compatibility']!=hm['compatibility'] or tm['compatibility']!=PROFILE:raise ValueError('incompatible component kinds/platform/profile')
   metadata_policy(tm);metadata_policy(hm)
   argv=argv or hm['entrypoint']
   if detach and not self.observer().is_file():raise ValueError('build runtime observer first: sh runtime_adapter/build.sh')
-  row,new=self.catalog.reserve(request,task,harness,argv,mode='detached' if detach else 'foreground')
+  row,new=self.catalog.reserve(request,task,harness,argv,mode='detached' if detach else 'foreground',selection=selection)
   if not new:
    if detach and row['state'] in ('RUNNING','EXITED'):return {'id':row['id'],'state':row['state'],'exit_code':row['exit_code'],'duplicate':True}
    if row['state']=='CLEANED':return {'id':row['id'],'state':'CLEANED','exit_code':row['exit_code'],'duplicate':True}

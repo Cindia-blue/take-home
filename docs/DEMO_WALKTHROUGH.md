@@ -1,20 +1,15 @@
-# Five-minute demonstration (target, not yet completed)
+# First lightweight demonstration
 
-0:00–0:45 show frozen inputs and independently build20 tasks plus3 harnesses; reuse only disclosed prepared inputs. Count23 actual component builds and60 logical pairs, not60 validated application combinations.
-0:45–1:45 launch selected Python/pytest combinations through containerd with no pair builds or installs; show package paths, digest identities and actual exit.
-1:45–2:45 run A/B simultaneously with same layers and different writes. Publish H2, demonstrate existing H1 runtime unchanged.
-2:45–3:30 clean A while B heartbeat and reads continue; inspect persistent references and retained blobs.
-3:30–4:30 show actual four-method benchmark samples/caches/failures; do not assume a win.
-4:30–5:00 limitations: trusted single-node scope, UNKNOWN retained, no automatic GC or production isolation claim.
+Prepare3 task/2 harness fixture roots outside recording with tools/prepare_fixtures.py --tasks3 --harnesses2 --shared-input-files (use normal separate argument tokens). Shared input hardlinks only reduce test setup disk; every EROFS component is actually built independently.
 
-D1 subset only: two task roots/three dependency-bearing harness roots, selected passing and intentionally failing runs, digest/compatibility rejection and safe cleanup. Later stages remain NOT RUN until review approval.
+Build the ARM64 runtime observer using sh runtime_adapter/build.sh and copy it into the target checkout .work/runtime-observer. On dedicated Linux run:
 
-Fixture preparation on Linux ARM64: `sudo python3 tools/prepare_fixtures.py --output .work/fixtures --tasks 2 --harnesses 3`. Output must be empty. Index paths are relative to output; rootfs execution uses `PYTHONPATH=/opt/harness/site-packages:/opt/task`. Failure: override pytest target to `/opt/task/failure_case.py`.
+```sh
+sudo python3 demo/final.py --work-dir .work/fresh-demo --fixtures .work/fixtures --pause-seconds 3
+```
 
-Final demo: `sudo python3 demo/demo.py --work-dir .work/fresh-demo`.
-It builds 20 tasks and 3 initial harnesses (23 builds / 60 logical pairs),
-runs real pytest dependencies, overlaps A/B private writes and deletions,
-cleans A while B remains live, publishes harness v4 (one additional update
-build) and launches it while B continues on v1. Initial builds: 23; including
-update: 24. Task artifact digests are reverified afterward. Comparative
-results are precomputed separately; this demo does not invent timings.
+The script performs5 real initial builds, represents6 logical combinations (not6 full compatibility claims), runs real pinned Python/pytest dependencies, overlaps A/B copy-up and deletion of the same lower pathname, cleans A while B continues, publishes a same-name harness v2 and verifies B remains on v1, then cleans B. It counts actual mkfs journals:5 initial,6 including the update. Raw CLI commands/results and artifact identities remain in result.json and commands.json.
+
+First video is a CORE DEMO, not a claim comparative benchmark is complete. An optional --benchmark-results path displays precomputed minimum dynamic/proposed measurements once accepted. All final deliverables still require that measurement and a two-page memo.
+
+Record actual live terminal output with demo/record.py. Presentation dependencies are optional docs/presentation-requirements.txt; imageio-ffmpeg supplies an ARM64 encoder without altering system configuration. Output is a rendered live terminal stream, not a fabricated transcript. Store timestamped output/exit/source identity and video SHA. Recording must be under300seconds.

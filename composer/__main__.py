@@ -8,6 +8,8 @@ def main():
  sub=p.add_subparsers(dest='action',required=True)
  b=sub.add_parser('build');b.add_argument('--source',required=True);b.add_argument('--manifest',required=True)
  v=sub.add_parser('verify');v.add_argument('digest')
+ u=sub.add_parser('publish');u.add_argument('--alias',required=True);u.add_argument('--digest',required=True);u.add_argument('--expected-revision',type=int,required=True)
+ sub.add_parser('aliases')
  r=sub.add_parser('run',aliases=['launch']);r.add_argument('--task',required=True);r.add_argument('--harness',required=True);r.add_argument('--request-id',required=True);r.add_argument('--timeout',type=float,default=30);r.add_argument('--fault',choices=['after-reserve'],help='explicit test-only failure injection');r.add_argument('argv',nargs=argparse.REMAINDER)
  for action in ['wait','stop','cleanup','reconcile']:
   q=sub.add_parser(action);q.add_argument('id');q.add_argument('--timeout',type=float,default=30)
@@ -17,6 +19,9 @@ def main():
   if a.action=='build':
    result=artifacts.build(a.source,a.manifest,a.state_dir);Catalog(a.state_dir).register(result)
   elif a.action=='verify':result=artifacts.verify(a.digest,a.state_dir)
+  elif a.action=='publish':
+   metadata=artifacts.verify(a.digest,a.state_dir);catalog=Catalog(a.state_dir);catalog.match(metadata);result=catalog.publish_alias(a.alias,a.digest,a.expected_revision)
+  elif a.action=='aliases':result=Catalog(a.state_dir).alias_rows()
   elif a.action=='inspect':result=Runner(a.state_dir).inspect(a.id)
   elif a.action in ['wait','stop','cleanup','reconcile']:result=Runner(a.state_dir).lifecycle(a.id,a.action,a.timeout)
   else:

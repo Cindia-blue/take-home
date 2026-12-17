@@ -12,7 +12,7 @@ def extract(wheel,target):
    p=pathlib.PurePosixPath(i.filename)
    if p.is_absolute() or '..' in p.parts or ((i.external_attr>>16)&0o170000)==0o120000:raise ValueError('unsafe wheel member')
   z.extractall(target)
-def prepare(output,tasks=2,harnesses=3):
+def prepare(output,tasks=2,harnesses=3,shared_inputs=False):
  if sys.platform!='linux' or os.uname().machine!='aarch64':raise RuntimeError('Linux aarch64 required')
  if not 1<=tasks<=1000 or not 1<=harnesses<=10:raise ValueError('fixture count out of bounds')
  out=pathlib.Path(output).resolve();out.mkdir(parents=True,exist_ok=True)
@@ -30,12 +30,13 @@ def prepare(output,tasks=2,harnesses=3):
  for lib in re.findall(r'(/[^\s()]+)',subprocess.check_output(['ldd','/usr/bin/python3.12'],text=True)):cp(lib)
  for name in ['proc','sys','dev','tmp','work','opt/task/tests']:(template/name).mkdir(parents=True,exist_ok=True)
  os.chmod(template/'tmp',0o1777);os.chown(template/'work',65534,65534)
- index={'compatibility':PROFILE,'tasks':[],'harnesses':[],'wheelhouse':'wheels'}
+ (template/'work/shared.txt').write_text('from-task');os.chown(template/'work/shared.txt',65534,65534)
+ index={'source_storage':'hardlinked common fixture inputs (not artifact storage savings)' if shared_inputs else 'copied fixture inputs','compatibility':PROFILE,'tasks':[],'harnesses':[],'wheelhouse':'wheels'}
  for kind,count in [('task',tasks),('harness',harnesses)]:
   for n in range(1,count+1):
    name=f'{kind}-{n:02d}';directory=out/name
    if kind=='task':
-    shutil.copytree(template,directory,symlinks=True)
+    shutil.copytree(template,directory,symlinks=True,copy_function=os.link if shared_inputs else shutil.copy2)
     os.chown(directory/'work',65534,65534)
     (directory/'opt/task/task.py').write_text(f'TASK_ID = {n}\ndef compute(x): return x * 2\n')
     (directory/'opt/task/tests/test_task.py').write_text('import sys, task, pytest, pluggy, packaging, iniconfig, harness_plugin\ndef test_compute():\n assert task.compute(21)==42\n assert sys.version_info[:2]==(3,12)\n assert pytest.__version__=="8.3.5"\n print("PYTHON_VERSION", sys.version)\n print("HARNESS_VERSION", harness_plugin.VERSION)\n for module in (pytest, pluggy, packaging, iniconfig):\n  assert module.__file__.startswith("/opt/harness/site-packages/")\n  print("DEPENDENCY_PATH", module.__name__, module.__file__)\n print("DEPENDENCY_OK", task.TASK_ID)\n')
@@ -51,4 +52,4 @@ def prepare(output,tasks=2,harnesses=3):
  shutil.rmtree(template)
  (out/'fixture-index.json').write_text(json.dumps(index,indent=2)+'\n');return index
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--tasks',type=int,default=2);p.add_argument('--harnesses',type=int,default=3);a=p.parse_args();print(json.dumps(prepare(a.output,a.tasks,a.harnesses),indent=2))
+ p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--tasks',type=int,default=2);p.add_argument('--harnesses',type=int,default=3);p.add_argument('--shared-input-files',action='store_true',help='Hardlink common immutable fixture files only; all EROFS component builds still execute independently');a=p.parse_args();print(json.dumps(prepare(a.output,a.tasks,a.harnesses,a.shared_input_files),indent=2))
