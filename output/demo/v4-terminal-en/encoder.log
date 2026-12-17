@@ -1,0 +1,48 @@
+ffmpeg version 7.1 Copyright (c) 2000-2024 the FFmpeg developers
+  built with Apple clang version 13.1.6 (clang-1316.0.21.2.5)
+  configuration: --prefix=/Volumes/tempdisk/sw --extra-cflags=-fno-stack-check --arch=arm64 --cc=/usr/bin/clang --enable-gpl --enable-libvmaf --enable-libopenjpeg --enable-libopus --enable-libmp3lame --enable-libx264 --enable-libx265 --enable-libvpx --enable-libwebp --enable-libass --enable-libfreetype --enable-fontconfig --enable-libtheora --enable-libvorbis --enable-libsnappy --enable-libaom --enable-libvidstab --enable-libzimg --enable-libsvtav1 --enable-libharfbuzz --enable-libkvazaar --pkg-config-flags=--static --enable-ffplay --enable-postproc --enable-neon --enable-runtime-cpudetect --disable-indev=qtkit --disable-indev=x11grab_xcb
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.100 / 61. 19.100
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, rawvideo, from 'fd:':
+  Duration: N/A, start: 0.000000, bitrate: 384000 kb/s
+  Stream #0:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 1600x1000, 384000 kb/s, 10 tbr, 10 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (rawvideo (native) -> h264 (libx264))
+[libx264 @ 0x109605100] using cpu capabilities: ARMv8 NEON
+[libx264 @ 0x109605100] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 0x109605100] 264 - core 164 r3190 7ed753b - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=1 ref=2 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=6 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=15 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=10 scenecut=40 intra_refresh=0 rc_lookahead=30 rc=crf mbtree=1 crf=22.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/Users/xinhuili/.codex/worktrees/terminal-demo/take-home/output/demo/v4-terminal-en/live.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 1600x1000, q=2-31, 10 fps, 10240 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=   53 fps=0.0 q=24.0 size=       0KiB time=00:00:05.10 bitrate=   0.1kbits/s speed=10.1x    frame=  141 fps=140 q=24.0 size=       0KiB time=00:00:13.90 bitrate=   0.0kbits/s speed=13.8x    frame=  216 fps=143 q=24.0 size=       0KiB time=00:00:21.40 bitrate=   0.0kbits/s speed=14.2x    frame=  287 fps=142 q=24.0 size=     256KiB time=00:00:28.50 bitrate=  73.6kbits/s speed=14.1x    frame=  355 fps=141 q=24.0 size=     512KiB time=00:00:35.30 bitrate= 118.8kbits/s speed=  14x    frame=  418 fps=138 q=24.0 size=     768KiB time=00:00:41.60 bitrate= 151.2kbits/s speed=13.7x    frame=  479 fps=136 q=24.0 size=     768KiB time=00:00:47.70 bitrate= 131.9kbits/s speed=13.5x    frame=  535 fps=133 q=24.0 size=    1280KiB time=00:00:53.30 bitrate= 196.7kbits/s speed=13.2x    frame=  591 fps=130 q=24.0 size=    1280KiB time=00:00:58.90 bitrate= 178.0kbits/s speed=  13x    frame=  646 fps=128 q=24.0 size=    1536KiB time=00:01:04.40 bitrate= 195.4kbits/s speed=12.8x    frame=  702 fps=126 q=24.0 size=    1792KiB time=00:01:10.00 bitrate= 209.7kbits/s speed=12.6x    frame=  789 fps=130 q=24.0 size=    2048KiB time=00:01:18.70 bitrate= 213.2kbits/s speed=  13x    frame=  873 fps=133 q=24.0 size=    2048KiB time=00:01:27.10 bitrate= 192.6kbits/s speed=13.3x    frame=  946 fps=134 q=24.0 size=    2048KiB time=00:01:34.40 bitrate= 177.7kbits/s speed=13.4x    frame= 1015 fps=134 q=24.0 size=    2304KiB time=00:01:41.30 bitrate= 186.3kbits/s speed=13.4x    frame= 1084 fps=134 q=24.0 size=    2304KiB time=00:01:48.20 bitrate= 174.4kbits/s speed=13.4x    frame= 1131 fps=132 q=24.0 size=    2304KiB time=00:01:52.90 bitrate= 167.2kbits/s speed=13.2x    frame= 1189 fps=131 q=24.0 size=    2304KiB time=00:01:58.70 bitrate= 159.0kbits/s speed=13.1x    frame= 1251 fps=131 q=24.0 size=    2304KiB time=00:02:04.90 bitrate= 151.1kbits/s speed=  13x    frame= 1314 fps=130 q=24.0 size=    2560KiB time=00:02:11.20 bitrate= 159.8kbits/s speed=  13x    frame= 1399 fps=132 q=24.0 size=    2560KiB time=00:02:19.70 bitrate= 150.1kbits/s speed=13.2x    [mp4 @ 0x129909af0] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0x1299098b0] video:2652KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.681392%
+frame= 1470 fps=137 q=-1.0 Lsize=    2670KiB time=00:02:26.80 bitrate= 149.0kbits/s speed=13.7x    
+[libx264 @ 0x109605100] frame I:6     Avg QP: 9.08  size:135782
+[libx264 @ 0x109605100] frame P:370   Avg QP:12.42  size:  4887
+[libx264 @ 0x109605100] frame B:1094  Avg QP: 9.94  size:    84
+[libx264 @ 0x109605100] consecutive B-frames:  0.7%  0.0%  0.2% 99.0%
+[libx264 @ 0x109605100] mb I  I16..4: 58.3% 13.5% 28.2%
+[libx264 @ 0x109605100] mb P  I16..4:  0.2%  0.3%  0.8%  P16..4:  0.5%  0.1%  0.1%  0.0%  0.0%    skip:98.0%
+[libx264 @ 0x109605100] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.3%  0.0%  0.0%  direct: 0.0%  skip:99.7%  L0:42.7% L1:53.5% BI: 3.8%
+[libx264 @ 0x109605100] 8x8 transform intra:16.6% inter:6.7%
+[libx264 @ 0x109605100] coded y,uvDC,uvAC intra: 30.2% 19.1% 16.9% inter: 0.1% 0.1% 0.0%
+[libx264 @ 0x109605100] i16 v,h,dc,p: 84% 14%  3%  0%
+[libx264 @ 0x109605100] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 55% 10% 34%  0%  0%  0%  0%  0%  0%
+[libx264 @ 0x109605100] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 42% 20% 18%  2%  3%  5%  4%  3%  3%
+[libx264 @ 0x109605100] i8c dc,h,v,p: 80% 13%  5%  1%
+[libx264 @ 0x109605100] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x109605100] ref P L0: 80.5% 19.5%
+[libx264 @ 0x109605100] ref B L0: 98.3%  1.7%
+[libx264 @ 0x109605100] ref B L1: 95.3%  4.7%
+[libx264 @ 0x109605100] kb/s:147.75

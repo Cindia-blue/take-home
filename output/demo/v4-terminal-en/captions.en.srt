@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:06,000
+Recorded command replay with animated typing. Original commands and outputs
+are preserved; presentation timing is edited.
+
+2
+00:00:06,000 --> 00:00:12,514
+Run the recorded small prototype: builds, dependency execution, isolation,
+version pinning and safe cleanup.
+
+3
+00:00:12,514 --> 00:00:19,564
+Five independent EROFS builds support six logical pairs. Only selected pairs
+are executed.
+
+4
+00:00:19,564 --> 00:00:29,864
+The recorded container runs real Python dependencies from the mounted
+harness.
+
+5
+00:00:29,864 --> 00:00:41,264
+Private writes stay isolated. Cleaning runtime A preserves the shared lowers
+needed by B.
+
+6
+00:00:41,264 --> 00:00:48,864
+Publish harness v2 independently. Existing runtime B stays pinned to harness
+v1.
+
+7
+00:00:48,864 --> 00:01:16,814
+Historical benchmark: three samples per method; local inputs ready; host
+page cache uncontrolled. No compelling overall speedup.
+
+8
+00:01:16,814 --> 00:01:23,814
+Run the offline scale simulator. This creates no containers, mounts or image
+artifacts.
+
+9
+00:01:23,814 --> 00:01:44,414
+Analytical projection, not a large-scale run. Build counts and break-even
+depend on the configured cost assumptions.
+
+10
+00:01:44,414 --> 00:01:50,557
+Run the offline filesystem cost model. A 1 GB harness here is an input
+assumption, not an allocated artifact.
+
+11
+00:01:50,557 --> 00:02:20,157
+All filesystem phase costs are assumptions. Shared pre-unpacked and lazy
+baselines are included; validation reuse is not implemented.
+
+12
+00:02:20,157 --> 00:02:27,000
+Replay complete. Core execution is real; benchmark values are historical;
+simulator outputs are conditional projections.

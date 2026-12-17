@@ -1,0 +1,38 @@
+{
+  "scope": "presentation self-check, not independent runtime acceptance",
+  "metadata": {
+    "seconds": 147,
+    "width": 1600,
+    "height": 1000,
+    "fps": 10,
+    "audio": false
+  },
+  "visual_frames_seconds": [
+    8,
+    20,
+    65,
+    98,
+    133
+  ],
+  "visual_checks": [
+    "animated command typing visible",
+    "permanent recorded replay label visible",
+    "English captions readable and match phases",
+    "historical benchmark and all five filesystem budget values readable",
+    "no clipping observed at checked frames"
+  ],
+  "programmatic_checks": [
+    "all original command output lines retained in order",
+    "display argv equivalent after documented path shortening",
+    "subtitle cues continuous over 147 seconds",
+    "subtitle font width within frame and at most three lines",
+    "encoder exit 0"
+  ],
+  "preserved_videos_sha256": {
+    "output/demo/v1-63db7b2/live.mp4": "8d440b3c54087842a1893b732e75ac22aafa3b831d88348f556654a8b8523229",
+    "output/demo/v3-88a8417/live.mp4": "23154d243e353ccc6fcc833fb259461eed7360664a7a650a61ecaea70ff0c1c6",
+    "output/demo/v2-a7828b0/live.mp4": "44c79382024760c977beec7d8ae83a9cbc7aea4f8de01e3d34b29112dfea636c",
+    "output/demo/v3-fbde61e/live.mp4": "3045eb86283ed0371963da5614aee6bf8b83547b1730be07d0eceef850b01206"
+  },
+  "limitations": "Recorded automated execution replay with edited pacing, not a fresh execution or human recording."
+}

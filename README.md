@@ -306,3 +306,16 @@ EROFS 减少了运行时依赖准备，但增加了构建、校验及挂载成�
 - **方案选择：** 在什么组件大小、启动频率和更新频率下，EROFS 更值得采用？
 
 当前原型验证了技术可行性；真实实验和模拟分析揭示了适用条件与优化方向，尚未证明 EROFS 在所有场景下更快。
+
+
+## Terminal Demo with English Subtitles (V4)
+
+[Watch V4 (2 min 27 sec)](output/demo/v4-terminal-en/live.mp4) · [English SRT](output/demo/v4-terminal-en/captions.en.srt) · [Replay provenance](output/demo/v4-terminal-en/provenance.json)
+
+V4 presents the recorded V3 commands and original outputs with animated terminal input, staged output and burned-in English subtitles. It is visibly labeled **recorded command replay**. Typing and reading pauses are presentation edits; it performs no new runtime execution or benchmark. V1–V3 remain available.
+
+To render the presentation again (presentation dependencies listed in `docs/presentation-requirements.txt`):
+
+```bash
+python3 demo/terminal_replay.py --output .work/terminal-replay
+```

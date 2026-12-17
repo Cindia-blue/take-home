@@ -1,0 +1,340 @@
+{
+  "kind": "RECORDED_COMMAND_REPLAY_NOT_A_NEW_EXECUTION",
+  "fps": 10,
+  "duration_seconds": 147,
+  "chapters": [
+    {
+      "index": 0,
+      "start": 6.0,
+      "typing_end": 11.514285714285714,
+      "end": 76.81428571428569,
+      "display_command": "python3 -u demo/final.py \\\n  --work-dir .work/combined/core \\\n  --fixtures ../take-home-demo-v1-63db7b2/.work/fixtures \\\n  --benchmark-results .work/benchmark-summary.json \\\n  --pause-seconds 2",
+      "actual_argv": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/investigator/take-home-demo-v3-fbde61e/demo/final.py",
+        "--work-dir",
+        "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/core",
+        "--fixtures",
+        "/home/investigator/take-home-demo-v1-63db7b2/.work/fixtures",
+        "--benchmark-results",
+        "/home/investigator/take-home-demo-v3-fbde61e/.work/benchmark-summary.json",
+        "--pause-seconds",
+        "2"
+      ],
+      "recorded_exit_code": 0,
+      "recorded_execution_seconds": 16.57166780300031,
+      "lines": [
+        {
+          "at": 12.514,
+          "text": "BUILD 1/5 task-01 400f6a224355 0.367s",
+          "source_line": 0,
+          "caption": "Five independent EROFS builds support six logical pairs. Only selected pairs are executed."
+        },
+        {
+          "at": 13.164,
+          "text": "BUILD 2/5 task-02 b0b12344d612 0.315s",
+          "source_line": 1,
+          "caption": "Five independent EROFS builds support six logical pairs. Only selected pairs are executed."
+        },
+        {
+          "at": 13.814,
+          "text": "BUILD 3/5 task-03 59a4eb21f4a9 0.284s",
+          "source_line": 2,
+          "caption": "Five independent EROFS builds support six logical pairs. Only selected pairs are executed."
+        },
+        {
+          "at": 14.464,
+          "text": "BUILD 4/5 harness-01 399a17b3180e 0.064s",
+          "source_line": 3,
+          "caption": "Five independent EROFS builds support six logical pairs. Only selected pairs are executed."
+        },
+        {
+          "at": 15.114,
+          "text": "BUILD 5/5 harness-02 c198e9c019c3 0.055s",
+          "source_line": 4,
+          "caption": "Five independent EROFS builds support six logical pairs. Only selected pairs are executed."
+        },
+        {
+          "at": 15.764,
+          "text": "1 Independent build: 5 builds / 6 logical pairs, not 6 executed: PASS (1.10s cumulative)",
+          "source_line": 5,
+          "caption": "Five independent EROFS builds support six logical pairs. Only selected pairs are executed."
+        },
+        {
+          "at": 19.564,
+          "text": "PYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+          "source_line": 6,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 20.214,
+          "text": "HARNESS_VERSION v1",
+          "source_line": 7,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 20.864,
+          "text": "DEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py",
+          "source_line": 8,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 21.514,
+          "text": "DEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py",
+          "source_line": 9,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 22.164,
+          "text": "DEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py",
+          "source_line": 10,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 22.814,
+          "text": "DEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py",
+          "source_line": 11,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 23.464,
+          "text": "DEPENDENCY_OK 1",
+          "source_line": 12,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 24.114,
+          "text": ".",
+          "source_line": 13,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 24.764,
+          "text": "1 passed in 0.00s",
+          "source_line": 14,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 25.414,
+          "text": "",
+          "source_line": 15,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 26.064,
+          "text": "2 On-demand dependency-bearing containerd run: PASS (3.95s cumulative)",
+          "source_line": 16,
+          "caption": "The recorded container runs real Python dependencies from the mounted harness."
+        },
+        {
+          "at": 29.864,
+          "text": "3 Concurrent same-path filesystem isolation: PASS (6.52s cumulative)",
+          "source_line": 17,
+          "caption": "Private writes stay isolated. Cleaning runtime A preserves the shared lowers needed by B."
+        },
+        {
+          "at": 33.664,
+          "text": "REFS A=0 B=2; identical lower mounts remain protected",
+          "source_line": 18,
+          "caption": "Private writes stay isolated. Cleaning runtime A preserves the shared lowers needed by B."
+        },
+        {
+          "at": 37.464,
+          "text": "5 A cleaned while B continues running: PASS (8.75s cumulative)",
+          "source_line": 19,
+          "caption": "Private writes stay isolated. Cleaning runtime A preserves the shared lowers needed by B."
+        },
+        {
+          "at": 41.264,
+          "text": "H1 399a17b3180e4e4c -> H2 f85b51dda123cd82 ; old runtime saw v1; new runtime saw v2-update",
+          "source_line": 20,
+          "caption": "Publish harness v2 independently. Existing runtime B stays pinned to harness v1."
+        },
+        {
+          "at": 45.064,
+          "text": "4 Independent harness update; old runtime pinned; tasks unchanged: PASS (11.49s cumulative)",
+          "source_line": 21,
+          "caption": "Publish harness v2 independently. Existing runtime B stays pinned to harness v1."
+        },
+        {
+          "at": 48.864,
+          "text": "6 Measured comparison: 3 samples/method, local inputs ready, true cold NOT RUN",
+          "source_line": 22,
+          "caption": "Historical benchmark: three samples per method; local inputs ready; host page cache uncontrolled. No compelling overall speedup."
+        },
+        {
+          "at": 49.514,
+          "text": "dynamic: ready 0.482s | build 0.057s | inputs 44.9MiB | task update 0.035s | harness update 0.00011s",
+          "source_line": 23,
+          "caption": "Historical benchmark: three samples per method; local inputs ready; host page cache uncontrolled. No compelling overall speedup."
+        },
+        {
+          "at": 55.014,
+          "text": "proposed: ready 0.456s | build 0.254s | inputs 39.4MiB | task update 0.231s | harness update 0.02418s",
+          "source_line": 24,
+          "caption": "Historical benchmark: three samples per method; local inputs ready; host page cache uncontrolled. No compelling overall speedup."
+        },
+        {
+          "at": 60.514,
+          "text": "Tiny samples: no compelling startup win; EROFS build/update costs are higher. Raw: /home/investigator/take-home-demo-v3-fbde61e/.work/benchmark-summary.json",
+          "source_line": 25,
+          "caption": "Historical benchmark: three samples per method; local inputs ready; host page cache uncontrolled. No compelling overall speedup."
+        },
+        {
+          "at": 66.014,
+          "text": "CORE DEMO PASS 16.49608034800076 seconds; comparative benchmark LOADED",
+          "source_line": 26,
+          "caption": "Historical benchmark: three samples per method; local inputs ready; host page cache uncontrolled. No compelling overall speedup."
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "start": 76.81428571428569,
+      "typing_end": 82.81428571428569,
+      "end": 104.41428571428571,
+      "display_command": "python3 -m composer simulate scale \\\n  --tasks 1000 \\\n  --harnesses 10 \\\n  --repeats 1 \\\n  --profile reference-cost-proxies \\\n  --measurements .work/benchmark-summary.json \\\n  --output .work/combined/scale.json",
+      "actual_argv": [
+        "/usr/bin/python3",
+        "-m",
+        "composer",
+        "simulate",
+        "scale",
+        "--tasks",
+        "1000",
+        "--harnesses",
+        "10",
+        "--repeats",
+        "1",
+        "--profile",
+        "reference-cost-proxies",
+        "--measurements",
+        "/home/investigator/take-home-demo-v3-fbde61e/.work/benchmark-summary.json",
+        "--output",
+        "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/scale.json"
+      ],
+      "recorded_exit_code": 0,
+      "recorded_execution_seconds": 0.03944465600034164,
+      "lines": [
+        {
+          "at": 83.814,
+          "text": "ANALYTICAL_SCALE_SIMULATION_NOT_A_BENCHMARK",
+          "source_line": 0,
+          "caption": "Analytical projection, not a large-scale run. Build counts and break-even depend on the configured cost assumptions."
+        },
+        {
+          "at": 84.464,
+          "text": "Wrote 1 scenarios to /home/investigator/take-home-demo-v3-fbde61e/.work/combined/scale.json; no live resources used.",
+          "source_line": 1,
+          "caption": "Analytical projection, not a large-scale run. Build counts and break-even depend on the configured cost assumptions."
+        },
+        {
+          "at": 85.114,
+          "text": "Preview (modeled aggregate seconds, NOT latency/throughput):",
+          "source_line": 2,
+          "caption": "Analytical projection, not a large-scale run. Build counts and break-even depend on the configured cost assumptions."
+        },
+        {
+          "at": 85.764,
+          "text": "  1000x10 repeats=1 reference-cost-proxies: dynamic=4851.254s, proposed=4795.984s, full_prebuild=2831.377s",
+          "source_line": 3,
+          "caption": "Analytical projection, not a large-scale run. Build counts and break-even depend on the configured cost assumptions."
+        },
+        {
+          "at": 91.264,
+          "text": "    proposed non-worse than dynamic at integer starts: {'from': 7805, 'through': None} (assumption-dependent)",
+          "source_line": 4,
+          "caption": "Analytical projection, not a large-scale run. Build counts and break-even depend on the configured cost assumptions."
+        },
+        {
+          "at": 96.764,
+          "text": "Full assumptions, limitations, input hashes and every scenario are in the JSON output.",
+          "source_line": 5,
+          "caption": "Analytical projection, not a large-scale run. Build counts and break-even depend on the configured cost assumptions."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 104.41428571428571,
+      "typing_end": 109.55714285714285,
+      "end": 140.15714285714287,
+      "display_command": "python3 -m composer simulate filesystem \\\n  --base-only \\\n  --set harness_MB=1000 \\\n  --set concurrency=100 \\\n  --set reuses_per_slot=10 \\\n  --output .work/combined/filesystem.json",
+      "actual_argv": [
+        "/usr/bin/python3",
+        "-m",
+        "composer",
+        "simulate",
+        "filesystem",
+        "--base-only",
+        "--set",
+        "harness_MB=1000",
+        "--set",
+        "concurrency=100",
+        "--set",
+        "reuses_per_slot=10",
+        "--output",
+        "/home/investigator/take-home-demo-v3-fbde61e/.work/combined/filesystem.json"
+      ],
+      "recorded_exit_code": 0,
+      "recorded_execution_seconds": 0.05028556499928527,
+      "lines": [
+        {
+          "at": 110.557,
+          "text": "UNCALIBRATED_FILESYSTEM_SENSITIVITY_MODEL",
+          "source_line": 0,
+          "caption": "All filesystem phase costs are assumptions. Shared pre-unpacked and lazy baselines are included; validation reuse is not implemented."
+        },
+        {
+          "at": 111.207,
+          "text": "Wrote 1 scenarios to /home/investigator/take-home-demo-v3-fbde61e/.work/combined/filesystem.json; no live resources used.",
+          "source_line": 1,
+          "caption": "All filesystem phase costs are assumptions. Shared pre-unpacked and lazy baselines are included; validation reuse is not implemented."
+        },
+        {
+          "at": 111.857,
+          "text": "ALL phase inputs are assumptions; partial serial budgets are NOT real wall times.",
+          "source_line": 2,
+          "caption": "All filesystem phase costs are assumptions. Shared pre-unpacked and lazy baselines are included; validation reuse is not implemented."
+        },
+        {
+          "at": 112.507,
+          "text": "  dynamic_eager: 9036.355s assumed partial budget",
+          "source_line": 3,
+          "caption": "All filesystem phase costs are assumptions. Shared pre-unpacked and lazy baselines are included; validation reuse is not implemented."
+        },
+        {
+          "at": 116.507,
+          "text": "  dynamic_shared_preunpacked: 116.970s assumed partial budget",
+          "source_line": 4,
+          "caption": "All filesystem phase costs are assumptions. Shared pre-unpacked and lazy baselines are included; validation reuse is not implemented."
+        },
+        {
+          "at": 120.507,
+          "text": "  dynamic_lazy_shared: 106.237s assumed partial budget",
+          "source_line": 5,
+          "caption": "All filesystem phase costs are assumptions. Shared pre-unpacked and lazy baselines are included; validation reuse is not implemented."
+        },
+        {
+          "at": 124.507,
+          "text": "  erofs_current_checks: 4862.215s assumed partial budget",
+          "source_line": 6,
+          "caption": "All filesystem phase costs are assumptions. Shared pre-unpacked and lazy baselines are included; validation reuse is not implemented."
+        },
+        {
+          "at": 128.507,
+          "text": "  erofs_reused_validation_hypothesis: 115.078s assumed partial budget",
+          "source_line": 7,
+          "caption": "All filesystem phase costs are assumptions. Shared pre-unpacked and lazy baselines are included; validation reuse is not implemented."
+        },
+        {
+          "at": 132.507,
+          "text": "Full assumptions, limitations, input hashes and every scenario are in the JSON output.",
+          "source_line": 8,
+          "caption": "All filesystem phase costs are assumptions. Shared pre-unpacked and lazy baselines are included; validation reuse is not implemented."
+        }
+      ]
+    }
+  ]
+}

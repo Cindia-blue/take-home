@@ -1,0 +1,18 @@
+{
+  "kind": "RECORDED_COMMAND_REPLAY_NOT_A_NEW_EXECUTION",
+  "recorded_execution_source": "fbde61e953788b68c640972d9ea59f35315d09ce",
+  "render_source": "607491c70b9b6c28949416b67bf1206c03de6a1b",
+  "inputs": {
+    "evidence/CombinedDemo/fbde61e/demo-proof/combined-commands.json": "65c6980abc66282878b2d23f3354597a27e87fea11534ac77a1ba0a7ad4be3f9",
+    "output/demo/v3-fbde61e/live.mp4": "3045eb86283ed0371963da5614aee6bf8b83547b1730be07d0eceef850b01206",
+    "output/demo/v3-fbde61e/events.json": "27778d3abd9d60a5bef2f147f1afcbff9170738b5fa52793dc7fe86ab0abc120"
+  },
+  "video_sha256": "71a1594aec941153fea659416bf30f206de2da462041b6c95883381520605b58",
+  "captions_sha256": "48e78dfea190a7bba57a4c5368ee42595c0b3e069ae0036348e30106cf1e82b3",
+  "duration_seconds": 147,
+  "frames": 1470,
+  "encoder_exit_code": 0,
+  "actual_commands_executed_by_renderer": false,
+  "editing": "Animated typing, line pacing, scrolling, shortened paths and English explanatory subtitles. All recorded command output lines retained.",
+  "scope": "No VM access, benchmark rerun, runtime change or validation-reuse implementation."
+}
