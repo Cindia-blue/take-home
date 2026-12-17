@@ -34,5 +34,8 @@
     "output/demo/v2-a7828b0/live.mp4": "44c79382024760c977beec7d8ae83a9cbc7aea4f8de01e3d34b29112dfea636c",
     "output/demo/v3-fbde61e/live.mp4": "3045eb86283ed0371963da5614aee6bf8b83547b1730be07d0eceef850b01206"
   },
-  "limitations": "Recorded automated execution replay with edited pacing, not a fresh execution or human recording."
+  "limitations": "Recorded automated execution replay with edited pacing, not a fresh execution or human recording.",
+  "prompt_correction": "Root prompt matches original privileged wrapper execution; all recorded argv, stdout, timings and captions unchanged.",
+  "prompt_frame_checked_seconds": 20,
+  "video_sha256": "700c29c4698488c5dc204c9c710a9a82a08e21e3d735caad1cade9a41516feea"
 }

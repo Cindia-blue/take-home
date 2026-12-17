@@ -312,7 +312,7 @@ EROFS 减少了运行时依赖准备，但增加了构建、校验及挂载成�
 
 [Watch V4 (2 min 27 sec)](output/demo/v4-terminal-en/live.mp4) · [English SRT](output/demo/v4-terminal-en/captions.en.srt) · [Replay provenance](output/demo/v4-terminal-en/provenance.json)
 
-V4 presents the recorded V3 commands and original outputs with animated terminal input, staged output and burned-in English subtitles. It is visibly labeled **recorded command replay**. Typing and reading pauses are presentation edits; it performs no new runtime execution or benchmark. V1–V3 remain available.
+V4 presents the recorded V3 commands and original outputs with animated terminal input, staged output and burned-in English subtitles. It is visibly labeled **recorded command replay**. The root prompt reflects the original privileged execution context. Typing and reading pauses are presentation edits; it performs no new runtime execution or benchmark. V1–V3 remain available.
 
 To render the presentation again (presentation dependencies listed in `docs/presentation-requirements.txt`):
 
