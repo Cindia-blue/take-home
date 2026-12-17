@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/investigator/take-home/tools/prepare_fixtures.py", line 51, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--tasks',type=int,default=2);p.add_argument('--harnesses',type=int,default=3);a=p.parse_args();print(json.dumps(prepare(a.output,a.tasks,a.harnesses),indent=2))
+                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/investigator/take-home/tools/prepare_fixtures.py", line 47, in prepare
+    mf=out/(name+'.json');mf.write_text(json.dumps(manifest,indent=2)+'\n');index[kind+'s'].append({'source':name,'manifest':mf.name})
+                                                                            ~~~~~^^^^^^^^^^
+KeyError: 'harnesss'
+Traceback (most recent call last):
+  File "/home/investigator/take-home/demo/demo.py", line 23, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/home/investigator/take-home/demo/demo.py", line 12, in main
+    if not a.reuse_fixtures:subprocess.run([sys.executable,str(ROOT/'tools/prepare_fixtures.py'),'--output',str(fixtures),'--tasks',str(a.tasks),'--harnesses',str(a.harnesses)],check=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/investigator/take-home/tools/prepare_fixtures.py', '--output', '/home/investigator/take-home/.work/d1-demo/fixtures', '--tasks', '2', '--harnesses', '3']' returned non-zero exit status 1.
+
+

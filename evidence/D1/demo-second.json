@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T19:55:17.830256+00:00",
+  "end_utc": "2026-12-17T19:55:20.125522+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home && sudo python3 demo/demo.py --work-dir .work/d1-demo-second",
+  "exit_code": 0,
+  "stdout": "{\n  \"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\",\n  \"tasks\": [\n    {\n      \"source\": \"task-01\",\n      \"manifest\": \"task-01.json\"\n    },\n    {\n      \"source\": \"task-02\",\n      \"manifest\": \"task-02.json\"\n    }\n  ],\n  \"harnesses\": [\n    {\n      \"source\": \"harness-01\",\n      \"manifest\": \"harness-01.json\"\n    },\n    {\n      \"source\": \"harness-02\",\n      \"manifest\": \"harness-02.json\"\n    },\n    {\n      \"source\": \"harness-03\",\n      \"manifest\": \"harness-03.json\"\n    }\n  ],\n  \"wheelhouse\": \"wheels\"\n}\nCOMPONENT_BUILT task task-01 7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\nCOMPONENT_BUILT task task-02 69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38\nCOMPONENT_BUILT harness harness-01 87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\nCOMPONENT_BUILT harness harness-02 23c734f6f39016964a0846b08b8b382733905717f93550281e60978fbae34579\nCOMPONENT_BUILT harness harness-03 bcb761d35bf8a97e02a0d9f8e3fae3e19dc80b52e41b9d676fc59c9de827ebf8\nINDEPENDENT_BUILDS 5 LOGICAL_COMBINATIONS 6\nPYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\nHARNESS_VERSION v1\nDEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py\nDEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py\nDEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py\nDEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py\nDEPENDENCY_OK 1\n.\n1 passed in 0.00s\n\nDEMO_RESULT /home/investigator/take-home/.work/d1-demo-second/demo-result.json\n",
+  "stderr": ""
+}

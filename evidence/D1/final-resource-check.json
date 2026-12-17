@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T19:59:48.443051+00:00",
+  "end_utc": "2026-12-17T19:59:48.606140+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "echo OWNED_MOUNTS; findmnt -rn -o TARGET | grep -E \"composer-d1-|take-home/.work/d1-demo-second/state/runtimes|/tmp/baseline-\" || test \"$?\" = 1; echo NAMESPACES; sudo ctr namespaces list; for ns in $(sudo ctr namespaces list -q | grep \"^composer-\"); do echo \"$ns\"; sudo ctr -n \"$ns\" tasks list; sudo ctr -n \"$ns\" containers list; done; echo MEMORY; free -m",
+  "exit_code": 0,
+  "stdout": "OWNED_MOUNTS\nNAMESPACES\nNAME                  LABELS \ncomposer-33469c8e0cc0        \ncomposer-35c0e924dcbc        \ncomposer-a9cfdcce501b        \ncomposer-33469c8e0cc0\nTASK    PID    STATUS    \nCONTAINER    IMAGE    RUNTIME    \ncomposer-35c0e924dcbc\nTASK    PID    STATUS    \nCONTAINER    IMAGE    RUNTIME    \ncomposer-a9cfdcce501b\nTASK    PID    STATUS    \nCONTAINER    IMAGE    RUNTIME    \nMEMORY\n               total        used        free      shared  buff/cache   available\nMem:            3901         382        1964           5        1738        3518\nSwap:              0           0           0\n",
+  "stderr": ""
+}

@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "fsck.erofs",
+    "/home/investigator/take-home/.work/d1-demo-second/state/build-qdsc1vn2/image.erofs"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

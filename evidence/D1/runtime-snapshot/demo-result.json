@@ -1,0 +1,147 @@
+{
+  "stage": "D1 subset",
+  "builds": [
+    {
+      "kind": "task",
+      "digest": "7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421",
+      "seconds": 0.16649472699964463
+    },
+    {
+      "kind": "task",
+      "digest": "69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38",
+      "seconds": 0.15797446100032175
+    },
+    {
+      "kind": "harness",
+      "digest": "87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3",
+      "seconds": 0.019955521000156295
+    },
+    {
+      "kind": "harness",
+      "digest": "23c734f6f39016964a0846b08b8b382733905717f93550281e60978fbae34579",
+      "seconds": 0.018408496000120067
+    },
+    {
+      "kind": "harness",
+      "digest": "bcb761d35bf8a97e02a0d9f8e3fae3e19dc80b52e41b9d676fc59c9de827ebf8",
+      "seconds": 0.019213095999930374
+    }
+  ],
+  "logical_combinations": 6,
+  "selected_run": {
+    "id": "r-2e48a079138a4a86a777d53ca8d545f5",
+    "state": "CLEANED",
+    "exit_code": 0,
+    "stdout": "PYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\nHARNESS_VERSION v1\nDEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py\nDEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py\nDEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py\nDEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py\nDEPENDENCY_OK 1\n.\n1 passed in 0.00s\n",
+    "stderr": "",
+    "log": "/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-2e48a079138a4a86a777d53ca8d545f5/commands.json",
+    "duplicate": false
+  },
+  "groups": {
+    "tasks": [
+      {
+        "compatibility": "linux-aarch64-python3.12-ubuntu24.04-v1",
+        "digest": "7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421",
+        "entrypoint": [
+          "/usr/bin/python3.12",
+          "-m",
+          "pytest",
+          "/opt/task/tests",
+          "-q",
+          "-s",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "kind": "task",
+        "name": "task-01",
+        "size_bytes": 39333888,
+        "version": "1"
+      },
+      {
+        "compatibility": "linux-aarch64-python3.12-ubuntu24.04-v1",
+        "digest": "69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38",
+        "entrypoint": [
+          "/usr/bin/python3.12",
+          "-m",
+          "pytest",
+          "/opt/task/tests",
+          "-q",
+          "-s",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "kind": "task",
+        "name": "task-02",
+        "size_bytes": 39333888,
+        "version": "1"
+      }
+    ],
+    "harnesses": [
+      {
+        "compatibility": "linux-aarch64-python3.12-ubuntu24.04-v1",
+        "digest": "87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3",
+        "entrypoint": [
+          "/usr/bin/python3.12",
+          "-m",
+          "pytest",
+          "/opt/task/tests",
+          "-q",
+          "-s",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "kind": "harness",
+        "name": "harness-01",
+        "size_bytes": 1536000,
+        "version": "1"
+      },
+      {
+        "compatibility": "linux-aarch64-python3.12-ubuntu24.04-v1",
+        "digest": "23c734f6f39016964a0846b08b8b382733905717f93550281e60978fbae34579",
+        "entrypoint": [
+          "/usr/bin/python3.12",
+          "-m",
+          "pytest",
+          "/opt/task/tests",
+          "-q",
+          "-s",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "kind": "harness",
+        "name": "harness-02",
+        "size_bytes": 1536000,
+        "version": "1"
+      },
+      {
+        "compatibility": "linux-aarch64-python3.12-ubuntu24.04-v1",
+        "digest": "bcb761d35bf8a97e02a0d9f8e3fae3e19dc80b52e41b9d676fc59c9de827ebf8",
+        "entrypoint": [
+          "/usr/bin/python3.12",
+          "-m",
+          "pytest",
+          "/opt/task/tests",
+          "-q",
+          "-s",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "kind": "harness",
+        "name": "harness-03",
+        "size_bytes": 1536000,
+        "version": "1"
+      }
+    ]
+  },
+  "state_dir": "/home/investigator/take-home/.work/d1-demo-second/state",
+  "fixture_dir": "/home/investigator/take-home/.work/d1-demo-second/fixtures",
+  "elapsed_seconds": 2.1389972699998907,
+  "final_demo_scenarios": {
+    "1": "subset count demonstrated",
+    "2": "selected dependency-bearing run",
+    "3": "NOT RUN by this D1 demo",
+    "4": "NOT RUN",
+    "5": "successful single-runtime cleanup only",
+    "6": "NOT RUN; early baseline smokes separate"
+  }
+}

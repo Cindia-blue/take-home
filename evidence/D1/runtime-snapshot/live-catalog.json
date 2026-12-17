@@ -1,0 +1,130 @@
+{
+  "artifacts": [
+    {
+      "digest": "7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421",
+      "metadata": "{\"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\", \"digest\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"task\", \"name\": \"task-01\", \"size_bytes\": 39333888, \"version\": \"1\"}"
+    },
+    {
+      "digest": "87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3",
+      "metadata": "{\"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\", \"digest\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"harness\", \"name\": \"harness-01\", \"size_bytes\": 1536000, \"version\": \"1\"}"
+    },
+    {
+      "digest": "752730adde86542912b1f609ea716e4957251c56c5a6fd3e61458b8a5456b502",
+      "metadata": "{\"compatibility\": \"incompatible-v1\", \"digest\": \"752730adde86542912b1f609ea716e4957251c56c5a6fd3e61458b8a5456b502\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"harness\", \"name\": \"harness-01\", \"size_bytes\": 1536000, \"version\": \"1\"}"
+    },
+    {
+      "digest": "69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38",
+      "metadata": "{\"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\", \"digest\": \"69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"task\", \"name\": \"task-02\", \"size_bytes\": 39333888, \"version\": \"1\"}"
+    },
+    {
+      "digest": "23c734f6f39016964a0846b08b8b382733905717f93550281e60978fbae34579",
+      "metadata": "{\"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\", \"digest\": \"23c734f6f39016964a0846b08b8b382733905717f93550281e60978fbae34579\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"harness\", \"name\": \"harness-02\", \"size_bytes\": 1536000, \"version\": \"1\"}"
+    },
+    {
+      "digest": "bcb761d35bf8a97e02a0d9f8e3fae3e19dc80b52e41b9d676fc59c9de827ebf8",
+      "metadata": "{\"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\", \"digest\": \"bcb761d35bf8a97e02a0d9f8e3fae3e19dc80b52e41b9d676fc59c9de827ebf8\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"harness\", \"name\": \"harness-03\", \"size_bytes\": 1536000, \"version\": \"1\"}"
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "r-c2daf9a80a6844d39c1300c160fb5f8f",
+      "request": "passing",
+      "fingerprint": "5eb2adfb581ee0d8dec8edc4884a65909a7a4fef79b5555ab83e1e773dd2ce1e",
+      "state": "CLEANED",
+      "op": "97abb5a160874085bdf3fa9702139462",
+      "resources": "{\"base\": \"/var/tmp/composer-d1-dx745xzd/runtimes/r-c2daf9a80a6844d39c1300c160fb5f8f\", \"namespace\": \"composer-33469c8e0cc0\", \"container\": \"r-c2daf9a80a6844d39c1300c160fb5f8f\", \"task\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"harness\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"mounts\": [\"/var/tmp/composer-d1-dx745xzd/runtimes/r-c2daf9a80a6844d39c1300c160fb5f8f/lower-task\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-c2daf9a80a6844d39c1300c160fb5f8f/lower-harness\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-c2daf9a80a6844d39c1300c160fb5f8f/writable\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-c2daf9a80a6844d39c1300c160fb5f8f/root\"]}",
+      "exit_code": 0,
+      "detail": null
+    },
+    {
+      "id": "r-174102d5fb5d49c991374f8bec2140be",
+      "request": "expected-failure",
+      "fingerprint": "562d7a37518cf8b7601e0aae36e6d6a24be0bafc05d25b5fc8cd43a8c92840df",
+      "state": "CLEANED",
+      "op": "5f7eb81b09874946b3be0bcd72c45677",
+      "resources": "{\"base\": \"/var/tmp/composer-d1-dx745xzd/runtimes/r-174102d5fb5d49c991374f8bec2140be\", \"namespace\": \"composer-33469c8e0cc0\", \"container\": \"r-174102d5fb5d49c991374f8bec2140be\", \"task\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"harness\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"mounts\": [\"/var/tmp/composer-d1-dx745xzd/runtimes/r-174102d5fb5d49c991374f8bec2140be/lower-task\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-174102d5fb5d49c991374f8bec2140be/lower-harness\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-174102d5fb5d49c991374f8bec2140be/writable\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-174102d5fb5d49c991374f8bec2140be/root\"]}",
+      "exit_code": 1,
+      "detail": null
+    },
+    {
+      "id": "r-1c1d00ba752242b7ac5b5b6ad47e4bea",
+      "request": "unknown",
+      "fingerprint": "5eb2adfb581ee0d8dec8edc4884a65909a7a4fef79b5555ab83e1e773dd2ce1e",
+      "state": "UNKNOWN",
+      "op": "440c94d4d3564ee88d6573f3ae4c553b",
+      "resources": "{\"base\": \"/var/tmp/composer-d1-dx745xzd/runtimes/r-1c1d00ba752242b7ac5b5b6ad47e4bea\", \"namespace\": \"composer-33469c8e0cc0\", \"container\": \"r-1c1d00ba752242b7ac5b5b6ad47e4bea\", \"task\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"harness\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"mounts\": [\"/var/tmp/composer-d1-dx745xzd/runtimes/r-1c1d00ba752242b7ac5b5b6ad47e4bea/lower-task\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-1c1d00ba752242b7ac5b5b6ad47e4bea/lower-harness\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-1c1d00ba752242b7ac5b5b6ad47e4bea/writable\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-1c1d00ba752242b7ac5b5b6ad47e4bea/root\"]}",
+      "exit_code": null,
+      "detail": "injected interruption after persistent reservation"
+    },
+    {
+      "id": "r-08a97dd0b8bb40c9be0a48c40c411e89",
+      "request": "matrix-task-01-harness-01",
+      "fingerprint": "5eb2adfb581ee0d8dec8edc4884a65909a7a4fef79b5555ab83e1e773dd2ce1e",
+      "state": "CLEANED",
+      "op": "fe51e207840c4aadb0f89ae0dc8d6bca",
+      "resources": "{\"base\": \"/var/tmp/composer-d1-dx745xzd/runtimes/r-08a97dd0b8bb40c9be0a48c40c411e89\", \"namespace\": \"composer-33469c8e0cc0\", \"container\": \"r-08a97dd0b8bb40c9be0a48c40c411e89\", \"task\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"harness\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"mounts\": [\"/var/tmp/composer-d1-dx745xzd/runtimes/r-08a97dd0b8bb40c9be0a48c40c411e89/lower-task\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-08a97dd0b8bb40c9be0a48c40c411e89/lower-harness\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-08a97dd0b8bb40c9be0a48c40c411e89/writable\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-08a97dd0b8bb40c9be0a48c40c411e89/root\"]}",
+      "exit_code": 0,
+      "detail": null
+    },
+    {
+      "id": "r-5ffce0f1d52b410fa1df77241b857de3",
+      "request": "matrix-task-01-harness-02",
+      "fingerprint": "ea5cff446936e8e06771f04e417e5edc7cd13916a9f0f6b68c0bc585c939039e",
+      "state": "CLEANED",
+      "op": "db41c4d120c548f4b555e1881e5d4fba",
+      "resources": "{\"base\": \"/var/tmp/composer-d1-dx745xzd/runtimes/r-5ffce0f1d52b410fa1df77241b857de3\", \"namespace\": \"composer-33469c8e0cc0\", \"container\": \"r-5ffce0f1d52b410fa1df77241b857de3\", \"task\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"harness\": \"23c734f6f39016964a0846b08b8b382733905717f93550281e60978fbae34579\", \"mounts\": [\"/var/tmp/composer-d1-dx745xzd/runtimes/r-5ffce0f1d52b410fa1df77241b857de3/lower-task\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-5ffce0f1d52b410fa1df77241b857de3/lower-harness\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-5ffce0f1d52b410fa1df77241b857de3/writable\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-5ffce0f1d52b410fa1df77241b857de3/root\"]}",
+      "exit_code": 0,
+      "detail": null
+    },
+    {
+      "id": "r-a4e32b402cd64bdea6a8f77dabd3905a",
+      "request": "matrix-task-01-harness-03",
+      "fingerprint": "5475282bc062b7207cf212dcc3f1e38b400a2ca227a4af0860918ae7977b5269",
+      "state": "CLEANED",
+      "op": "74fcc4d2461447b39fc334fe51c619db",
+      "resources": "{\"base\": \"/var/tmp/composer-d1-dx745xzd/runtimes/r-a4e32b402cd64bdea6a8f77dabd3905a\", \"namespace\": \"composer-33469c8e0cc0\", \"container\": \"r-a4e32b402cd64bdea6a8f77dabd3905a\", \"task\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"harness\": \"bcb761d35bf8a97e02a0d9f8e3fae3e19dc80b52e41b9d676fc59c9de827ebf8\", \"mounts\": [\"/var/tmp/composer-d1-dx745xzd/runtimes/r-a4e32b402cd64bdea6a8f77dabd3905a/lower-task\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-a4e32b402cd64bdea6a8f77dabd3905a/lower-harness\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-a4e32b402cd64bdea6a8f77dabd3905a/writable\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-a4e32b402cd64bdea6a8f77dabd3905a/root\"]}",
+      "exit_code": 0,
+      "detail": null
+    },
+    {
+      "id": "r-ba0068da207c4387b21b5996b3aefebb",
+      "request": "matrix-task-02-harness-01",
+      "fingerprint": "e9114e059f0f4f343d660fa0267ce23b6480d0acb9aef36074a56f27e5d4845c",
+      "state": "CLEANED",
+      "op": "e0252f6e239542588b2d5786bf635658",
+      "resources": "{\"base\": \"/var/tmp/composer-d1-dx745xzd/runtimes/r-ba0068da207c4387b21b5996b3aefebb\", \"namespace\": \"composer-33469c8e0cc0\", \"container\": \"r-ba0068da207c4387b21b5996b3aefebb\", \"task\": \"69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38\", \"harness\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"mounts\": [\"/var/tmp/composer-d1-dx745xzd/runtimes/r-ba0068da207c4387b21b5996b3aefebb/lower-task\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-ba0068da207c4387b21b5996b3aefebb/lower-harness\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-ba0068da207c4387b21b5996b3aefebb/writable\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-ba0068da207c4387b21b5996b3aefebb/root\"]}",
+      "exit_code": 0,
+      "detail": null
+    },
+    {
+      "id": "r-8efe446973694b8ebd6e93979b6b3571",
+      "request": "matrix-task-02-harness-02",
+      "fingerprint": "bbd3830b20013037a4af8bae3b4b0bc47258bfc98f9175b98b9b9f67e5f96305",
+      "state": "CLEANED",
+      "op": "f0cbcba5340e4b62ae78032711438302",
+      "resources": "{\"base\": \"/var/tmp/composer-d1-dx745xzd/runtimes/r-8efe446973694b8ebd6e93979b6b3571\", \"namespace\": \"composer-33469c8e0cc0\", \"container\": \"r-8efe446973694b8ebd6e93979b6b3571\", \"task\": \"69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38\", \"harness\": \"23c734f6f39016964a0846b08b8b382733905717f93550281e60978fbae34579\", \"mounts\": [\"/var/tmp/composer-d1-dx745xzd/runtimes/r-8efe446973694b8ebd6e93979b6b3571/lower-task\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-8efe446973694b8ebd6e93979b6b3571/lower-harness\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-8efe446973694b8ebd6e93979b6b3571/writable\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-8efe446973694b8ebd6e93979b6b3571/root\"]}",
+      "exit_code": 0,
+      "detail": null
+    },
+    {
+      "id": "r-5010117858f047df9d2d3ed6f3ddb0f5",
+      "request": "matrix-task-02-harness-03",
+      "fingerprint": "0c8c44265e5f42ab81a497a6dcce00b7660b207fa32fdc99d6dd6c7e34d35b0f",
+      "state": "CLEANED",
+      "op": "318d9a583b1a4b5c82de698cc5031003",
+      "resources": "{\"base\": \"/var/tmp/composer-d1-dx745xzd/runtimes/r-5010117858f047df9d2d3ed6f3ddb0f5\", \"namespace\": \"composer-33469c8e0cc0\", \"container\": \"r-5010117858f047df9d2d3ed6f3ddb0f5\", \"task\": \"69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38\", \"harness\": \"bcb761d35bf8a97e02a0d9f8e3fae3e19dc80b52e41b9d676fc59c9de827ebf8\", \"mounts\": [\"/var/tmp/composer-d1-dx745xzd/runtimes/r-5010117858f047df9d2d3ed6f3ddb0f5/lower-task\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-5010117858f047df9d2d3ed6f3ddb0f5/lower-harness\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-5010117858f047df9d2d3ed6f3ddb0f5/writable\", \"/var/tmp/composer-d1-dx745xzd/runtimes/r-5010117858f047df9d2d3ed6f3ddb0f5/root\"]}",
+      "exit_code": 0,
+      "detail": null
+    }
+  ],
+  "refs": [
+    {
+      "runtime": "r-1c1d00ba752242b7ac5b5b6ad47e4bea",
+      "digest": "7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421"
+    },
+    {
+      "runtime": "r-1c1d00ba752242b7ac5b5b6ad47e4bea",
+      "digest": "87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3"
+    }
+  ]
+}

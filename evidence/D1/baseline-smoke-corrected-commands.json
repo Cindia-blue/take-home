@@ -1,0 +1,258 @@
+[
+  {
+    "command": [
+      "ctr",
+      "namespaces",
+      "create",
+      "baseline-647e68a4ef04"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "mount",
+      "-t",
+      "overlay",
+      "overlay",
+      "-o",
+      "lowerdir=/home/investigator/take-home/.work/d1-baselines/fullpair,upperdir=/tmp/baseline-647e68a4ef04c0wflkd0/fullpair/u,workdir=/tmp/baseline-647e68a4ef04c0wflkd0/fullpair/w",
+      "/tmp/baseline-647e68a4ef04c0wflkd0/fullpair/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "runc",
+      "spec",
+      "--bundle",
+      "/tmp/baseline-647e68a4ef04c0wflkd0/fullpair/bundle"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ctr",
+      "-n",
+      "baseline-647e68a4ef04",
+      "run",
+      "--rm",
+      "--config",
+      "/tmp/baseline-647e68a4ef04c0wflkd0/fullpair/bundle/config.json",
+      "baseline-647e68a4ef04-fullpair"
+    ],
+    "exit_code": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.00s\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "mount",
+      "-t",
+      "overlay",
+      "overlay",
+      "-o",
+      "lowerdir=/home/investigator/take-home/.work/d1-baselines/dynamic,upperdir=/tmp/baseline-647e68a4ef04c0wflkd0/dynamic/u,workdir=/tmp/baseline-647e68a4ef04c0wflkd0/dynamic/w",
+      "/tmp/baseline-647e68a4ef04c0wflkd0/dynamic/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "runc",
+      "spec",
+      "--bundle",
+      "/tmp/baseline-647e68a4ef04c0wflkd0/dynamic/bundle"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ctr",
+      "-n",
+      "baseline-647e68a4ef04",
+      "run",
+      "--rm",
+      "--config",
+      "/tmp/baseline-647e68a4ef04c0wflkd0/dynamic/bundle/config.json",
+      "baseline-647e68a4ef04-dynamic"
+    ],
+    "exit_code": 0,
+    "stdout": "Looking in links: /opt/wheels\nProcessing /opt/wheels/pytest-8.3.5-py3-none-any.whl\nProcessing /opt/wheels/pluggy-1.5.0-py3-none-any.whl\nProcessing /opt/wheels/packaging-24.2-py3-none-any.whl\nProcessing /opt/wheels/iniconfig-2.0.0-py3-none-any.whl\nInstalling collected packages: pytest, pluggy, packaging, iniconfig\nSuccessfully installed iniconfig-2.0.0 packaging-24.2 pluggy-1.5.0 pytest-8.3.5\n.                                                                        [100%]\n1 passed in 0.00s\n",
+    "stderr": "WARNING: Disabling truststore since ssl support is missing\n"
+  },
+  {
+    "command": [
+      "ctr",
+      "-n",
+      "baseline-647e68a4ef04",
+      "images",
+      "import",
+      ".work/d1-baselines/oci.tar"
+    ],
+    "exit_code": 0,
+    "stdout": "composition baseline:fixture            \tsaved\t\napplication/vnd.oci.image.manifest.v1+json sha256:922691528de270492b640dcbe4b311a024184405e9bbd36c870f9548b8e7da1b\nImporting\telapsed: 0.2 s\ttotal:   0.0 B\t(0.0 B/s)\t\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ctr",
+      "-n",
+      "baseline-647e68a4ef04",
+      "run",
+      "--rm",
+      "--seccomp",
+      "--cap-drop",
+      "CAP_CHOWN",
+      "--cap-drop",
+      "CAP_DAC_OVERRIDE",
+      "--cap-drop",
+      "CAP_FSETID",
+      "--cap-drop",
+      "CAP_FOWNER",
+      "--cap-drop",
+      "CAP_MKNOD",
+      "--cap-drop",
+      "CAP_NET_RAW",
+      "--cap-drop",
+      "CAP_SETGID",
+      "--cap-drop",
+      "CAP_SETUID",
+      "--cap-drop",
+      "CAP_SETFCAP",
+      "--cap-drop",
+      "CAP_SETPCAP",
+      "--cap-drop",
+      "CAP_NET_BIND_SERVICE",
+      "--cap-drop",
+      "CAP_SYS_CHROOT",
+      "--cap-drop",
+      "CAP_KILL",
+      "--cap-drop",
+      "CAP_AUDIT_WRITE",
+      "--user",
+      "65534:65534",
+      "--memory-limit",
+      "268435456",
+      "--cpus",
+      "1",
+      "composition-baseline:fixture",
+      "baseline-647e68a4ef04-oci"
+    ],
+    "exit_code": 0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.00s\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "umount",
+      "/tmp/baseline-647e68a4ef04c0wflkd0/dynamic/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "umount",
+      "/tmp/baseline-647e68a4ef04c0wflkd0/fullpair/root"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ctr",
+      "-n",
+      "baseline-647e68a4ef04",
+      "tasks",
+      "list",
+      "-q"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ctr",
+      "-n",
+      "baseline-647e68a4ef04",
+      "containers",
+      "list",
+      "-q"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ctr",
+      "-n",
+      "baseline-647e68a4ef04",
+      "images",
+      "list",
+      "-q"
+    ],
+    "exit_code": 0,
+    "stdout": "composition-baseline:fixture\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ctr",
+      "-n",
+      "baseline-647e68a4ef04",
+      "images",
+      "remove",
+      "composition-baseline:fixture"
+    ],
+    "exit_code": 0,
+    "stdout": "composition-baseline:fixture\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ctr",
+      "namespaces",
+      "remove",
+      "baseline-647e68a4ef04"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "time=\"2026-12-17T19:57:26Z\" level=error msg=\"unable to delete baseline-647e68a4ef04\" error=\"namespace \\\"baseline-647e68a4ef04\\\" must be empty, but it still has blobs, snapshots on \\\"overlayfs\\\" snapshotter: failed precondition\"\nctr: unable to delete baseline-647e68a4ef04: namespace \"baseline-647e68a4ef04\" must be empty, but it still has blobs, snapshots on \"overlayfs\" snapshotter: failed precondition\n"
+  },
+  {
+    "command": [
+      "ctr",
+      "namespaces",
+      "remove",
+      "baseline-647e68a4ef04"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "time=\"2026-12-17T19:57:26Z\" level=error msg=\"unable to delete baseline-647e68a4ef04\" error=\"namespace \\\"baseline-647e68a4ef04\\\" must be empty, but it still has blobs, snapshots on \\\"overlayfs\\\" snapshotter: failed precondition\"\nctr: unable to delete baseline-647e68a4ef04: namespace \"baseline-647e68a4ef04\" must be empty, but it still has blobs, snapshots on \"overlayfs\" snapshotter: failed precondition\n"
+  },
+  {
+    "command": [
+      "ctr",
+      "namespaces",
+      "remove",
+      "baseline-647e68a4ef04"
+    ],
+    "exit_code": 0,
+    "stdout": "baseline-647e68a4ef04\n",
+    "stderr": ""
+  }
+]

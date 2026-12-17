@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.state/
+.work/
+*.erofs
+*.qcow2
+*.img
+*.iso
+*.whl
+*.tar
+*.tar.gz
+*.db
+*.db-*
+*.pem
+*.key
+.DS_Store

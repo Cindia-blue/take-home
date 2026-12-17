@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-17T19:50:08.652222+00:00",
+  "read_only_reference": "runtime-composition-investigation (external review inputs, not a runtime dependency)",
+  "sha256": {
+    "DESIGN.md": "09ad53493544748501eaa8ba82e6ba51f82acaf98078e196d89e9dbf7bc18335",
+    "REVIEW_SUMMARY.md": "4942be860f9f23748150f5c51872e8ce099366bdb7bf8dd4ddc4dbcc9ca85e7b",
+    "FEASIBILITY.md": "bfbe2ab2c0d6a3bc308677e4b0e3661503c8fd5f9884f214a292dd7fd922c279",
+    "FEASIBILITY_FREEZE.json": "94dbcb6b4be4c013f3edd74d721c2387e071a586a6ce9f44ef1847c8a74a277b",
+    "ISOLATION_REPORT.md": "159cfad96b310582c8df958650b29f1a742cefc38263b09089c18982d882ce5f",
+    "isolation-spike/ISOLATION_EVIDENCE.json": "233a02b0c292c6c0c12d8529321ec1e68e39c53ad81d6c7cbb782bbc2c5a925d"
+  },
+  "frozen_feasibility_files_verified": 72,
+  "isolation_evidence_files_verified": 44
+}

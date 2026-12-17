@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T19:56:53.619259+00:00",
+  "end_utc": "2026-12-17T19:56:53.859707+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "sudo ctr namespaces remove baseline-8820e5ae9a1e; sudo ctr namespaces list",
+  "exit_code": 0,
+  "stdout": "baseline-8820e5ae9a1e\nNAME                  LABELS \ncomposer-35c0e924dcbc        \ncomposer-a9cfdcce501b        \n",
+  "stderr": ""
+}

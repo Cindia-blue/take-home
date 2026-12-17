@@ -1,0 +1,67 @@
+{
+  "artifacts": [
+    {
+      "digest": "7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421",
+      "metadata": "{\"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\", \"digest\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"task\", \"name\": \"task-01\", \"size_bytes\": 39333888, \"version\": \"1\"}"
+    },
+    {
+      "digest": "69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38",
+      "metadata": "{\"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\", \"digest\": \"69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"task\", \"name\": \"task-02\", \"size_bytes\": 39333888, \"version\": \"1\"}"
+    },
+    {
+      "digest": "87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3",
+      "metadata": "{\"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\", \"digest\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"harness\", \"name\": \"harness-01\", \"size_bytes\": 1536000, \"version\": \"1\"}"
+    },
+    {
+      "digest": "23c734f6f39016964a0846b08b8b382733905717f93550281e60978fbae34579",
+      "metadata": "{\"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\", \"digest\": \"23c734f6f39016964a0846b08b8b382733905717f93550281e60978fbae34579\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"harness\", \"name\": \"harness-02\", \"size_bytes\": 1536000, \"version\": \"1\"}"
+    },
+    {
+      "digest": "bcb761d35bf8a97e02a0d9f8e3fae3e19dc80b52e41b9d676fc59c9de827ebf8",
+      "metadata": "{\"compatibility\": \"linux-aarch64-python3.12-ubuntu24.04-v1\", \"digest\": \"bcb761d35bf8a97e02a0d9f8e3fae3e19dc80b52e41b9d676fc59c9de827ebf8\", \"entrypoint\": [\"/usr/bin/python3.12\", \"-m\", \"pytest\", \"/opt/task/tests\", \"-q\", \"-s\", \"-p\", \"no:cacheprovider\"], \"kind\": \"harness\", \"name\": \"harness-03\", \"size_bytes\": 1536000, \"version\": \"1\"}"
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "r-2e48a079138a4a86a777d53ca8d545f5",
+      "request": "demo-1797537319820294925",
+      "fingerprint": "5eb2adfb581ee0d8dec8edc4884a65909a7a4fef79b5555ab83e1e773dd2ce1e",
+      "state": "CLEANED",
+      "op": "17f4b61981f1446dbe936ec09b6cb1dc",
+      "resources": "{\"base\": \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-2e48a079138a4a86a777d53ca8d545f5\", \"namespace\": \"composer-35c0e924dcbc\", \"container\": \"r-2e48a079138a4a86a777d53ca8d545f5\", \"task\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"harness\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"mounts\": [\"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-2e48a079138a4a86a777d53ca8d545f5/lower-task\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-2e48a079138a4a86a777d53ca8d545f5/lower-harness\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-2e48a079138a4a86a777d53ca8d545f5/writable\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-2e48a079138a4a86a777d53ca8d545f5/root\"]}",
+      "exit_code": 0,
+      "detail": null
+    },
+    {
+      "id": "r-1340b6ff1ecf48728f5a3d7baf419cff",
+      "request": "independent-cli-pass",
+      "fingerprint": "5eb2adfb581ee0d8dec8edc4884a65909a7a4fef79b5555ab83e1e773dd2ce1e",
+      "state": "CLEANED",
+      "op": "3abe46ac01664912b1af662a44bfc813",
+      "resources": "{\"base\": \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-1340b6ff1ecf48728f5a3d7baf419cff\", \"namespace\": \"composer-35c0e924dcbc\", \"container\": \"r-1340b6ff1ecf48728f5a3d7baf419cff\", \"task\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"harness\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"mounts\": [\"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-1340b6ff1ecf48728f5a3d7baf419cff/lower-task\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-1340b6ff1ecf48728f5a3d7baf419cff/lower-harness\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-1340b6ff1ecf48728f5a3d7baf419cff/writable\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-1340b6ff1ecf48728f5a3d7baf419cff/root\"]}",
+      "exit_code": 0,
+      "detail": null
+    },
+    {
+      "id": "r-16fb621625d840909f56e5854948e20a",
+      "request": "independent-cli-security",
+      "fingerprint": "e9029fbc4986d9d664255d12ec9338a32e27db8a834aa97869e19738e1f02429",
+      "state": "CLEANED",
+      "op": "448caaadd64847fc8408c7b8c5a3163e",
+      "resources": "{\"base\": \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-16fb621625d840909f56e5854948e20a\", \"namespace\": \"composer-35c0e924dcbc\", \"container\": \"r-16fb621625d840909f56e5854948e20a\", \"task\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"harness\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"mounts\": [\"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-16fb621625d840909f56e5854948e20a/lower-task\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-16fb621625d840909f56e5854948e20a/lower-harness\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-16fb621625d840909f56e5854948e20a/writable\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-16fb621625d840909f56e5854948e20a/root\"]}",
+      "exit_code": 0,
+      "detail": null
+    },
+    {
+      "id": "r-56d8a301fdcb422c902e92c3950f8c5a",
+      "request": "independent-cli-expected-failure",
+      "fingerprint": "562d7a37518cf8b7601e0aae36e6d6a24be0bafc05d25b5fc8cd43a8c92840df",
+      "state": "CLEANED",
+      "op": "0519cbb1b43049e28de391fd945e14e9",
+      "resources": "{\"base\": \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-56d8a301fdcb422c902e92c3950f8c5a\", \"namespace\": \"composer-35c0e924dcbc\", \"container\": \"r-56d8a301fdcb422c902e92c3950f8c5a\", \"task\": \"7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421\", \"harness\": \"87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3\", \"mounts\": [\"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-56d8a301fdcb422c902e92c3950f8c5a/lower-task\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-56d8a301fdcb422c902e92c3950f8c5a/lower-harness\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-56d8a301fdcb422c902e92c3950f8c5a/writable\", \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-56d8a301fdcb422c902e92c3950f8c5a/root\"]}",
+      "exit_code": 1,
+      "detail": null
+    }
+  ],
+  "refs": []
+}

@@ -1,0 +1,12 @@
+test_no_overwrite_and_invalid_manifest (test_artifacts.ArtifactTests.test_no_overwrite_and_invalid_manifest) ... ok
+test_reject_escape_and_malformed (test_artifacts.ArtifactTests.test_reject_escape_and_malformed) ... ok
+test_roundtrip_and_content_change (test_artifacts.ArtifactTests.test_roundtrip_and_content_change) ... ok
+test_staging_preserves_owner_mode_without_following_links (test_artifacts.ArtifactTests.test_staging_preserves_owner_mode_without_following_links) ... ok
+test_oci_digests_and_layer_reuse (test_baselines.Baselines.test_oci_digests_and_layer_reuse) ... ok
+test_lock (test_fixtures.Fixtures.test_lock) ... ok
+test_zip_escape (test_fixtures.Fixtures.test_zip_escape) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.025s
+
+OK

@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T19:59:47.976683+00:00",
+  "end_utc": "2026-12-17T19:59:48.100972+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home && sudo python3 tools/collect_d1.py --demo .work/d1-demo-second --live /var/tmp/composer-d1-dx745xzd --output evidence/D1/runtime-snapshot",
+  "exit_code": 0,
+  "stdout": "Collected D1 JSON evidence\n",
+  "stderr": ""
+}

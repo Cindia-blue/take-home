@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T19:50:09.119412+00:00",
+  "end_utc": "2026-12-17T19:50:09.324253+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home && sudo python3 tools/probe_linux.py --output evidence/D0",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/investigator/take-home/tools/probe_linux.py\", line 12, in <module>\n    r=run(['ctr','-n',ns,'containers','create','--rootfs','--seccomp','--cap-drop','ALL','--user','65534:65534',root,id,'/bin/sh']);assert r.returncode==0,r.stderr\n                                                                                                                                           ^^^^^^^^^^^^^^^\nAssertionError: ctr: capabilities must be specified with 'CAP_' prefix\n\n"
+}

@@ -1,0 +1,18 @@
+test_no_overwrite_and_invalid_manifest (test_artifacts.ArtifactTests.test_no_overwrite_and_invalid_manifest) ... ok
+test_reject_escape_and_malformed (test_artifacts.ArtifactTests.test_reject_escape_and_malformed) ... ok
+test_roundtrip_and_content_change (test_artifacts.ArtifactTests.test_roundtrip_and_content_change) ... ok
+test_staging_preserves_owner_mode_without_following_links (test_artifacts.ArtifactTests.test_staging_preserves_owner_mode_without_following_links) ... ok
+test_oci_digests_and_layer_reuse (test_baselines.Baselines.test_oci_digests_and_layer_reuse) ... ok
+test_cleanup_releases_only_own_refs (test_catalog.CatalogTests.test_cleanup_releases_only_own_refs) ... ok
+test_references_idempotence_unknown (test_catalog.CatalogTests.test_references_idempotence_unknown) ... ok
+test_lock (test_fixtures.Fixtures.test_lock) ... ok
+test_zip_escape (test_fixtures.Fixtures.test_zip_escape) ... ok
+test_a_dependency_pass_failure_and_retry (test_live_d1.LiveD1.test_a_dependency_pass_failure_and_retry) ... skipped 'NOT RUN: set COMPOSER_LIVE=1 on dedicated root Linux VM'
+test_b_missing_and_incompatible_before_launch (test_live_d1.LiveD1.test_b_missing_and_incompatible_before_launch) ... skipped 'NOT RUN: set COMPOSER_LIVE=1 on dedicated root Linux VM'
+test_c_corruption_rejected_before_launch (test_live_d1.LiveD1.test_c_corruption_rejected_before_launch) ... skipped 'NOT RUN: set COMPOSER_LIVE=1 on dedicated root Linux VM'
+test_d_unknown_retains_reservation_without_side_effect (test_live_d1.LiveD1.test_d_unknown_retains_reservation_without_side_effect) ... skipped 'NOT RUN: set COMPOSER_LIVE=1 on dedicated root Linux VM'
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.088s
+
+OK (skipped=4)

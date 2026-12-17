@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T19:56:29.311599+00:00",
+  "end_utc": "2026-12-17T19:56:29.657560+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "sudo ctr -n baseline-8820e5ae9a1e tasks list; sudo ctr -n baseline-8820e5ae9a1e containers list; sudo ctr -n baseline-8820e5ae9a1e snapshots list; sudo ctr -n baseline-8820e5ae9a1e content list; sudo ctr snapshots list --help; sudo ctr content list --help",
+  "exit_code": 0,
+  "stdout": "TASK    PID    STATUS    \nCONTAINER    IMAGE    RUNTIME    \nKEY PARENT KIND \nDIGEST\tSIZE\tAGE\tLABELS\nNAME:\n   ctr snapshots list - List snapshots\n\nUSAGE:\n   ctr snapshots list [command options]\n\nOPTIONS:\n   --help, -h  Show help (default: false)\nNAME:\n   ctr content list - List all blobs in the store\n\nUSAGE:\n   ctr content list [command options] [flags]\n\nDESCRIPTION:\n   list blobs in the content store\n\nOPTIONS:\n   --quiet, -q  Print only the blob digest (default: false)\n   --help, -h   Show help (default: false)\n",
+  "stderr": ""
+}

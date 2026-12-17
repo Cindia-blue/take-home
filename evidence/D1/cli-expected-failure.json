@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T19:59:10.315737+00:00",
+  "end_utc": "2026-12-17T19:59:10.895877+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home && sudo python3 -m composer --state-dir .work/d1-demo-second/state run --task 7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421 --harness 87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3 --request-id independent-cli-expected-failure -- /usr/bin/python3.12 -m pytest /opt/task/failure_case.py -q -p no:cacheprovider",
+  "exit_code": 1,
+  "stdout": "{\"duplicate\": false, \"exit_code\": 1, \"id\": \"r-56d8a301fdcb422c902e92c3950f8c5a\", \"log\": \"/home/investigator/take-home/.work/d1-demo-second/state/runtimes/r-56d8a301fdcb422c902e92c3950f8c5a/commands.json\", \"state\": \"CLEANED\", \"stderr\": \"\", \"stdout\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n____________________________ test_expected_failure _____________________________\\n\\n>   def test_expected_failure(): assert False, \\\"intentional failure\\\"\\nE   AssertionError: intentional failure\\nE   assert False\\n\\n/opt/task/failure_case.py:1: AssertionError\\n=========================== short test summary info ============================\\nFAILED ../opt/task/failure_case.py::test_expected_failure - AssertionError: i...\\n1 failed in 0.00s\\n\"}\n",
+  "stderr": ""
+}

@@ -1,0 +1,47 @@
+
+{
+  "compatibility": "linux-aarch64-python3.12-ubuntu24.04-v1",
+  "tasks": [
+    {
+      "source": "task-01",
+      "manifest": "task-01.json"
+    },
+    {
+      "source": "task-02",
+      "manifest": "task-02.json"
+    }
+  ],
+  "harnesses": [
+    {
+      "source": "harness-01",
+      "manifest": "harness-01.json"
+    },
+    {
+      "source": "harness-02",
+      "manifest": "harness-02.json"
+    },
+    {
+      "source": "harness-03",
+      "manifest": "harness-03.json"
+    }
+  ],
+  "wheelhouse": "wheels"
+}
+COMPONENT_BUILT task task-01 7e034d3ba3acb4c264b491516c30fc701bd0ee9681596e0871f7ea78aad0b421
+COMPONENT_BUILT task task-02 69479fb647552b7aea2270bb6207c50120248a3c3480f6ad64fe1030416a8b38
+COMPONENT_BUILT harness harness-01 87ee1babe1c92671f2a8ae03c3043d1c6fe6e0d0223beee1a18105565432ebe3
+COMPONENT_BUILT harness harness-02 23c734f6f39016964a0846b08b8b382733905717f93550281e60978fbae34579
+COMPONENT_BUILT harness harness-03 bcb761d35bf8a97e02a0d9f8e3fae3e19dc80b52e41b9d676fc59c9de827ebf8
+INDEPENDENT_BUILDS 5 LOGICAL_COMBINATIONS 6
+PYTHON_VERSION 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+HARNESS_VERSION v1
+DEPENDENCY_PATH pytest /opt/harness/site-packages/pytest/__init__.py
+DEPENDENCY_PATH pluggy /opt/harness/site-packages/pluggy/__init__.py
+DEPENDENCY_PATH packaging /opt/harness/site-packages/packaging/__init__.py
+DEPENDENCY_PATH iniconfig /opt/harness/site-packages/iniconfig/__init__.py
+DEPENDENCY_OK 1
+.
+1 passed in 0.00s
+
+DEMO_RESULT /home/investigator/take-home/.work/d1-demo-second/demo-result.json
+

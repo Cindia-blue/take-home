@@ -1,0 +1,28 @@
+{
+  "stage": "D0",
+  "status": "PASS",
+  "completed_utc": "2026-12-17T19:51:20.587133+00:00",
+  "initial_git_head": "34ed3c2",
+  "initial_git_status": "clean main...origin/main",
+  "contract_sha256": {
+    "docs/D0_CONTRACT.md": "cc2b8b03ecd4b0350899b20c0a480c3b01d29af8984aaff7ac84768b7cccb22b",
+    "docs/IMPLEMENTATION_PLAN.md": "9f3645761e193605005b166204161453fec7aa339a99574a902db32fdf55f049",
+    "fixtures/wheels.lock.json": "853715e7402feed6d9702919d8a217062d271e8ce52883ff7b9320fe738e842b",
+    "composer/profiles/containerd-2.2.1-default-seccomp.json": "4305cc54ea332daa2ab58818b15902e53f82991ef2790fc3237bb98fab90c8c6"
+  },
+  "actual_checks": [
+    "read-only reference hashes verified",
+    "Linux/EROFS/runtime versions captured",
+    "owned empty container produced maintained default-deny seccomp; deleted",
+    "wheel inputs pinned by official SHA256"
+  ],
+  "known_failures": [
+    "ctr rejects --cap-drop ALL; corrected to repeated CAP_ flags; failure log retained"
+  ],
+  "remaining_risks": [
+    "profile compatibility not yet executed",
+    "real dependencies not yet executed",
+    "D5 performance unknown"
+  ],
+  "next": "D1 vertical slice; pause after D1 review"
+}

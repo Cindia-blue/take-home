@@ -1,0 +1,38 @@
+
+.work/d1-baselines
+ 
+ 
+ 
+.                                                                        [100%]
+1 passed in 0.00s
+ 
+ 
+ 
+Looking in links: /opt/wheels
+Processing /opt/wheels/pytest-8.3.5-py3-none-any.whl
+Processing /opt/wheels/pluggy-1.5.0-py3-none-any.whl
+Processing /opt/wheels/packaging-24.2-py3-none-any.whl
+Processing /opt/wheels/iniconfig-2.0.0-py3-none-any.whl
+Installing collected packages: pytest, pluggy, packaging, iniconfig
+Successfully installed iniconfig-2.0.0 packaging-24.2 pluggy-1.5.0 pytest-8.3.5
+.                                                                        [100%]
+1 passed in 0.00s
+ WARNING: The directory '/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+WARNING: Disabling truststore since ssl support is missing
+
+composition baseline:fixture            	saved	
+application/vnd.oci.image.manifest.v1+json sha256:922691528de270492b640dcbe4b311a024184405e9bbd36c870f9548b8e7da1b
+Importing	elapsed: 0.3 s	total:   0.0 B	(0.0 B/s)	
+ 
+.                                                                        [100%]
+1 passed in 0.00s
+ 
+READINESS_PASS: fullpair dynamic OCI; OCI CLI PID bound not set, not equivalent D5 benchmark
+ 
+ 
+composition-baseline:fixture
+ 
+ time="2026-12-17T19:56:09Z" level=error msg="unable to delete baseline-8820e5ae9a1e" error="namespace \"baseline-8820e5ae9a1e\" must be empty, but it still has blobs, snapshots on \"overlayfs\" snapshotter: failed precondition"
+ctr: unable to delete baseline-8820e5ae9a1e: namespace "baseline-8820e5ae9a1e" must be empty, but it still has blobs, snapshots on "overlayfs" snapshotter: failed precondition
+
+

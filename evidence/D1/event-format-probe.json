@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-17T21:10:05.429535+00:00",
+  "end_utc": "2026-12-17T21:10:06.149576+00:00",
+  "host": "investigator@192.168.64.2",
+  "command": "cd ~/take-home && sudo python3 - <<\"PY\"\nimport subprocess,time,json\nf=open(\"/tmp/composer-own-events.txt\",\"w\")\np=subprocess.Popen([\"ctr\",\"-n\",\"composer-35c0e924dcbc\",\"events\"],stdout=f,stderr=subprocess.PIPE,text=True)\ntime.sleep(.2)\nr=subprocess.run([\"ctr\",\"-n\",\"composer-35c0e924dcbc\",\"namespaces\",\"create\",\"composer-event-probe-owned\"],capture_output=True,text=True)\ntime.sleep(.2);p.terminate();p.wait();f.close();print(open(\"/tmp/composer-own-events.txt\").read());print(r.returncode,r.stderr)\nsubprocess.run([\"ctr\",\"namespaces\",\"remove\",\"composer-event-probe-owned\"])\nPY",
+  "exit_code": 0,
+  "stdout": "composer-event-probe-owned\n2026-12-17 21:10:05.877168162 +0000 UTC composer-event-probe-owned /namespaces/create {\"name\":\"composer-event-probe-owned\"}\n\n0 \n",
+  "stderr": ""
+}
