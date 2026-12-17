@@ -32,6 +32,11 @@ class ScaleModelTests(unittest.TestCase):
                             self.assertLessEqual(pf+r*pl, df+r*dl)
 
     def test_exact_decimal_tie_in_both_break_even_directions(self):
+        # Reviewer S01's original independent reproductions.
+        self.assertEqual(break_even(0.07, 0, 0.01, 0.02)["proposed_nonworse_integer_starts"],
+                         {"from": 7, "through": None})
+        self.assertEqual(break_even(0, 0.58, 0.02, 0.01)["proposed_nonworse_integer_starts"],
+                         {"from": 0, "through": 58})
         self.assertEqual(break_even(0.8, 0.1, 0.1, 0.2)["proposed_nonworse_integer_starts"],
                          {"from": 7, "through": None})
         self.assertEqual(break_even(0.1, 0.8, 0.2, 0.1)["proposed_nonworse_integer_starts"],
