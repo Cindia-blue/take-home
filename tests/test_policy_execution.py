@@ -33,5 +33,5 @@ class PolicyExecution(unittest.TestCase):
  def test_harness_root_xattr_rejected(self):
   with tempfile.TemporaryDirectory() as d:
    root=pathlib.Path(d)/'h';root.mkdir()
-   with patch('composer.policy.os.listxattr',return_value=['user.overlay.opaque']):
+   with patch('composer.policy.os.listxattr',return_value=['user.overlay.opaque'],create=True):
     with self.assertRaises(ValueError):inventory(root,'harness')
