@@ -1,0 +1,33 @@
+{
+  "source_summary": "../evidence/Benchmark/ace62ac/summary.json",
+  "assumptions": {"concurrency": 16},
+  "cost_overrides": {},
+  "scales": [
+    {"name": "real-demo-sized-projection", "tasks": 3, "harnesses": 2},
+    {"name": "small", "tasks": 20, "harnesses": 3},
+    {"name": "target", "tasks": 1000, "harnesses": 10},
+    {"name": "large", "tasks": 10000, "harnesses": 50},
+    {"name": "extra-large", "tasks": 100000, "harnesses": 100}
+  ],
+  "repeats_per_pair": [1, 10, 100],
+  "profiles": [
+    {"name": "reference-cost-proxies", "assumptions": {}},
+    {
+      "name": "cached-dynamic-with-frequent-updates",
+      "assumptions": {
+        "dynamic_cache_hit_rate": 0.95,
+        "proposed_cache_hit_rate": 0.1,
+        "task_updates_per_task": 1,
+        "harness_updates_per_harness": 5
+      }
+    },
+    {
+      "name": "highly-deduplicated-cheap-pair-assembly",
+      "assumptions": {
+        "full_prebuild_deduplication": 1.0,
+        "full_prebuild_pair_assembly_seconds": 0.00001,
+        "full_prebuild_reference_ready_seconds": 0.2
+      }
+    }
+  ]
+}
