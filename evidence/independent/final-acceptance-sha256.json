@@ -1,0 +1,7 @@
+{
+  "report": "FINAL_ACCEPTANCE.md",
+  "sha256": "b04d56cf26df5df47b0ba8f4a0f4640e70b9b95f0c7d10566a8837da787c58d4",
+  "accepted_package": "d36670606c9ab4800c1ccafe04cbbb3a5e616503",
+  "executed_source": "a7828b017f7c8ec71df31e1a7b5dad8efb11dd4e",
+  "result": "PASS for reduced take-home scope"
+}
