@@ -18,7 +18,7 @@ class LiveD2(unittest.TestCase):
   p=subprocess.run(cmd,capture_output=True,text=True,timeout=45)
   with self.event_lock:
    self.events.append(dict(argv=cmd,exit_code=p.returncode,stdout=p.stdout,stderr=p.stderr));(self.state/'test-cli-events.json').write_text(json.dumps(self.events,indent=2))
-  self.assertEqual(p.returncode,expected,p.stdout+p.stderr);return json.loads(p.stdout)
+  self.assertEqual(p.returncode,expected,p.stdout+p.stderr);return json.loads(p.stdout or p.stderr)
  def launch(self,key,code):return self.cli('launch','--task',self.task,'--harness',self.harness,'--request-id',key,'--','/usr/bin/python3.12','-c',code)
  def mount_id(self,target):
   lines=pathlib.Path('/proc/self/mountinfo').read_text().splitlines()
@@ -170,7 +170,7 @@ print(json.dumps(Runner(sys.argv[1]).lifecycle(sys.argv[2],'stop')))
   runner.catalog.claim=raced;result=runner.lifecycle(rid,'wait');self.assertEqual(result['exit_code'],7);self.assertEqual(self.cat.inspect(rid)[0]['state'],'EXITED');self.assertEqual(len(self.cat.inspect(rid)[0]['refs']),2);self.cli('cleanup',rid)
  def test_short_wait_preserves_observable_task(self):
   launched=self.launch('short-wait','import signal,sys,time;signal.signal(signal.SIGTERM,lambda *_:sys.exit(0));time.sleep(5)');rid=launched['id']
-  self.cli('wait',rid,'--timeout','0.05',expected=75);self.assertEqual(self.cat.inspect(rid)[0]['state'],'RUNNING');self.assertEqual(len(self.cat.inspect(rid)[0]['refs']),2)
+  timeout_result=self.cli('wait',rid,'--timeout','0.05',expected=75);self.assertEqual(timeout_result['type'],'NotReady');self.assertEqual(self.cat.inspect(rid)[0]['state'],'RUNNING');self.assertEqual(len(self.cat.inspect(rid)[0]['refs']),2)
   self.cli('stop',rid);self.cli('wait',rid);self.cli('cleanup',rid)
 
 if __name__=='__main__':unittest.main()
