@@ -14,8 +14,13 @@ def main():
  for action in ['wait','stop','cleanup','reconcile']:
   q=sub.add_parser(action);q.add_argument('id');q.add_argument('--timeout',type=float,default=30)
  i=sub.add_parser('inspect');i.add_argument('id',nargs='?')
+ from simulation.cli import add_commands
+ add_commands(sub.add_parser('simulate',help='Offline scale/filesystem models; no root, VM or state required'))
  a=p.parse_args()
  try:
+  if a.action=='simulate':
+   from simulation.cli import run
+   return run(a)
   if a.action=='build':
    result=artifacts.build(a.source,a.manifest,a.state_dir);Catalog(a.state_dir).register(result)
   elif a.action=='verify':result=artifacts.verify(a.digest,a.state_dir)

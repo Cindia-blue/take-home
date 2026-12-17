@@ -166,3 +166,32 @@ The roughly25ms startup median difference is not compelling evidence of a genera
 Raw measurements, warmups, failures, actual OCI/cgroup profiles, cache protocol and construction journals are under evidence/Benchmark/ace62ac. Recompute the descriptive summary with benchmarks/summarize.py. True page-cache cold, production workloads and larger matrices are NOT RUN.
 
 Submission artifacts: output/pdf/technical-memo.pdf (2pages), its editable inputs/render script under docs/, and the immutable first19.7s core video output/demo/v1-63db7b2/live.mp4. A later video may show the completed precomputed measurement table; v1 honestly says benchmark PENDING at its recording time. Independent reports and exact source identities are under evidence/independent.
+
+## Offline Simulator CLI
+
+The reviewed scale and filesystem models are now included in main. They are
+analytical tools, not additional runtime benchmarks. Python 3.12's standard
+library is sufficient; no root, Linux VM, containerd or state database is used.
+
+```sh
+python3 -m composer simulate scale --tasks 1000 --harnesses 10 --repeats 1 10 \
+  --profile reference-cost-proxies --output .work/scale.json
+python3 -m composer simulate filesystem --base-only --set harness_MB=1000 \
+  --set concurrency=100 --output .work/filesystem.json
+python3 -m composer simulate scale --list-parameters
+python3 -m composer simulate filesystem --list-parameters
+python3 -m unittest discover -s simulation -p 'test_*.py' -v
+```
+
+Use `--set KEY=JSON`, scale `--cost METHOD.KEY=JSON`, `--config`,
+`--measurements`, `--profile`/`--case`, `--json` and `--output` to explore/reproduce
+assumptions. Replacing an existing output requires `--force`. Defaults leave
+historical model results and real measurement evidence untouched. Reports embed
+the effective config and input/model hashes. Scale uses small-VM measured medians
+as proxies; all filesystem phase inputs are assumptions. A preverified path is
+only a hypothesis, not an implemented relaxation of runtime verification.
+
+See [simulation/README.md](simulation/README.md) for complete examples, formulas,
+parameter discovery and improvement workflow. The original runtime/video/memo
+acceptance remains bound to its recorded version; it does not certify this later
+CLI integration or turn projections into measured performance.

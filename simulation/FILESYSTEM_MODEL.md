@@ -5,10 +5,14 @@ Every filesystem phase parameter is an assumption. The real benchmark did not
 isolate fetch, unpack, install, hash, mount, overlay, read or write times. This
 model is not calibrated to, or additional evidence for, the observed 25-ms gap.
 
-    python3 simulation/filesystem_model.py
+    python3 -m composer simulate filesystem
     python3 -m unittest discover -s simulation -p 'test_*.py' -v
 
-Default output: filesystem-results.json. Filesystem scenario sizes use decimal
+CLI default output: .work/simulation/filesystem.json (existing output needs
+--force). The checked-in filesystem-results.json is historical model output.
+Use --base-only and repeatable --set KEY=JSON for a single controlled case;
+--list-parameters prints all valid keys/defaults. See README.md in this directory
+for examples. Filesystem scenario sizes use decimal
 MB/GB. One-factor sweeps explore task/harness sizes, file counts, concurrency,
 reuse, page-cache hits, updates and application working-set fractions; four
 explicit interactions supplement them. This is not an exhaustive Cartesian

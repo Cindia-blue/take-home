@@ -194,6 +194,38 @@ def generate(config):
     } for name, p in cases]
 
 
+def simulate(config):
+    """Return the sensitivity report without file or runtime side effects."""
+    rows = generate(config)
+    return {
+        "kind": "UNCALIBRATED_FILESYSTEM_SENSITIVITY_MODEL",
+        "measured_phase_inputs": "NONE: bandwidths, cache and phase rates were NOT separately measured",
+        "model_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "config_sha256": hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(),
+        "limitations": [
+            "MB means 1000000 bytes. All parameters, phase times and I/O volumes are assumptions/projections.",
+            "Each case reuses one fixed pair in concurrency-sized waves; mount sharing is within a wave, not a persistent warm mount.",
+            "Artifact fetches are coalesced once per wave; a miss fetches the full encoded pair, including for the local-lazy baseline.",
+            "Shared pre-unpacked materialization misses coalesce within a wave, just as shared mount acquisition does.",
+            "Baseline task environment is ready by default; only harness is materialized unless task_materialization_fraction is changed.",
+            "Read bounds are cache-miss volume proxies; hash/file backing footprints can overlap. They are not block-device measurements.",
+            "Page-cache hit rates apply after the first cold shared-data touch. Even a rate of one includes that initial touch.",
+            "Phase sums assume serialization; no queueing, contention, writeback, inode-cache, readahead or real concurrent throughput model.",
+            "Filedata touch sets and active private bytes are topology proxies, not measured RSS, page-cache residency or peak capacity.",
+            "Current EROFS full validation behavior is represented; reused/trusted verification is hypothetical and not implemented.",
+            "Lazy prior dependency preparation is outside this window; shared-preunpacked first preparation and later materialization misses are charged inside.",
+            "Updates are a separate retained-publication budget; startup samples do not simulate version arrival/cache invalidation timing.",
+            "Update CPU proxy omits unmeasured metadata/publish work; do not combine this with real benchmark totals as an actual ROI estimate.",
+            "Baseline packaging/index/dependency update CPU is UNMODELED (null), not a claim of free updates; serial totals omit unknown phases.",
+            "Readonly logical capacity is separately partitioned into assumed disk-backed CAS/prepared bytes and tmpfs prepared bytes; no actual allocation is measured.",
+            "Upper cost proxy is only a chosen serial/I/O-overlap budget, not a guaranteed bound on real runtime.",
+            "Tmpfs logical writes are not disk writes. Cross-version baseline reuse is a configurable assumption, not an OCI measurement.",
+            "Materialized payload storage/write bytes exclude directory/inode/journal overhead; file counts affect explicit encoded metadata and CPU proxies.",
+        ],
+        "scenarios": rows,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("filesystem-scenarios.json"))
@@ -201,39 +233,13 @@ def main():
     args = parser.parse_args()
     try:
         b = args.config.read_bytes()
-        rows = generate(json.loads(b))
-        result = {
-            "kind": "UNCALIBRATED_FILESYSTEM_SENSITIVITY_MODEL",
-            "measured_phase_inputs": "NONE: bandwidths, cache and phase rates were NOT separately measured",
-            "model_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-            "config_sha256": hashlib.sha256(b).hexdigest(),
-            "limitations": [
-                "MB means 1000000 bytes. All parameters, phase times and I/O volumes are assumptions/projections.",
-                "Each case reuses one fixed pair in concurrency-sized waves; mount sharing is within a wave, not a persistent warm mount.",
-                "Artifact fetches are coalesced once per wave; a miss fetches the full encoded pair, including for the local-lazy baseline.",
-                "Shared pre-unpacked materialization misses coalesce within a wave, just as shared mount acquisition does.",
-                "Baseline task environment is ready by default; only harness is materialized unless task_materialization_fraction is changed.",
-                "Read bounds are cache-miss volume proxies; hash/file backing footprints can overlap. They are not block-device measurements.",
-                "Page-cache hit rates apply after the first cold shared-data touch. Even a rate of one includes that initial touch.",
-                "Phase sums assume serialization; no queueing, contention, writeback, inode-cache, readahead or real concurrent throughput model.",
-                "Filedata touch sets and active private bytes are topology proxies, not measured RSS, page-cache residency or peak capacity.",
-                "Current EROFS full validation behavior is represented; reused/trusted verification is hypothetical and not implemented.",
-                "Lazy prior dependency preparation is outside this window; shared-preunpacked first preparation and later materialization misses are charged inside.",
-                "Updates are a separate retained-publication budget; startup samples do not simulate version arrival/cache invalidation timing.",
-                "Update CPU proxy omits unmeasured metadata/publish work; do not combine this with real benchmark totals as an actual ROI estimate.",
-                "Baseline packaging/index/dependency update CPU is UNMODELED (null), not a claim of free updates; serial totals omit unknown phases.",
-                "Readonly logical capacity is separately partitioned into assumed disk-backed CAS/prepared bytes and tmpfs prepared bytes; no actual allocation is measured.",
-                "Upper cost proxy is only a chosen serial/I/O-overlap budget, not a guaranteed bound on real runtime.",
-                "Tmpfs logical writes are not disk writes. Cross-version baseline reuse is a configurable assumption, not an OCI measurement.",
-                "Materialized payload storage/write bytes exclude directory/inode/journal overhead; file counts affect explicit encoded metadata and CPU proxies.",
-            ],
-            "scenarios": rows,
-        }
+        result = simulate(json.loads(b))
+        result["config_sha256"] = hashlib.sha256(b).hexdigest()
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False)+"\n")
     except (ValueError, KeyError, OSError) as e:
         parser.error(str(e))
-    print("Wrote", len(rows), "filesystem sensitivity cases, no live resources")
+    print("Wrote", len(result["scenarios"]), "filesystem sensitivity cases, no live resources")
 
 
 if __name__ == "__main__":

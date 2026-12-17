@@ -1,18 +1,91 @@
-# Standalone scale cost model
+# Offline scale and filesystem models
 
 This is an analytical extension, separate from the accepted runtime and recorded
 demo. It launches no containers, reads no live runtime state, and builds no images.
 Outputs are projections, including the row with the same dimensions as the real
 3-by-2 demo. They are not measured large-scale performance.
 
-Run with the Python standard library:
+Available in main as offline CLI commands, separately from runtime execution.
+Python 3.12 and its standard library are sufficient; no sudo, Linux VM, Go,
+containerd or pip install is needed. Run from the repository root:
 
-    python3 simulation/scale_model.py
+    python3 -m composer simulate --help
+    python3 -m composer simulate scale
+    python3 -m composer simulate filesystem
     python3 -m unittest discover -s simulation -p 'test_*.py' -v
 
-The default generates 45 scenarios in results.json. Changing scales changes a few
+`python3 -m simulation ...` is an equivalent dedicated entry point. The composer
+`--state-dir` option is not used by simulation; no catalog is opened or created.
+The CLI defaults write to `.work/simulation/scale.json` and
+`.work/simulation/filesystem.json`. Existing outputs require explicit `--force`;
+historical checked-in `results.json` and `filesystem-results.json` are left alone.
+Output paths are relative to the calling directory; built-in configs and measured
+inputs resolve relative to the installed source files, not the calling directory.
+
+## Reproduce and change scenarios
+
+```sh
+# One scale, two reuse levels, one named profile:
+python3 -m composer simulate scale --tasks 1000 --harnesses 10 \
+  --repeats 1 10 --profile reference-cost-proxies --output .work/scale-custom.json
+
+# Change assumptions across every selected profile, without editing source:
+python3 -m composer simulate scale --tasks 1000 --harnesses 10 \
+  --repeats 10 --set dynamic_cache_hit_rate=0.95 \
+  --set task_updates_per_task=1 --set harness_updates_per_harness=5 \
+  --output .work/scale-cached.json
+
+# Explore an explicit assumed cost instead of the measured reference proxy:
+python3 -m composer simulate scale --profile reference-cost-proxies \
+  --cost dynamic.reference_ready_seconds=0.2 --output .work/scale-cost.json
+
+# One filesystem case: MB is decimal, not MiB. All phase rates are assumptions.
+python3 -m composer simulate filesystem --base-only \
+  --set harness_MB=1000 --set harness_access_fraction=0.05 \
+  --set concurrency=100 --set reuses_per_slot=10 --output .work/fs-custom.json
+
+# Enumerate all valid numeric keys and defaults:
+python3 -m composer simulate scale --list-parameters
+python3 -m composer simulate filesystem --list-parameters
+```
+
+`--set KEY=JSON` is repeatable, validates types/ranges and wins over profile,
+sweep and interaction values. A filesystem override removes that key's one-factor
+sweep; use `--base-only` when you want exactly one controlled experiment. Boolean
+switch parameters such as `trusted_preverified_hypothesis` use integer 0/1.
+That hypothesis does **not** turn off any runtime integrity check.
+
+Scale config profiles are `reference-cost-proxies`,
+`cached-dynamic-with-frequent-updates` and
+`highly-deduplicated-cheap-pair-assembly`; repeat `--profile` to select several.
+Filesystem `--case base` or another generated case name selects outputs;
+case selection happens after overrides/sweep generation. `--json` prints the full
+report to stdout instead of a short preview. Every output includes effective
+configuration, explicit cost overrides, source/input hashes and limitations.
+Cache, cost and full-prebuild overrides are assumptions, never new measurements.
+
+For a reusable scenario file, copy/edit `scenarios.json` or
+`filesystem-scenarios.json` and pass `--config PATH`. Relative `source_summary`
+is resolved from that config's directory. When moving the scale config, pass
+`--measurements evidence/Benchmark/ace62ac/summary.json` (or your new compatible
+summary) explicitly. Full parameter schemas/defaults live in each model's
+`DEFAULTS`; cost proxy keys are enumerated by `scale --list-parameters`.
+
+Legacy scripts also work with explicit output paths:
+
+    python3 simulation/scale_model.py --output .work/legacy-scale.json
+    python3 simulation/filesystem_model.py --output .work/legacy-filesystem.json
+
+The default scale configuration generates 45 scenarios. Changing scales changes a few
 scalar calculations; even the 10-million-pair case never allocates a pair list.
-Edit scenarios.json, or pass --config, --measurements and --output.
+The default filesystem configuration generates 23 cases across five pathways.
+See [FILESYSTEM_MODEL.md](FILESYSTEM_MODEL.md) for its independent accounting.
+
+To improve a model, add a counterexample/regression test, run the test command
+above, then generate a new output path. Compare scenarios and effective input
+hashes; do not replace the original benchmark evidence with model output. New
+CLI integration is covered by local subprocess tests; the historical independent
+acceptance reports apply to their exact recorded commits, not all future edits.
 
 ## Evidence and assumptions
 
