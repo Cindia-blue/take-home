@@ -1,0 +1,48 @@
+[
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-c4518c25504b",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-9abcd39dc8ee48f0a292d5b3bbf1c3b8    68463    RUNNING\nr-5b53ea8094f44031b5026ce55a47a0cc    68535    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:36:58.060575+00:00",
+    "elapsed_seconds": 0.004585750000842381
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-c4518c25504b",
+      "tasks",
+      "kill",
+      "--signal",
+      "SIGTERM",
+      "--all",
+      "r-9abcd39dc8ee48f0a292d5b3bbf1c3b8"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:36:58.065241+00:00",
+    "elapsed_seconds": 0.008347787999809952
+  },
+  {
+    "argv": [
+      "ctr",
+      "-n",
+      "composer-c4518c25504b",
+      "tasks",
+      "list"
+    ],
+    "exit_code": 0,
+    "stdout": "TASK                                  PID      STATUS    \nr-9abcd39dc8ee48f0a292d5b3bbf1c3b8    68463    STOPPED\nr-5b53ea8094f44031b5026ce55a47a0cc    68535    RUNNING\n",
+    "stderr": "",
+    "start_utc": "2026-12-17T21:36:58.073677+00:00",
+    "elapsed_seconds": 0.004749800998979481
+  }
+]

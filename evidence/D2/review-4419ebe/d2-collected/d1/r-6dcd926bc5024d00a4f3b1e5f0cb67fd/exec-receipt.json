@@ -1,0 +1,37 @@
+{
+  "namespace": "composer-810f5965b6dd",
+  "container_id": "r-6dcd926bc5024d00a4f3b1e5f0cb67fd",
+  "exec_id": "work-r-6dcd926bc5024d00a4f3b1e5f0cb67fd",
+  "argv": [
+    "/usr/bin/python3.12",
+    "-c",
+    "from pathlib import Path; p=Path(\"/work/probe\"); p.write_text(\"private-write\"); print(p.read_text())"
+  ],
+  "event_command": [
+    "ctr",
+    "events"
+  ],
+  "status": "CONFIRMED",
+  "client_exit_code": 0,
+  "observation": {
+    "namespace": "composer-810f5965b6dd",
+    "container_id": "r-6dcd926bc5024d00a4f3b1e5f0cb67fd",
+    "exec_id": "work-r-6dcd926bc5024d00a4f3b1e5f0cb67fd",
+    "pid": 66494,
+    "exit_code": 0,
+    "started": {
+      "container_id": "r-6dcd926bc5024d00a4f3b1e5f0cb67fd",
+      "exec_id": "work-r-6dcd926bc5024d00a4f3b1e5f0cb67fd",
+      "pid": 66494
+    },
+    "exit": {
+      "container_id": "r-6dcd926bc5024d00a4f3b1e5f0cb67fd",
+      "id": "work-r-6dcd926bc5024d00a4f3b1e5f0cb67fd",
+      "pid": 66494,
+      "exited_at": {
+        "seconds": 1797543409,
+        "nanos": 954662550
+      }
+    }
+  }
+}
