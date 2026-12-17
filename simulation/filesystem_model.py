@@ -122,7 +122,10 @@ def model(p, mode):
     update_write = update_published+update_installed*p["materialization_disk_fraction"]
     update_cpu = u*h/(p["image_build_MBps"]*MB) if erofs else 0
     # Shared pre-unpacked cache retains versions; no GC or update scheduling is modeled.
-    readonly_storage = encoded+(materialized_unit if preunpacked else 0)+update_published+update_installed
+    prepared_readonly = (materialized_unit if preunpacked else 0)+update_installed
+    readonly_disk = encoded+update_published+prepared_readonly*p["materialization_disk_fraction"]
+    readonly_tmpfs = prepared_readonly*(1-p["materialization_disk_fraction"])
+    readonly_storage = readonly_disk+readonly_tmpfs
     active_private = c*upper_per_runtime+(c*materialized_unit if eager else 0)
     active_private_disk = (c*upper_per_runtime*p["private_upper_disk_fraction"]
                            + (c*materialized_unit*p["materialization_disk_fraction"] if eager else 0))
@@ -152,7 +155,17 @@ def model(p, mode):
         "logical_private_upper_write_bytes": private_writes,
         "disk_backed_private_upper_write_proxy_bytes": disk_private,
         "published_update_bytes": update_published,
+        "update_cpu_accounting": {
+            "included_image_data_build_proxy_seconds": update_cpu,
+            "baseline_pack_index_dependency_preparation_seconds": None,
+            "scope": ("image-data build proxy only; metadata/publication CPU unmodeled" if erofs else
+                      "baseline preparation CPU unmodeled, not zero; no complete update-cost comparison"),
+        },
+        "retained_readonly_storage_scope": "legacy field is logical capacity, NOT physical disk usage",
         "retained_readonly_storage_proxy_bytes": readonly_storage,
+        "retained_readonly_logical_storage_proxy_bytes": readonly_storage,
+        "retained_readonly_disk_backed_storage_proxy_bytes": readonly_disk,
+        "retained_readonly_tmpfs_storage_proxy_bytes": readonly_tmpfs,
         "active_private_logical_storage_proxy_bytes": active_private,
         "active_private_disk_backed_storage_proxy_bytes": active_private_disk,
         "active_private_tmpfs_storage_proxy_bytes": active_private-active_private_disk,
@@ -162,6 +175,7 @@ def model(p, mode):
         "phase_seconds_all_assumed": components,
         "serialized_cost_upper_proxy_seconds": sum(components.values()),
         "amortized_serialized_cost_upper_proxy_seconds": sum(components.values())/starts,
+        "serialized_cost_scope": "partial assumed serial budget; NOT an upper bound on real wall time",
     }
 
 
@@ -207,6 +221,9 @@ def main():
                 "Lazy prior dependency preparation is outside this window; shared-preunpacked first preparation and later materialization misses are charged inside.",
                 "Updates are a separate retained-publication budget; startup samples do not simulate version arrival/cache invalidation timing.",
                 "Update CPU proxy omits unmeasured metadata/publish work; do not combine this with real benchmark totals as an actual ROI estimate.",
+                "Baseline packaging/index/dependency update CPU is UNMODELED (null), not a claim of free updates; serial totals omit unknown phases.",
+                "Readonly logical capacity is separately partitioned into assumed disk-backed CAS/prepared bytes and tmpfs prepared bytes; no actual allocation is measured.",
+                "Upper cost proxy is only a chosen serial/I/O-overlap budget, not a guaranteed bound on real runtime.",
                 "Tmpfs logical writes are not disk writes. Cross-version baseline reuse is a configurable assumption, not an OCI measurement.",
                 "Materialized payload storage/write bytes exclude directory/inode/journal overhead; file counts affect explicit encoded metadata and CPU proxies.",
             ],

@@ -87,6 +87,21 @@ class FilesystemModelTests(unittest.TestCase):
         self.assertEqual(shared["read_io_proxy_upper_bytes"], 200*MB)
         self.assertEqual(shared["read_io_proxy_upper_bytes"], eager["read_io_proxy_upper_bytes"])
 
+    def test_shared_readonly_tmpfs_is_not_disk_capacity(self):
+        p = parameters({"materialization_disk_fraction": 0, "harness_updates": 2})
+        shared = model(p, "dynamic_shared_preunpacked")
+        self.assertEqual(shared["retained_readonly_storage_proxy_bytes"],
+                         shared["retained_readonly_logical_storage_proxy_bytes"])
+        self.assertEqual(shared["retained_readonly_logical_storage_proxy_bytes"],
+                         shared["retained_readonly_disk_backed_storage_proxy_bytes"]
+                         + shared["retained_readonly_tmpfs_storage_proxy_bytes"])
+        self.assertGreater(shared["retained_readonly_tmpfs_storage_proxy_bytes"], 0)
+
+    def test_baseline_update_preparation_is_unknown_not_measured_zero(self):
+        r = model(parameters({"harness_updates": 1}), "dynamic_lazy_shared")
+        self.assertIsNone(r["update_cpu_accounting"]["baseline_pack_index_dependency_preparation_seconds"])
+        self.assertIn("unmodeled, not zero", r["update_cpu_accounting"]["scope"])
+
 
 if __name__ == "__main__":
     unittest.main()

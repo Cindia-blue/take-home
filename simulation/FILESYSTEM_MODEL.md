@@ -46,6 +46,9 @@ verification, mount, overlay and read/write I/O budgets. Bytes/assumed bandwidth
 give phase costs; file counts add assumed per-file CPU costs. These are serial
 budget proxies, not latency, p95, throughput or CPU measurements. No contention,
 queueing, read-ahead, writeback or actual scheduler is simulated.
+The field named serialized_cost_upper_proxy_seconds is NOT a mathematical upper
+bound on real wall time. It is a partial serial budget under the chosen rates and
+I/O overlap convention; unknown costs are omitted.
 
 Eager materialization events=R. Shared-preunpacked events=1+(K-1)*(1-hit):
 cache misses coalesce across the C overlapping consumers of one wave, giving
@@ -76,6 +79,17 @@ writes are separate fields. Updates retain all published versions and are a
 separate budget; this model does not schedule update arrivals or cache invalidation.
 EROFS publication rewrites the harness image; baseline cross-version payload
 reuse is configurable. There is no actual GC or runtime resource interaction.
+The legacy retained_readonly_storage_proxy_bytes field is logical payload
+capacity. Explicit logical, disk-backed and tmpfs fields now partition it.
+Encoded CAS/published inputs are assumed disk-backed; prepared readonly data
+uses materialization_disk_fraction, just like its writes.
+
+Update accounting is deliberately incomplete. The EROFS image data-build proxy
+is charged, but baseline packaging, index generation and dependency-preparation
+CPU are UNMODELED, represented by null and an explicit status, not measured zero.
+Image metadata/publication CPU is also unmodeled. Do not interpret these serial
+budgets as a complete end-to-end update comparison; do not invent costs merely
+to make one approach win.
 Materialized payload bytes exclude directory, inode and journal allocations.
 File counts influence the explicit encoded-metadata and per-file CPU assumptions;
 they do not turn this estimate into a complete filesystem space/I/O measurement.
