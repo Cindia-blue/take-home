@@ -204,7 +204,7 @@ def main():
                 "Phase sums assume serialization; no queueing, contention, writeback, inode-cache, readahead or real concurrent throughput model.",
                 "Filedata touch sets and active private bytes are topology proxies, not measured RSS, page-cache residency or peak capacity.",
                 "Current EROFS full validation behavior is represented; reused/trusted verification is hypothetical and not implemented.",
-                "Lazy/shared-preunpacked baselines have already prepared dependencies; their upfront preparation cost is outside this window.",
+                "Lazy prior dependency preparation is outside this window; shared-preunpacked first preparation and later materialization misses are charged inside.",
                 "Updates are a separate retained-publication budget; startup samples do not simulate version arrival/cache invalidation timing.",
                 "Update CPU proxy omits unmeasured metadata/publish work; do not combine this with real benchmark totals as an actual ROI estimate.",
                 "Tmpfs logical writes are not disk writes. Cross-version baseline reuse is a configurable assumption, not an OCI measurement.",
