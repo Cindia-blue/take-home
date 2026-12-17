@@ -92,4 +92,33 @@ except Exception as e:
   self.assertEqual(p.returncode,75);row=self.cat.inspect(row['id'])[0];self.assertEqual(row['state'],'UNKNOWN');self.assertIsNone(row['exit_code']);self.assertEqual(len(row['refs']),2)
   resource=json.loads(row['resources']);tasks=subprocess.run(['ctr','-n',resource['namespace'],'tasks','list'],capture_output=True,text=True,timeout=10);self.assertNotIn(row['id'],tasks.stdout)
 
+ def test_stop_queued_after_submission_ignores_term(self):
+  barrier=self.state/'submitted-paused';release=self.state/'release-submitted'
+  script="""import sys,time,pathlib,json
+from composer.runtime import Runner
+class Paused(Runner):
+ def command(self,argv,**kw):
+  result=super().command(argv,**kw)
+  if argv[0]=='ctr' and 'run' in argv and '--detach' in argv:
+   pathlib.Path(sys.argv[4]).write_text('submitted');deadline=time.monotonic()+10
+   while not pathlib.Path(sys.argv[5]).exists() and time.monotonic()<deadline:time.sleep(.01)
+  return result
+try:
+ code="import signal,time,pathlib;signal.signal(signal.SIGTERM,signal.SIG_IGN);pathlib.Path('/work/ignore-ready').write_text('ready');time.sleep(20)"
+ print(json.dumps(Paused(sys.argv[1]).run(sys.argv[2],sys.argv[3],'stop-submitted',['/usr/bin/python3.12','-c',code],detach=True)))
+except Exception as e:
+ print(json.dumps({'error':str(e)}));sys.exit(75)
+"""
+  p=subprocess.Popen([sys.executable,'-c',script,str(self.state),self.task,self.harness,str(barrier),str(release)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+  deadline=time.monotonic()+10;row=None
+  while time.monotonic()<deadline:
+   row=next((x for x in self.cat.inspect() if x['request']=='stop-submitted'),None)
+   if row and barrier.exists() and (pathlib.Path(json.loads(row['resources'])['base'])/'root/work/ignore-ready').exists():break
+   time.sleep(.02)
+  self.assertIsNotNone(row);self.assertTrue(barrier.exists());self.assertEqual(row['state'],'LAUNCHING')
+  stop=self.cli('stop',row['id']);self.assertTrue(stop['stop_queued']);release.touch();stdout,stderr=p.communicate(timeout=15)
+  self.events.append(dict(case='stop-submitted-ignore-term',argv=p.args,exit_code=p.returncode,stdout=stdout,stderr=stderr));(self.state/'test-cli-events.json').write_text(json.dumps(self.events,indent=2))
+  self.assertEqual(p.returncode,0,stdout+stderr);outcome=json.loads(stdout);self.assertTrue(outcome['stop_completed']);self.assertEqual(outcome['state'],'EXITED');self.assertEqual(outcome['exit_code'],137)
+  self.assertEqual(self.cli('inspect',row['id'])[0]['observed_task'],'STOPPED');self.cli('cleanup',row['id']);self.assertEqual(self.cat.inspect(row['id'])[0]['refs'],[])
+
 if __name__=='__main__':unittest.main()

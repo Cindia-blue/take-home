@@ -66,7 +66,10 @@ class Runner:
    actual=pathlib.Path('/run/containerd/io.containerd.runtime.v2.task')/r['namespace']/id/'config.json'
    if actual.exists():(base/'actual-oci.json').write_text(actual.read_text())
    if detach:
-    if self.catalog.control(id)['desired']=='STOPPED':ctr('tasks','kill','--signal','SIGTERM','--all',id)
+    if self.catalog.control(id)['desired']=='STOPPED':
+     self.stop_owned(ctr,id,min(timeout,10))
+     outcome=self.lifecycle(id,'wait',timeout)
+     return dict(outcome,duplicate=False,stop_completed=True)
     return {'id':id,'state':'RUNNING','exit_code':None,'log':str(self.log),'duplicate':False}
    result=observe_exec(self.command,r['namespace'],id,r['exec'],argv,base,timeout)
    self.catalog.update(id,op,'EXITED',result.returncode)
@@ -91,6 +94,28 @@ class Runner:
    except Conflict:pass
    raise Unknown(str(e)) from e
 
+ def stop_owned(self,ctr,id,timeout):
+  deadline=time.monotonic()+timeout
+  def status():
+   rows=ctr('tasks','list').stdout.splitlines()
+   return next((x.split()[2] for x in rows if x.split() and x.split()[0]==id),None)
+  observed=status()
+  if observed=='STOPPED':return
+  if observed!='RUNNING':raise Unknown('owned task state unavailable; stop not confirmed')
+  ctr('tasks','kill','--signal','SIGTERM','--all',id)
+  grace=min(deadline,time.monotonic()+2)
+  while time.monotonic()<grace:
+   observed=status()
+   if observed=='STOPPED':return
+   if observed!='RUNNING':raise Unknown('owned task disappeared before stop confirmation')
+   time.sleep(.03)
+  ctr('tasks','kill','--signal','SIGKILL','--all',id)
+  while time.monotonic()<deadline:
+   observed=status()
+   if observed=='STOPPED':return
+   if observed!='RUNNING':raise Unknown('owned task disappeared before stop confirmation')
+   time.sleep(.03)
+  raise Unknown('bounded stop did not confirm STOPPED; refs retained')
  def inspect(self,id=None):
   rows=self.catalog.inspect(id)
   for row in rows:
@@ -139,12 +164,8 @@ class Runner:
     observation=observed_exit();self.catalog.update(id,row['op'],'EXITED',observation['exit_code'])
     return dict(observation,id=id,state='EXITED')
    if action=='stop':
-    if status()!='STOPPED':
-     ctr('tasks','kill','--signal','SIGTERM','--all',id)
-     deadline=time.monotonic()+min(2,timeout)
-     while status()=='RUNNING' and time.monotonic()<deadline:time.sleep(.05)
-     if status()=='RUNNING':ctr('tasks','kill','--signal','SIGKILL','--all',id)
-    return {'id':id,'state':'RUNNING','stop_requested':True}
+    self.stop_owned(ctr,id,timeout)
+    return {'id':id,'state':self.catalog.inspect(id)[0]['state'],'stop_requested':True,'observed_task':'STOPPED'}
    if action=='cleanup':
     if status()!='STOPPED':raise Unknown('task stop not confirmed; no unmount')
     observation=observed_exit()
