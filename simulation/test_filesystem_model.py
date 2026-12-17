@@ -1,0 +1,60 @@
+import unittest
+from filesystem_model import MB, model, parameters
+
+
+class FilesystemModelTests(unittest.TestCase):
+    def test_eager_materialization_repeats_but_shared_cache_can_avoid_it(self):
+        p = parameters({"concurrency": 10, "reuses_per_slot": 10})
+        eager, shared = (model(p, m) for m in ("dynamic_eager", "dynamic_shared_preunpacked"))
+        self.assertEqual(eager["logical_materialized_bytes"], 100*p["harness_MB"]*MB)
+        self.assertEqual(shared["materialization_events"], 1)
+        self.assertEqual(model(p, "erofs_current_checks")["logical_materialized_bytes"], 0)
+
+    def test_tmpfs_does_not_claim_disk_writes(self):
+        p = parameters({"materialization_disk_fraction": 0, "private_upper_disk_fraction": 0})
+        r = model(p, "dynamic_eager")
+        self.assertGreater(r["logical_materialized_bytes"], 0)
+        self.assertEqual(r["disk_backed_materialization_write_proxy_bytes"], 0)
+        self.assertEqual(r["disk_backed_private_upper_write_proxy_bytes"], 0)
+
+    def test_full_checks_touch_all_data_even_for_small_application_working_set(self):
+        p = parameters({"harness_MB": 1000, "harness_access_fraction": 0.05})
+        current = model(p, "erofs_current_checks")
+        self.assertEqual(current["full_validation_events"], 100)
+        self.assertEqual(current["shared_filedata_touch_set_proxy_bytes"], 1100*MB)
+        self.assertGreater(current["logical_validation_read_bytes"], current["logical_application_read_bytes"])
+
+    def test_lazy_baseline_can_match_preverified_erofs_in_this_model(self):
+        p = parameters({"trusted_preverified_hypothesis": 1, "page_cache_hit_rate": 0})
+        lazy, e = (model(p, m) for m in ("dynamic_lazy_shared", "erofs_reused_validation_hypothesis"))
+        self.assertEqual(lazy["serialized_cost_upper_proxy_seconds"], e["serialized_cost_upper_proxy_seconds"])
+        self.assertEqual(lazy["retained_readonly_storage_proxy_bytes"], e["retained_readonly_storage_proxy_bytes"])
+
+    def test_full_image_fetch_is_not_working_set_fetch(self):
+        p = parameters({"artifact_cache_hit_rate": 0, "harness_access_fraction": 0.001})
+        e = model(p, "erofs_reused_validation_hypothesis")
+        encoded = 200*MB+13000*p["encoded_metadata_bytes_per_file"]
+        self.assertEqual(e["fetched_encoded_bytes"], p["reuses_per_slot"]*encoded)
+
+    def test_cache_reduces_io_proxy_not_repeated_validation_cpu(self):
+        a = model(parameters({"page_cache_hit_rate": 0}), "erofs_current_checks")
+        b = model(parameters({"page_cache_hit_rate": 1}), "erofs_current_checks")
+        self.assertLess(b["read_io_proxy_upper_bytes"], a["read_io_proxy_upper_bytes"])
+        self.assertEqual(a["phase_seconds_all_assumed"]["verification"], b["phase_seconds_all_assumed"]["verification"])
+
+    def test_invalid_parameters_rejected(self):
+        for values in [{"concurrency": 0}, {"read_MBps": 0}, {"page_cache_hit_rate": 2},
+                       {"harness_files": True}, {"trusted_preverified_hypothesis": 2}]:
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                parameters(values)
+
+    def test_immutable_harness_update_includes_full_image_metadata(self):
+        p = parameters({"harness_updates": 2, "changed_harness_fraction": 0.001})
+        e = model(p, "erofs_current_checks")
+        self.assertEqual(e["published_update_bytes"],
+                         2*(p["harness_MB"]*MB*p["erofs_image_ratio"]
+                            + p["harness_files"]*p["encoded_metadata_bytes_per_file"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
